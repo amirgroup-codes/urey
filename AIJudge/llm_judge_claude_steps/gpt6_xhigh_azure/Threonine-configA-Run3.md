@@ -1,0 +1,19 @@
+## Step Scores
+
+| Reaction | Validity (0-5) | Conditions (0-5) | Novelty (0-5) | Justification |
+|----------|----------------|------------------|---------------|---------------|
+| rxn_001  | 4 | 3 | 0 | V: Balanced, classic cyanohydrin addition of HCN to formaldehyde, correct product, but justification is a one-line "established chemistry". C: Aqueous HCN/CH₂O is geochemically reasonable but no pH, concentration or environment tag is given. N: Textbook cyanohydrin formation. |
+| rxn_002  | 4 | 4 | 3 | V: Atom-balanced as written and matches the reported Cu(I)/HS⁻ photoreduction of glycolonitrile to glycolaldehyde; sulfur bookkeeping is explicitly flagged as formal. C: UV, Cu(I)-cyanide and aqueous sulfide are tied to published photoredox work; phosphate buffer is a minor unsupported assumption. N: Photoredox nitrile→aldehyde reduction with H₂S as reductant is well beyond textbook, though now a known literature transformation. |
+| rxn_003  | 3 | 4 | 3 | V: Balanced and reported in cyanosulfidic chemistry, but reductive deoxygenation of a primary alcohol is mechanistically the least obvious step and the evidence is cited only vaguely ("experimentally observed"). C: Same UV/Cu/sulfide/thiocyanate regime, consistent with published constraints. N: C–O deoxygenation driven by sulfide photoredox is a non-obvious, defensible strategy. |
+| rxn_004  | 4 | 3 | 0 | V: Correct cyanohydrin (lactonitrile) from acetaldehyde + HCN; balanced; rationale minimal. C: "Aqueous cyanide chemistry" is generic, no pH or concentration. N: Textbook. |
+| rxn_005  | 4 | 4 | 3 | V: Balanced reduction of lactonitrile to lactaldehyde with explicit yield and a specific Ritson–Sutherland citation; competing over-reduction not discussed. C: UV/Cu(I)CN/HS⁻ conditions match the cited experiment. N: Non-obvious photoredox route to a C3 α-hydroxy aldehyde. |
+| rxn_006  | 4 | 3 | 1 | V: Standard HCN addition to lactaldehyde giving the correct C4 cyanohydrin; diastereomer mixture and reversibility not discussed. C: "Aqueous hydrogen cyanide" only; no concentration or temperature. N: Routine cyanohydrin formation, slight interest in the α-hydroxy substrate. |
+| rxn_007  | 4 | 3 | 1 | V: Net equation is balanced and the text correctly notes it proceeds via aldehyde/imine equilibria rather than direct substitution; product is the threonine aminonitrile. C: Aqueous NH₃/CN⁻ over days is plausible but no concentrations, pH or ammonia source constraints given. N: Standard Strecker aminonitrile step. |
+| rxn_008  | 3 | 3 | 0 | V: Nitrile→amide hydrolysis is chemically sound and balanced, but kinetics and the competing retro-Strecker/α-aminonitrile instability are unaddressed and conditions are unspecified. C: "Acid, base, or heating" is generic with no stated environment or pH. N: Textbook hydrolysis. |
+| rxn_009  | 3 | 3 | 0 | V: Balanced amide hydrolysis giving threonine; honest flag that the full sequence is undemonstrated, but rate under mild aqueous conditions is optimistic and generic. C: Unspecified promoter; plausible in a warm aqueous/evaporitic setting but untied to published constraints. N: Textbook hydrolysis. |
+
+**Mean scores (out of 5):** Validity [3.67], Conditions [3.33], Novelty [1.22] (n = 9)
+
+**Strengths:** The route is a coherent, atom-balanced implementation of documented cyanosulfidic photoredox chemistry, with a real citation, reported yields, and candid flags about sulfur bookkeeping, stereochemical non-selectivity and the undemonstrated end of the sequence. The photoredox steps state catalyst, reductant and energy source explicitly.
+
+**Weaknesses:** No environment tags; conditions for the cyanohydrin, Strecker and hydrolysis steps are generic (no pH, concentration, temperature, or concentration mechanism). Side reactions (HCN oligomerization, retro-cyanohydrin, diastereomer mixtures, competing over-reduction) are largely unaddressed, and more than half the steps are textbook transformations, giving low novelty.

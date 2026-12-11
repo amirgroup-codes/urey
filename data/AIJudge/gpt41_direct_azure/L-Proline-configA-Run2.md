@@ -1,0 +1,14 @@
+## Step Scores
+
+| Reaction | Validity (0-5) | Conditions (0-5) | Novelty (0-5) | Justification |
+|----------|----------------|------------------|---------------|---------------|
+| rxn_001  | 0 | 2 | 1 | V: CH₂O + CH₃CHO cannot give an amino aldehyde — no nitrogen source is supplied, the carbon count is wrong for a simple aldol (which would give 3-hydroxypropanal), and the listed formula C₃H₇NO contradicts the InChI (C₄H₉NO); no reaction type or rationale given. C: No environment, conditions, catalyst or pH stated; feedstocks are prebiotically plausible but nothing is tied to any setting. N: A mislabelled aldol-type step; no defensible non-obvious element. |
+| rxn_002  | 1 | 2 | 1 | V: A Strecker reaction on an aldehyde adds a carbon and places the nitrile α to the new amine, giving a C₅ diamino-nitrile, not 4-aminobutanenitrile (C₄H₈N₂); carbon balance fails and no mechanism/justification is given. C: No conditions stated; NH₃/HCN are plausible prebiotic reagents but concentration, pH and temperature are unspecified. N: Strecker chemistry is textbook, and here applied incorrectly. |
+| rxn_003  | 0 | 2 | 1 | V: C₄H₈N₂ → C₅H₈N₂ is unbalanced (a carbon appears from nowhere); intramolecular amine–nitrile cyclization would instead give a 2-aminopyrroline amidine, not 1-pyrroline-2-carbonitrile. C: No conditions, catalyst or environment stated for a cyclization that needs defined pH/temperature. N: Cyclic imine formation is standard, and as written it is chemically unsound. |
+| rxn_004  | 1 | 2 | 1 | V: Hydrolysis of the nitrile gives 1-pyrroline-2-carboxylic acid; a reduction step (absent) is required to reach proline, and nothing accounts for the (2S) stereochemistry claimed in the product. C: No conditions, acid/base catalysis, or temperature specified for nitrile hydrolysis. N: Nitrile hydrolysis is a textbook transformation. |
+
+**Mean scores (out of 5):** Validity [0.50], Conditions [2.00], Novelty [1.00] (n = 4)
+
+**Strengths:** The overall strategy — aldehyde chemistry, a Strecker-type aminonitrile, cyclization to a cyclic imine, and hydrolysis — is a recognizable and conceptually reasonable skeleton for a prebiotic proline route, using only plausible feedstocks (CH₂O, CH₃CHO, NH₃, HCN, H₂O).
+
+**Weaknesses:** Nearly every step is unbalanced or produces the wrong connectivity: rxn_001 invents nitrogen, rxn_002 misapplies Strecker carbon counting, rxn_003 gains a carbon atom, and rxn_004 omits the necessary reduction of the cyclic imine. Molecular formulas conflict with the given InChIs. No environment, conditions, reaction types, mechanisms, rationales or citations are provided anywhere, and the L-stereochemistry of the target is never addressed.

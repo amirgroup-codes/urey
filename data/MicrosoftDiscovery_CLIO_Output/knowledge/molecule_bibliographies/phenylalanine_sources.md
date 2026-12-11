@@ -1,0 +1,64 @@
+# Phenylalanine: literature retrieved by live database search
+
+- Retrieved: 2026-11-11 by [tools/build_bibliographies.ps1](tools/build_bibliographies.ps1); raw search results are cached in [tools/cache/phenylalanine.json](tools/cache/phenylalanine.json).
+- Databases: OpenAlex (9948 matches, 600 retrieved) and Europe PMC (29 matches, 29 retrieved).
+- Unique records after merging by DOI/title: 526.
+- Removed by title/abstract screening: 408 without the molecule name, 63 without an origin-of-life term, 0 nutrition/plant-stress papers, 1 non-article records.
+- Records passing screening: 54. Listed: 54 (fewer than 100 relevant records exist under this screen).
+- Order: title mentions the molecule, then title mentions an origin-of-life term, then citation count.
+- Inclusion means the title/abstract matched the screen. It does not mean the paper supports a specific step in the protocol; claims used in the protocol are checked in its "Source review" section.
+
+1. Friedmann N, Miller SL (1969). Phenylalanine and tyrosine synthesis under primitive earth conditions.. *Science (New York, N.Y.)*. https://doi.org/10.1126/science.166.3906.766
+2. Susana Iglesias‐Groth, Martina Marín-Dobrincic, Antonio Pérez-Garrido, et al. (2025). Evidence of the Amino Acids Tyrosine and Phenylalanine in the Interstellar Material of IC348 in Perseus. *Life*. https://doi.org/10.3390/life15020181
+3. Brij Bhushan Tewari (2016). Interaction of Tryptophane and Phenylalanine with Cadmium and Molybdenum Ferrocyanides and Its Implications in Chemical Evolution and Origins of Life.. *41st COSPAR Scientific Assembly*. https://openalex.org/W2994006903
+4. Sui Z, Luo J, Yao R, et al. (2019). Functional characterization and correlation analysis of phenylalanine ammonia-lyase (PAL) in coumarin biosynthesis from Peucedanum praeruptorum Dunn.. *Phytochemistry*. https://doi.org/10.1016/j.phytochem.2018.11.006
+5. Flavio Scappini, Massimo Luigi Capobianco, F. Casadei, et al. (2007). Laboratory simulation of UV irradiation from the Sun on amino acids. II. Irradiation of phenylalanine and tryptophan. *International Journal of Astrobiology*. https://doi.org/10.1017/s1473550407003837
+6. Christian Mejía, C. A. P. da Costa, Peter Iza, et al. (2022). Irradiation of Phenylalanine at 300 K by MeV Ions. *Astrobiology*. https://doi.org/10.1089/ast.2021.0017
+7. Carlini L, Chiarinelli J, Mattioli G, et al. (2022). Insights into the Thermally Activated Cyclization Mechanism in a Linear Phenylalanine-Alanine Dipeptide.. *The journal of physical chemistry. B*. https://doi.org/10.1021/acs.jpcb.1c10736
+8. Ishaan Madan, Geoffrey C. Collins, Morgan Leigh Cable (2021). Long-term Stability of Glycine, Alanine, and Phenylalanine on Titan's Surface Subject to Cosmic Ray Flux. https://doi.org/10.1002/essoar.10505963.1
+9. Shuxia Cao (2010). Self-assembly of Phenylalanine into Peptides Assisted by Different Types of Inorganic Phosphorus Reagents. *Journal of Instrumental Analysis*. https://openalex.org/W2387288581
+10. Ronald Breslow, Mindy S. Levine (2006). Amplification of enantiomeric concentrations under credible prebiotic conditions. *Proceedings of the National Academy of Sciences*. https://doi.org/10.1073/pnas.0605863103
+11. Jennifer G. Blank, Gregory Hale Miller, Michael J. Ahrens, et al. (2001). Experimental Shock Chemistry of Aqueous Amino Acid Solutions and the Cometary Delivery of Prebiotic Compounds. *Origins of Life and Evolution of Biospheres*. https://doi.org/10.1023/a:1006758803255
+12. D. W. Nooner, E. Sherwood, M. A. More, et al. (1977). Cyanamide mediated syntheses under plausible primitive earth conditions. *Journal of Molecular Evolution*. https://doi.org/10.1007/bf01764596
+13. Masato Nishizawa, Fujio Egami (1982). An Experimental Approach to the Prebiotic Synthesis of α-Amino Acids under UV Irradiation in Aqueous Medium. *Bulletin of the Chemical Society of Japan*. https://doi.org/10.1246/bcsj.55.2689
+14. VINCENT P. MARSHALL, Alice Bennett (1970). Thermal Synthesis of Amino Acids under Assumed Prebiotic Conditions. *Cardinal Scholar (Ball State University)*. https://openalex.org/W2268959456
+15. Xiaoou Luo, Chao He, Zhengbo Yang, et al. (2026). Quantifying Building Blocks of Life in Planetary Analog Materials: Implications for Prebiotic Chemistry and Biosignature Identification. *The Planetary Science Journal*. https://doi.org/10.3847/psj/ae593e
+16. Farnaz Jahanbin, Mohammad Khodadadi-Moghaddam, Shahab Bohlooli (2013). Formation and stability of organic layers around inorganic particles in aqueous media: an introduction to origin of life. *DOAJ (DOAJ: Directory of Open Access Journals)*. https://openalex.org/W2262621319
+17. Everett L. Shock, Mitchell D. Schulte (1990). Summary and implications of reported amino acid concentrations in the Murchison meteorite. *Geochimica et Cosmochimica Acta*. https://doi.org/10.1016/0016-7037(90)90131-4
+18. Jihua Hao, Elena Giovenco, Ulysse Pedreira-Segade, et al. (2018). Compatibility of Amino Acids in Ice Ih: Implications for the Origin of Life. *Astrobiology*. https://doi.org/10.1089/ast.2017.1735
+19. Shosuke Kojo (2015). S-Isovaline Contained in Meteorites, Induces Enantiomeric Excess in D,L-glutamic Acid During Recrystallization. *Origins of Life and Evolution of Biospheres*. https://doi.org/10.1007/s11084-015-9407-8
+20. V. C. Tewari, B. S. Paliwal, K. Venkatakrishna (2002). DISCOVERY OF AMINO ACIDS FROM DIDWANA-RAJOD METEORITE AND ITS IMPLICATION ON ORIGIN OF LIFE. *Journal of the Geological Society of India*. https://doi.org/10.17491/jgsi/2002/600108
+21. Saroj K. Rout, Michael P. Friedmann, Roland Riek, et al. (2018). A prebiotic template-directed peptide synthesis based on amyloids. *Nature Communications*. https://doi.org/10.1038/s41467-017-02742-3
+22. Hawker JR Jr, Oró J (1981). Cyanamide mediated syntheses of peptides containing histidine and hydrophobic amino acids.. *Journal of molecular evolution*. https://doi.org/10.1007/bf01795750
+23. Claudia‐Corina Giese, I. L. ten Kate, Martijn van den Ende, et al. (2022). Experimental and Theoretical Constraints on Amino Acid Formation from PAHs in Asteroidal Settings. *ACS Earth and Space Chemistry*. https://doi.org/10.1021/acsearthspacechem.1c00329
+24. Flegmann AW, Tattersall R (1979). Energetics of peptide bond formation at elevated temperatures.. *Journal of molecular evolution*. https://doi.org/10.1007/bf01732029
+25. Yanagawa H, Makino Y, Sato K, et al. (1984). Novel formation of alpha-amino acids from alpha-oxo acids and ammonia in an aqueous medium.. *Origins of life*. https://doi.org/10.1007/bf00933654
+26. Hiroshi Yanagawa, Yumiko Makino, Kazuki Sato, et al. (1983). A novel way for the formation of α-amino acids and their derivatives in an aqueous medium. *Advances in Space Research*. https://doi.org/10.1016/0273-1177(83)90043-1
+27. C. A. P. da Costa (2021). MEV ION AND KEV ELECTRON IRRADIATION EFFECTS ON PREBIOTIC MATERIALS: RADIOLYSIS AND SPUTTERING. https://doi.org/10.17771/pucrio.acad.56416
+28. Fu H, Han B, Zhao YF, et al. (2003). Synthesis and hydrolysis of a phenylalanyl adenylate pentacoordinated phosphorane.. *Bioorganic chemistry*. https://doi.org/10.1016/s0045-2068(03)00023-3
+29. Suárez-Marina I, Turk-MacLeod R, Abul-Haija Y, et al. (2018). Integrated Synthesis of Nucleotide and Nucleosides Directed by Amino Acids. *ChemRxiv*. https://doi.org/10.26434/chemrxiv.6972785.v1
+30. Marian S. R. Ebeling (2026). Imidazolidine-4-thiones as prebiotic organocatalysts and substrates. *Electronic Theses of LMU Munich (Ludwig-Maximilians-Universität München)*. https://doi.org/10.5282/edoc.37090
+31. Thomas Oberholzer, P. Luigi Luisi (2002). The Use of Liposomes for Constructing Cell Models. *Journal of Biological Physics*. https://doi.org/10.1023/a:1021267512805
+32. Chuanqiang Zhou, Yuanyuan Ren, Jie Han, et al. (2018). Controllable Supramolecular Chiral Twisted Nanoribbons from Achiral Conjugated Oligoaniline Derivatives. *Journal of the American Chemical Society*. https://doi.org/10.1021/jacs.7b12178
+33. KLAUS BIEMANN, Jeffrey L. Bada (2011). Comment on “Reanalysis of the Viking results suggests perchlorate and organics at midlatitudes on Mars” by Rafael Navarro-González et al.. *Journal of Geophysical Research Atmospheres*. https://doi.org/10.1029/2011je003869
+34. Liu R, Orgel LE (1997). Oxidative acylation using thioacids.. *Nature*. https://doi.org/10.1038/37944
+35. Anastassia Kanavarioti, Rocco L. Mancinelli (1990). Could organic matter have been preserved on Mars for 3.5 billion years?. *Icarus*. https://doi.org/10.1016/0019-1035(90)90165-6
+36. John Albert Raven, B. Wollenweber, Linda L. Handley (1992). Ammonia and ammonium fluxes between photolithotrophs and the environment in relation to the global nitrogen cycle. *New Phytologist*. https://doi.org/10.1111/j.1469-8137.1992.tb01087.x
+37. B. A. Cohen (2000). Racemization of Meteoritic Amino Acids. *Icarus*. https://doi.org/10.1006/icar.1999.6328
+38. Jun-ichi Takahashi, Hiroyuki Shinojima, Michiko Seyama, et al. (2009). Chirality Emergence in Thin Solid Films of Amino Acids by Polarized Light from Synchrotron Radiation and Free Electron Laser. *International Journal of Molecular Sciences*. https://doi.org/10.3390/ijms10073044
+39. Joana C. Xavier, Stuart Alan Kauffman (2022). Small-molecule autocatalytic networks are universal metabolic fossils. *Philosophical Transactions of the Royal Society A Mathematical Physical and Engineering Sciences*. https://doi.org/10.1098/rsta.2021.0244
+40. Patricia Fajardo-Cavazos, Michael D. Morrison, Kathleen M. Miller, et al. (2018). Transcriptomic responses of Serratia liquefaciens cells grown under simulated Martian conditions of low temperature, low pressure, and CO2-enriched anoxic atmosphere. *Scientific Reports*. https://doi.org/10.1038/s41598-018-33140-4
+41. Ran Eliash, Isabelle Weissbuch, Markus Jan Weygand, et al. (2004). Structure and Reactivity in Langmuir Films of Amphiphilic Alkyl and Thio-alkyl Esters of α-Amino Acids at the Air/Water Interface. *The Journal of Physical Chemistry B*. https://doi.org/10.1021/jp049381j
+42. Shah Raj Ali, Kamaluddin Kamaluddin (2006). Interaction of Aromatic Amino Acids with Metal Hexacyanochromate(III) Complexes: A Possible Role in Chemical Evolution. *Bulletin of the Chemical Society of Japan*. https://doi.org/10.1246/bcsj.79.1541
+43. Le Li, Jingjing Zhang, Haitao Dai, et al. (2021). A Bio-inspired Extended-Gate Metal-Oxide-Semiconductor Field-Effect-Transistor for Highly Sensitive Amino Acid Enantiodiscrimination. *Analytical Chemistry*. https://doi.org/10.1021/acs.analchem.1c02460
+44. Yuyan Chen, Lijie Yan, Yangyang Chi, et al. (2023). Protocell Self‐Assembly Driven by Sodium Trimetaphosphate. *Chemistry - A European Journal*. https://doi.org/10.1002/chem.202300512
+45. Mohammad Ali Taheri, Sara Torabi, Farid Semsarha (2025). Effect of T-Consciousness Fields on the Optical Absorbance of Materials in Different Solvents. *The Scientific Journal of Cosmointel*. https://doi.org/10.61450/joci.v4i16.204
+46. Clara Azémard, Fabien Stalport, Desmond A. Kaplan, et al. (2022). Analytical capabilities of the MOMA GC-MS instrument of the Exomars mission assessed from the analysis of a variety of samples with the Engineering Test Units (ETU). https://doi.org/10.5194/epsc2022-1008
+47. J. R. Brucato, Cristina García‐Florentino, Ophélie M. Mcintosh, et al. (2024). Survivability of Biomolecules Under Energetic Processes for the Identification of Biosignatures on Mars. https://doi.org/10.5194/epsc2024-302
+48. Susana Iglesias‐Groth (2021). A search for mid-IR bands of amino acids in the Perseus Molecular Cloud. *arXiv (Cornell University)*. https://doi.org/10.48550/arxiv.2104.12026
+49. Mariya Krasteva, John Carter, Jean‐Valère Naubron, et al. (2026). Vibrational Circular Dichroism of Organics in Planetary Analog Minerals: Laboratory Constraints for Chiral Detection in Small Body Environments. https://doi.org/10.5194/epsc2026-1169
+50. Elizabeth C. Griffith (2014). Chemical and Physical Changes Unique in and on Water: Implications for Life and Its Origins. *CU Scholar (University of Colorado Boulder)*. https://openalex.org/W2244202952
+51. Russell Perkins (2017). Beyond Hydrophobicity: Aqueous Interfaces, Interactions and Reactions. *CU Scholar (University of Colorado Boulder)*. https://openalex.org/W2766818783
+52. P. A. Gerakines, Reggie L. Hudson (2011). Radiolysis of Amino Acids in Outer Solar-System Ice Analogs. *NASA Technical Reports Server (NASA)*. https://openalex.org/W800949000
+53. Basak Velioglu Ulubas, Orion M. Venero, David Garenne, et al. (2026). Programming Metabolic Dependency in Synthetic Cells Under Resource Scarcity. *bioRxiv (Cold Spring Harbor Laboratory)*. https://doi.org/10.64898/2026.07.01.735941
+54. Yudai Izumi (2008). ABSORPTION SPECTROSCOPY OF AMINO ACIDS IN ULTRAVIOLET TO SOFT X-RAY REGION. https://openalex.org/W2130677642

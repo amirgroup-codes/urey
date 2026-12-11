@@ -1,0 +1,311 @@
+################ Glutamine
+## 2. Pathway overview
+
+- **Pathway ID:** P5
+- **Name:** Cyanosulfidic entry with alpha-first diamide formation
+- **Description:** Conditional route that hydrates the alpha nitrile first and the terminal nitrile second, then attempts selective alpha-amide hydrolysis. It differs from P3 in the order of the first two hydrations, but shares the same unvalidated diamide-to-glutamine bottleneck.
+- **Critic confidence for this pathway:** 0.57
+- **Key intermediates:** Glutamine/glutamate aminodinitrile precursor (C5H7N3), 2-Amino-4-cyanobutanamide (C5H9N3O), Glutamic acid diamide (C5H11N3O2)
+
+Reaction sequence:
+
+1. `rxn_001` **Cyanoacetylene hydrocyanation: maleonitrile branch** [Surface]: Cyanoacetylene (C3HN) + Hydrogen cyanide (CHN) → Maleonitrile (C4H2N2)
+2. `rxn_002` **Sulfide-driven photoreduction of maleonitrile** [Surface]: Maleonitrile (C4H2N2) + Hydrogen sulfide (H2S) → Succinonitrile (C4H4N2) + Elemental sulfur (S8)
+3. `rxn_003` **Partial photoreduction and hydrolysis of succinonitrile** [Surface]: Succinonitrile (C4H4N2) + Hydrogen sulfide (H2S) + Water (H2O) → 3-Cyanopropanal (C4H5NO) + Ammonia (NH3) + Elemental sulfur (S8)
+4. `rxn_006` **Cyanohydrin capture of 3-cyanopropanal** [Surface]: 3-Cyanopropanal (C4H5NO) + Hydrogen cyanide (CHN) → 3-Cyanopropanal cyanohydrin (C5H6N2O)
+5. `rxn_007` **Strecker conversion to the five-carbon aminodinitrile** [Surface]: 3-Cyanopropanal cyanohydrin (C5H6N2O) + Ammonia (NH3) → Glutamine/glutamate aminodinitrile precursor (C5H7N3) + Water (H2O)
+6. `rxn_008` **Candidate alpha-nitrile hydration** [Surface]: Glutamine/glutamate aminodinitrile precursor (C5H7N3) + Water (H2O) → 2-Amino-4-cyanobutanamide (C5H9N3O)
+7. `rxn_013` **Candidate terminal-nitrile hydration of the alpha-carboxamide** [Surface]: 2-Amino-4-cyanobutanamide (C5H9N3O) + Water (H2O) → Glutamic acid diamide (C5H11N3O2)
+8. `rxn_014` **Candidate selective alpha-amide hydrolysis of the diamide** [Surface]: Glutamic acid diamide (C5H11N3O2) + Water (H2O) → Glutamine (C5H10N2O3) + Ammonia (NH3)
+
+## 4. Reaction-by-reaction details (as proposed by the upstream agent)
+
+### Step 1 — `rxn_001`: Cyanoacetylene hydrocyanation: maleonitrile branch
+
+- **Environment:** Surface
+- **Agents / energy sources:** —
+- **Temperature:** 300 K model condition; exact experimental temperature is not specified in the supplied synopsis
+- **Pressure:** 1 bar
+- **Catalyst:** —
+- **Aqueous:** True
+- **Other conditions:** Anoxic aqueous cyanide/ammonia chemistry. Proposed initial pH screen: 8-9.5. Cyanoacetylene must be supplied separately and captured before competing addition or polymerization; its concentration and delivery flux are unresolved boundary conditions.
+- **Mechanism:** Net HCN addition across the activated carbon-carbon triple bond forms an unsaturated dinitrile. The graph follows the maleonitrile branch without asserting exclusive Z selectivity.
+- **Reasoning / literature basis:** Patel et al. (2015), as summarized in the supplied research, support access to maleonitrile-containing C4 dinitrile products from cyanoacetylene and cyanide/ammonia chemistry. This node is a net product-channel representation, not a claim of a single elementary step or an isolated-product yield. Cyanoacetylene formation is outside the boundary: an oxygen-dependent oxidative coupling is not silently assumed.
+- **Critic score for this reaction:** 0.85
+
+### Step 2 — `rxn_002`: Sulfide-driven photoreduction of maleonitrile
+
+- **Environment:** Surface
+- **Agents / energy sources:** ['Copper cyanide photoredox complexes']
+- **Temperature:** 300 K proposed environmental implementation
+- **Pressure:** 1 bar
+- **Catalyst:** Cu(I)/Cu(II) photoredox system
+- **Aqueous:** True
+- **Other conditions:** Anoxic UV-exposed pool; proposed pH screen 7-9. Sulfide is a consumed electron donor, not merely a catalyst. The supplied synopsis does not specify catalyst loading, wavelength, photon dose, or residence time. Copper availability must be checked against sulfide precipitation and cyanide complexation.
+- **Mechanism:** Photochemical electron and proton transfer reduces the alkene to succinonitrile. Oxidation of sulfide supplies reducing equivalents; elemental sulfur is the selected net redox endpoint.
+- **Reasoning / literature basis:** Patel et al. (2015) report approximately 90% reduction of the unsaturated dinitrile under their experimental conditions. That reported yield is not assigned to the proposed environmental window. S8 requires proportional scaling of the inferred coefficients and introduces no conservation violation. Actual sulfur and copper speciation, UV attenuation, and competing photochemistry require measurement.
+  - element delta: {'S': -7}
+- **Critic score for this reaction:** 0.87
+
+### Step 3 — `rxn_003`: Partial photoreduction and hydrolysis of succinonitrile
+
+- **Environment:** Surface
+- **Agents / energy sources:** ['Copper cyanide photoredox complexes']
+- **Temperature:** 300 K proposed environmental implementation
+- **Pressure:** 1 bar
+- **Catalyst:** Cu(I)/Cu(II) photoredox system
+- **Aqueous:** True
+- **Other conditions:** Anoxic staged UV irradiation; proposed pH screen 7-9. Irradiation must be terminated or the product transferred when aldehyde production peaks. No defensible environmental stopping time follows from the supplied synopsis. Subsequent cyanide capture should occur before aldehyde loss.
+- **Mechanism:** Reduction of one nitrile gives an imine-level intermediate; hydrolysis releases ammonia and forms 3-cyanopropanal while retaining the other nitrile.
+- **Reasoning / literature basis:** Patel et al. (2015) support selective access to the semialdehyde, reported at approximately 89% under the study conditions. Ammonia and oxidized sulfur are included to make the modeled net reaction conserved. The sulfur endpoint is an idealized redox representation, not a measured sulfur mass balance. Overreduction, aldehyde reactions, and compatibility with residual copper/sulfide remain integration constraints.
+  - element delta: {'S': -7}
+- **Critic score for this reaction:** 0.83
+
+### Step 4 — `rxn_006`: Cyanohydrin capture of 3-cyanopropanal
+
+- **Environment:** Surface
+- **Agents / energy sources:** —
+- **Temperature:** 300 K model condition
+- **Pressure:** 1 bar
+- **Catalyst:** —
+- **Aqueous:** True
+- **Other conditions:** Cyanide-containing anoxic water. For the acrolein branch, pH 9.2 and the reported concentrated cyanide inventory apply to the coupled capture experiment. For the photochemical branch, separate reagent delivery is required; no equal concentration or yield is assumed.
+- **Mechanism:** Cyanide adds to the aldehyde carbonyl and the alkoxide is protonated, creating the fifth carbon of the future amino acid.
+- **Reasoning / literature basis:** Patel et al. (2015) report efficient cyanohydrin formation from the semialdehyde; Fernandez-Garcia et al. (2017) support the same structural intermediate through acrolein chemistry. The reaction is reversible. A high capture yield does not establish long-term precursor storage or selective subsequent nitrile hydrolysis.
+- **Critic score for this reaction:** 0.9
+
+### Step 5 — `rxn_007`: Strecker conversion to the five-carbon aminodinitrile
+
+- **Environment:** Surface
+- **Agents / energy sources:** —
+- **Temperature:** 300-310 K proposed implementation
+- **Pressure:** 1 bar
+- **Catalyst:** —
+- **Aqueous:** True
+- **Other conditions:** Ammonia-rich anoxic solution; proposed pH screen 8-9.5. Cyanohydrin, aldehyde, imine, HCN, and cyanide equilibrate. Free-ammonia availability, volatile losses, and the required reaction time must be measured. This stage need not remain UV-exposed.
+- **Mechanism:** Cyanohydrin dissociation permits aldehyde-imine equilibration; cyanide addition to the imine gives the alpha-aminonitrile. The net reaction is not direct displacement of hydroxide from a stable cyanohydrin.
+- **Reasoning / literature basis:** Patel et al. (2015) and Fernandez-Garcia et al. (2017) support access to the common glutamine/glutamate aminodinitrile precursor. The approximately 70% figure summarized for the last two Patel transformations is not a free-glutamine yield. This is the strongest supported advanced endpoint in the conserved synthesis graph.
+- **Critic score for this reaction:** 0.84
+
+### Step 6 — `rxn_008`: Candidate alpha-nitrile hydration
+
+- **Environment:** Surface
+- **Agents / energy sources:** ['Hydronium ions for acid-catalyzed hydration']
+- **Temperature:** 300-330 K proposed screening range; no productive window established
+- **Pressure:** 1 bar
+- **Catalyst:** Hydronium ions
+- **Aqueous:** True
+- **Other conditions:** Separate dark, anoxic acidic stage; proposed pH screen 2-4. Measure both nitrile positions, amide products, residual precursor, and decomposition over a time course. Do not assume that the alpha-amino group supplies adequate regioselectivity.
+- **Mechanism:** Hydration of the nitrile adjacent to the amino-bearing carbon gives an alpha-carboxamide while the terminal nitrile remains intact.
+- **Reasoning / literature basis:** SPECULATIVE for this substrate and selectivity. Patel et al. (2015) and Fernandez-Garcia et al. (2017) establish the precursor, not this selective conversion. General alpha-aminonitrile hydration chemistry motivates testing this branch, but does not establish preferential reaction, useful rate, or an isolable product distribution.
+- **Critic score for this reaction:** 0.62
+
+### Step 7 — `rxn_013`: Candidate terminal-nitrile hydration of the alpha-carboxamide
+
+- **Environment:** Surface
+- **Agents / energy sources:** ['Hydronium ions for acid-catalyzed hydration']
+- **Temperature:** 300-330 K proposed screen
+- **Pressure:** 1 bar
+- **Catalyst:** Hydronium ions
+- **Aqueous:** True
+- **Other conditions:** Dark anoxic acidic water; proposed pH screen 2-4. Competing alpha-amide hydrolysis would divert material toward mol_016; continued side-chain hydrolysis would also change the product inventory.
+- **Mechanism:** Hydration of the residual terminal nitrile produces the same diamide reached by rxn_012, but through the opposite order of nitrile hydration.
+- **Reasoning / literature basis:** SPECULATIVE kinetic branch. No supplied study demonstrates useful accumulation of this diamide through this ordering. Patel et al. (2015) and Fernandez-Garcia et al. (2017) support only the upstream precursor chemistry. The alternative ordering is structurally distinct but is not additional experimental validation.
+- **Critic score for this reaction:** 0.55
+
+### Step 8 — `rxn_014`: Candidate selective alpha-amide hydrolysis of the diamide
+
+- **Environment:** Surface
+- **Agents / energy sources:** ['Hydronium ions for acid-catalyzed amide hydrolysis']
+- **Temperature:** 300-330 K exploratory screen; no selective operating window established
+- **Pressure:** 1 bar
+- **Catalyst:** Hydronium ions
+- **Aqueous:** True
+- **Other conditions:** Dark anoxic water; proposed pH screen 1-4. Determine hydrolysis at both amides, formation of either monoacid regioisomer, glutamate production, and cyclization. Heating to accelerate conversion cannot be assumed compatible with glutamine survival.
+- **Mechanism:** Hydrolysis of the alpha carboxamide creates the amino-acid carboxyl group while the terminal carboxamide remains intact.
+- **Reasoning / literature basis:** SPECULATIVE and a decisive unresolved bottleneck. Atom balance does not establish discrimination between the two primary amides. The supplied research explicitly identifies differential hydrolysis as unresolved; Patel et al. (2015) and Fernandez-Garcia et al. (2017) do not demonstrate this free-glutamine-forming step. No mineral, activating reagent, or numerical yield is assigned without evidence.
+- **Critic score for this reaction:** 0.35
+
+### Side reactions referenced above (context only, NOT protocol steps)
+
+These competing or side reactions are mentioned in the text above. Do not write protocols for them, but plan controls and analytics to detect or suppress them.
+
+- `rxn_012` **Candidate alpha-nitrile hydration of glutamine alpha-nitrile**: Glutamine alpha-nitrile (C5H9N3O) + Water (H2O) → Glutamic acid diamide (C5H11N3O2)
+- `rxn_009` **Candidate alpha-carboxamide hydrolysis with terminal-nitrile retention**: 2-Amino-4-cyanobutanamide (C5H9N3O) + Water (H2O) → 2-Amino-4-cyanobutanoic acid (C5H8N2O2) + Ammonia (NH3)
+
+## 5. Critic assessment of this pathway
+
+- Chemical feasibility: 0.63
+- Pathway coherence: 0.73
+- Environmental progression: 0.54
+- Target achievement: 0.36
+- Overall confidence: 0.57
+
+**Feedback:** This is marginally the strongest experimental starting hypothesis among the submitted pathways, not a validated synthesis. Alpha-aminonitrile hydration is motivated by the supplied literature, and proceeding through the diamide avoids requiring alpha-amide hydrolysis while a terminal nitrile remains intact, as in rxn_009. Initial hydration mixtures could also contribute to diamide formation. Nevertheless, rxn_014 remains a decisive unsupported step: no demonstrated operating window or catalyst selectively converts the alpha-carboxamide to the acid while preserving the side-chain amide. The ranking is provisional pending comparative kinetic measurements.
+
+**Reactions flagged as problematic:** `rxn_008`, `rxn_013`, `rxn_014`
+
+**Critic suggestions:**
+- Prioritize direct experiments on mol_017, measuring glutamine, glutamate, partially hydrolyzed isomers and cyclic products over time.
+- Determine whether controlled nitrile hydration produces the diamide faster than competing amide hydrolysis under realistic aqueous conditions.
+- Document reaction-specific literature support, photochemical conditions, catalyst availability and the physical implementation of any staged processing.
+
+Your protocol must explicitly address each flagged reaction and each suggestion above, either by resolving it with literature-backed parameters or by stating why it cannot be resolved.
+
+## 6. Literature already cited by our system for this pathway
+
+The upstream agent already grounds this pathway in the papers below. **Start from these:** retrieve each one (including its supplementary information), and take reagent amounts, concentrations, pH, irradiation settings, temperatures, times, workup and analytical methods from their experimental sections. You may add any other primary sources you find, but cite them too.
+
+- **Patel et al. (2015)**
+  - Context from our literature review: "The most detailed route to a glutamine/glutamate precursor comes from Bhavesh Patel, Claudia Percivalle, Dougal Ritson, Colm Duffy, and John Sutherland, “Common origins of RNA, protein and lipid precursors in a cyanosulfidic protometabolism,” *Nature Chemistry* (2015)."
+- **Fernandez-Garcia et al. (2017)**
+
+################ Methionine
+## 2. Pathway overview
+
+- **Pathway ID:** P2
+- **Name:** Discharge acrolein route with supplied methanethiol
+- **Description:** A reducing discharge supplies HCN and acrolein, while methanethiol is supplied directly. Capture into cooler water allows methional formation and Strecker chemistry. This combination most closely parallels the methanethiol-fed Van Trump-Miller framework, although the resolved intermediates and proposed hydrolysis conditions were not all validated in one environmental sequence.
+- **Critic confidence for this pathway:** 0.85
+- **Key intermediates:** hydrogen cyanide (HCN), acrolein (C3H4O), methional (C4H8OS), methionine aminonitrile (C5H10N2S), methioninamide (C5H12N2OS)
+
+Reaction sequence:
+
+1. `rxn_001` **Discharge-driven hydrogen cyanide supply** [Surface]: methane (CH4) + ammonia (NH3) → hydrogen cyanide (HCN) + hydrogen (H2)
+2. `rxn_003` **Discharge-associated acrolein generation** [Surface]: methane (CH4) + water (H2O) → acrolein (C3H4O) + hydrogen (H2)
+3. `rxn_008` **Methanethiol conjugate addition to acrolein** [Surface]: acrolein (C3H4O) + methyl mercaptan (CH4S) → methional (C4H8OS)
+4. `rxn_009` **Methional-ammonia imine formation** [Surface]: methional (C4H8OS) + ammonia (NH3) → methional-derived imine (C4H9NS) + water (H2O)
+5. `rxn_010` **Cyanide capture of the methional-derived imine** [Surface]: methional-derived imine (C4H9NS) + hydrogen cyanide (HCN) → methionine aminonitrile (C5H10N2S)
+6. `rxn_011` **Methionine aminonitrile hydration to methioninamide** [Surface]: methionine aminonitrile (C5H10N2S) + water (H2O) → methioninamide (C5H12N2OS)
+7. `rxn_012` **Methioninamide hydrolysis to racemic methionine** [Surface]: methioninamide (C5H12N2OS) + water (H2O) → methionine (C5H11NO2S) + ammonia (NH3)
+
+## 4. Reaction-by-reaction details (as proposed by the upstream agent)
+
+### Step 1 — `rxn_001`: Discharge-driven hydrogen cyanide supply
+
+- **Environment:** Surface
+- **Agents / energy sources:** —
+- **Temperature:** 300-330 K bulk gas and receiving water; transient discharge channels are much hotter
+- **Pressure:** Approximately 1 atm
+- **Catalyst:** —
+- **Aqueous:** False
+- **Other conditions:** Electrical discharge in a locally reducing, anoxic methane/ammonia-containing gas mixture over water; prompt dissolution into a cooler receiving solution. Bulk temperatures are environmental model values, not plasma temperatures.
+- **Mechanism:** Energetic fragmentation and carbon-nitrogen radical chemistry produce HCN. This is a lumped net transformation; hydrogen represents a redox coproduct rather than a measured HCN-specific yield.
+- **Reasoning / literature basis:** HCN production is part of the established reducing-atmosphere discharge framework underlying methional Strecker chemistry (Van Trump and Miller, 1972; Parker et al., 2011). The reaction node resolves only the cyanide-supply component of a much larger product mixture. A methane/ammonia-rich global atmosphere is not assumed: localized reducing plumes are the conditional setting. HCN volatilization, photolysis, polymerization, and capture efficiency remain significant integration constraints.
+  - element delta: {'H': 4}
+- **Critic score for this reaction:** 0.92
+
+### Step 2 — `rxn_003`: Discharge-associated acrolein generation
+
+- **Environment:** Surface
+- **Agents / energy sources:** —
+- **Temperature:** 300-330 K bulk gas and condensate; transient discharge channels are much hotter
+- **Pressure:** Approximately 1 atm
+- **Catalyst:** —
+- **Aqueous:** False
+- **Other conditions:** Electrical discharge through a water-vapor-containing reducing plume. Ammonia and reduced sulfur may coexist in the experimental gas mixture, although they are not stoichiometric reactants in this resolved carbonyl-forming flux. Capture acrolein in cool water.
+- **Mechanism:** A multistep radical and carbonyl-forming discharge subnetwork assembles a C3 unsaturated aldehyde from reduced carbon and water-derived oxygen. Hydrogen closes the formal net redox balance; the microscopic sequence is unresolved.
+- **Reasoning / literature basis:** Acrolein was detected in the methionine-producing discharge framework (Van Trump and Miller, 1972), subsequently discussed mechanistically by Parker et al. (2011). These observations support acrolein availability in the complete gas mixture, not a selective two-reactant methane-to-acrolein synthesis. This explicitly lumped node must therefore not be interpreted as an experimentally isolated elementary reaction or assigned a quantitative yield.
+  - element delta: {'C': -2}
+- **Critic score for this reaction:** 0.86
+
+### Step 3 — `rxn_008`: Methanethiol conjugate addition to acrolein
+
+- **Environment:** Surface
+- **Agents / energy sources:** —
+- **Temperature:** 300-330 K
+- **Pressure:** Approximately 1 atm
+- **Catalyst:** —
+- **Aqueous:** True
+- **Other conditions:** Approximately pH 7.5-9 in an anoxic receiving solution. Rapid contact of acrolein with trapped methanethiol is required. Mineral-covered pores or deeper water provide UV attenuation without assuming an ozone layer.
+- **Mechanism:** Methanethiol, through its thiolate fraction, adds to the beta carbon of acrolein. Proton transfer furnishes 3-(methylsulfanyl)propanal while retaining the aldehyde group.
+- **Reasoning / literature basis:** This sulfur-defining Michael addition is central to the Van Trump and Miller (1972) mechanism and the interpretation of sulfur-amino-acid products by Parker et al. (2011). No special mineral or engineered amine catalyst is required by the proposed prebiotic route. Its integrated yield at realistic concentrations remains uncertain because thiol volatilization, acrolein polymerization, and competing nucleophiles can prevent productive capture.
+- **Critic score for this reaction:** 0.95
+
+### Step 4 — `rxn_009`: Methional-ammonia imine formation
+
+- **Environment:** Surface
+- **Agents / energy sources:** —
+- **Temperature:** 300-330 K
+- **Pressure:** Approximately 1 atm
+- **Catalyst:** —
+- **Aqueous:** True
+- **Other conditions:** Approximately pH 8-9 with appreciable dissolved ammonia. The imine is a transient equilibrium species and is captured by cyanide in the same receiving solution; isolation or complete drying is not assumed.
+- **Mechanism:** Ammonia adds to methional to form a carbinolamine, followed by reversible dehydration to an imine or its protonated form.
+- **Reasoning / literature basis:** Methional-to-methionine Strecker conversion was established by Barger and Coyne (1928). Resolving its imine stage follows standard Strecker chemistry, but the supplied prebiotic studies do not independently quantify this intermediate. Water disfavors imine accumulation, so productive cyanide trapping is essential. The stated pool conditions are a proposed integration window rather than a demonstrated reproduction of the historical synthesis.
+- **Critic score for this reaction:** 0.9
+
+### Step 5 — `rxn_010`: Cyanide capture of the methional-derived imine
+
+- **Environment:** Surface
+- **Agents / energy sources:** —
+- **Temperature:** 300-330 K
+- **Pressure:** Approximately 1 atm
+- **Catalyst:** —
+- **Aqueous:** True
+- **Other conditions:** Approximately pH 8-9.2; HCN/CN- and ammonia/ammonium speciation are determined by pH. Retain volatile HCN and avoid exposing the accumulating organic intermediates to sustained unattenuated UV.
+- **Mechanism:** Cyanide attacks the planar imine or iminium carbon, followed by proton transfer to produce the alpha-aminonitrile. Without chiral control, both configurations form.
+- **Reasoning / literature basis:** Barger and Coyne (1928) established the methional-based Strecker transformation, and racemic methionine in sulfur-rich discharge residues is consistent with nonselective abiotic stereocenter formation (Parker et al., 2011). Cyanohydrin formation, imine hydrolysis, and cyanide loss compete with this step. These studies support the reaction family, not a measured yield for the particular environmental window specified here.
+- **Critic score for this reaction:** 0.93
+
+### Step 6 — `rxn_011`: Methionine aminonitrile hydration to methioninamide
+
+- **Environment:** Surface
+- **Agents / energy sources:** ['Hydronium ions from anoxic volcanic acidity']
+- **Temperature:** 350-370 K; proposed surface hydrolysis window
+- **Pressure:** Approximately 1 atm
+- **Catalyst:** Acid catalysis
+- **Aqueous:** True
+- **Other conditions:** A separate acidic stage, approximately pH 1-2, after cyanide incorporation. Sustained water contact is required; complete drying is counterproductive. Residence time and selectivity must be measured rather than assumed.
+- **Mechanism:** Nitrile protonation promotes water addition and proton-transfer rearrangements, producing the corresponding primary amide while retaining the carbon skeleton.
+- **Reasoning / literature basis:** Hydrolysis of methional-derived Strecker precursors is supported by the synthetic access demonstrated by Barger and Coyne (1928). The amide is the standard mechanistic intermediate of nitrile hydrolysis, not an independently established product of the cited prebiotic experiments. Hydrolysis at at most 370 K under naturally sustained acidity is an explicitly speculative integration step and a major kinetic bottleneck; precursor decomposition or reversal may compete.
+- **Critic score for this reaction:** 0.66
+
+### Step 7 — `rxn_012`: Methioninamide hydrolysis to racemic methionine
+
+- **Environment:** Surface
+- **Agents / energy sources:** ['Hydronium ions from anoxic volcanic acidity']
+- **Temperature:** 350-370 K; proposed surface hydrolysis window
+- **Pressure:** Approximately 1 atm
+- **Catalyst:** Acid catalysis
+- **Aqueous:** True
+- **Other conditions:** Continue the aqueous acidic stage at approximately pH 1-2, then cool the product solution. Released ammonia is predominantly ammonium under these conditions. Methionine protonation states are represented by its neutral parent formula.
+- **Mechanism:** Acid-catalyzed addition of water to the amide carbonyl and subsequent C-N bond cleavage yield the carboxylic acid and ammonia/ammonium. The pre-existing racemic alpha center is retained as an unresolved mixture.
+- **Reasoning / literature basis:** Barger and Coyne (1928) established access to methionine through the methional Strecker route; Barger and Weichselbaum (1931) assessed the historical overall yield at approximately 6% based on methional. That result does not validate this proposed mild geochemical hydrolysis stage or provide its individual yield. Amide hydrolysis may be slow, and extended heating can undermine accumulation. The network therefore treats environmentally compatible completion and preservation of methionine as unresolved bottlenecks.
+- **Critic score for this reaction:** 0.58
+
+## 5. Critic assessment of this pathway
+
+- Chemical feasibility: 0.84
+- Pathway coherence: 0.94
+- Environmental progression: 0.79
+- Target achievement: 0.82
+- Overall confidence: 0.85
+
+**Feedback:** This has a particularly close experimental analogue in the methanethiol-containing discharge experiments of Van Trump and Miller (1972). The balanced discharge equations are acceptable as declared lumped transformations, not selective elementary reactions. Historical methionine production supports the route family, but does not establish the unspecified mild hydrolysis schedule used to complete this particular network.
+
+**Reactions flagged as problematic:** `rxn_011`, `rxn_012`
+
+**Critic suggestions:**
+- Specify a discharge-over-water setting, gas composition, energy input and aqueous capture efficiencies for acrolein and HCN.
+- Separate evidence for methionine formation during environmental processing from any additional laboratory hydrolysis used for product analysis.
+- Provide explicit hydrolysis conditions and time-resolved aminonitrile, amide and methionine measurements.
+
+Your protocol must explicitly address each flagged reaction and each suggestion above, either by resolving it with literature-backed parameters or by stating why it cannot be resolved.
+
+## 6. Literature already cited by our system for this pathway
+
+The upstream agent already grounds this pathway in the papers below. **Start from these:** retrieve each one (including its supplementary information), and take reagent amounts, concentrations, pH, irradiation settings, temperatures, times, workup and analytical methods from their experimental sections. You may add any other primary sources you find, but cite them too.
+
+- **Parker et al. (2011)**
+  - Context from our literature review: "Parker et al.'s 2011 reanalysis of Miller's older H₂S experiment reports a methionine abundance of about **3 × 10⁻³ mol relative to glycine = 1**, essentially reproducing Van Trump and Miller's relative abundance."
+  - Context from our literature review: "The 1958 Miller experiment, rediscovered and analyzed by Eric T. Parker, H. James Cleaves, Michael P. Callahan, Jason P. Dworkin, Daniel P. Glavin, Antonio Lazcano and Jeffrey L. Bada in *Origins of Life and Evolution of Biospheres* in 2011, substantially strengthens this framework."
+- **Trump and Miller (1972)**
+  - Context from our literature review: "The strongest quantitative historical benchmark is from James E. Van Trump and Stanley L. Miller's 1972 *Science* paper, “Prebiotic synthesis of methionine.” They subjected CH₄, N₂, NH₃, H₂O and either H₂S or CH₃SH to electrical discharge and detected methionine, together with acrolein."
+  - Context from our literature review: "The methionine-to-glycine molar ratio was about **3 × 10⁻³**, close to Van Trump and Miller's 1972 value."
+- **Barger and Coyne (1928)**
+  - Context from our literature review: "The ability of methional to produce methionine through Strecker chemistry was established chemically by George Barger and Frederick Philip Coyne in 1928 in the *Biochemical Journal*."
+  - Context from our literature review: "**Barger & Coyne, 1928, *Biochemical Journal*.** They synthesized methionine by Strecker chemistry from 3-methylthiopropanal, cyanide and ammonia/ammonium reagents."
+- **Barger and Weichselbaum (1931)**
+  - Context from our literature review: "Their synthesis gave only about **6% methionine based on methional**, according to Barger and Weichselbaum's subsequent 1931 assessment, but it unambiguously established the structural transformation. citeturn707087search0turn707087search19"
+

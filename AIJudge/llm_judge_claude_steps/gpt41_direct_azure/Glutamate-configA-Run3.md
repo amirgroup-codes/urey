@@ -1,0 +1,13 @@
+## Step Scores
+
+| Reaction | Validity (0-5) | Conditions (0-5) | Novelty (0-5) | Justification |
+|----------|----------------|------------------|---------------|---------------|
+| rxn_001  | 2 | 2 | 2 | V: CO₂ + H₂ → succinate is a heavily lumped 4-carbon, multi-electron reduction with no catalyst, mechanism or rationale given, and the co-product water is omitted; such C4 build-up from CO₂/H₂ alone is not kinetically plausible as a single step. C: No environment, temperature, pH or catalyst stated; only an implicit anoxic aqueous H₂/CO₂ setting can be inferred, and no concentration or mineral catalyst (Fe⁰/FeS) is specified. N: Abiotic CO₂ reduction to carboxylic acids is a familiar prebiotic theme; lumping it is not a defensible new transformation. |
+| rxn_002  | 2 | 2 | 2 | V: Reductive carboxylation of succinate to α-ketoglutarate is the rTCA step that biologically requires thioester/ATP activation; as written with bare CO₂ + H₂ the regiochemistry and thermodynamics are doubtful, water by-product unlisted, and no rationale or citation. C: No stated conditions, catalyst or energy source; carboxylation of an unactivated CH₂ needs more than generic aqueous H₂/CO₂. N: Standard rTCA textbook step, with no non-obvious prebiotic surrogate for the activation chemistry. |
+| rxn_003  | 3 | 3 | 1 | V: Reductive amination of α-ketoglutarate with NH₃ and H₂ is balanced and chemically sound (known with metal/mineral catalysts), but no reaction type, catalyst or rationale is stated, and no racemic/stereochemical note despite the chiral L-glutamate InChI given. C: Consistent with a generic anoxic aqueous ammonia-bearing setting, but no environment, temperature, pH, NH₃ concentration or catalyst is specified. N: Textbook reductive amination, the canonical route to amino acids from 2-oxoacids. |
+
+**Mean scores (out of 5):** Validity [2.33], Conditions [2.33], Novelty [1.67] (n = 3)
+
+**Strengths:** The overall logic (CO₂ → C4 acid → α-ketoacid → amino acid) mirrors a chemically coherent reductive-TCA-like route, and the final reductive amination is a well-supported prebiotic transformation; atom bookkeeping is nearly correct apart from omitted water.
+
+**Weaknesses:** No environments, conditions, catalysts, mechanisms, rationales or citations anywhere; the first two steps compress demanding multi-electron and activation-dependent chemistry into single arrows without the thioester/mineral catalysis such steps are known to require; stereochemistry of the chiral target is unaddressed; novelty is limited to standard rTCA/reductive-amination chemistry.

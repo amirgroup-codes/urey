@@ -1,0 +1,15 @@
+## Step Scores
+
+| Reaction | Validity (0-5) | Conditions (0-5) | Novelty (0-5) | Justification |
+|----------|----------------|------------------|---------------|---------------|
+| rxn_001  | 3 | 3 | 1 | V: Debus–Radziszewski condensation of glyoxal/NH₃/formaldehyde to imidazole is sound and balanceable (water omitted), but no reaction type, rationale or citation is given. C: No conditions or environment stated; reagents are plausible prebiotic feedstocks, so generic at best. N: Classic, textbook-level prebiotic imidazole synthesis with only trivial variation. |
+| rxn_002  | 2 | 3 | 2 | V: Formula arithmetic works (hydroxymethylation then cyanide displacement, –H₂O), but regioselectivity is the key problem — imidazole hydroxymethylates preferentially at N1, not C4, and no rationale or evidence is offered. C: No conditions stated; aqueous HCN/CH₂O is prebiotically available but pH and concentration control for this selectivity is unaddressed. N: Direct C4-cyanomethylation of imidazole is a somewhat non-obvious one-pot element, though built from standard steps. |
+| rxn_003  | 3 | 3 | 1 | V: Nitrile hydrolysis to carboxylic acid with release of NH₃ is balanced and standard; no stated type or rationale. C: Unstated conditions; nitrile hydrolysis needs acid/base or heat, which is not specified but plausible in water. N: Textbook hydrolysis. |
+| rxn_004  | 1 | 2 | 1 | V: Major error — carbon count does not balance (C₇ inputs vs stated C₆ product), the stated product formula C₆H₈N₄O₂ is wrong for histidine aminonitrile (C₆H₈N₄), and a carboxylic acid cannot undergo Strecker chemistry; the required reduction to imidazole-4-acetaldehyde is missing. C: No conditions given, and the step implicitly demands a reductant/activation with no early-Earth source named. N: An unsound shortcut rather than a defensible innovation. |
+| rxn_005  | 2 | 3 | 1 | V: Aminonitrile hydrolysis to the amino acid plus NH₃ is correct in principle, but the step asserts the single (S) enantiomer with no resolution or asymmetric induction mechanism. C: No conditions stated; mild aqueous hydrolysis is plausible but unsupported. N: Standard Strecker-terminating hydrolysis. |
+
+**Mean scores (out of 5):** Validity [2.20], Conditions [2.80], Novelty [1.20] (n = 5)
+
+**Strengths:** The overall skeleton — Debus–Radziszewski imidazole formation, side-chain elaboration, then Strecker-type amino acid completion — is a chemically sensible strategy, and most individual transformations (imidazole condensation, nitrile hydrolysis) are well-precedented and mass-balanced.
+
+**Weaknesses:** The network supplies no environments, conditions, mechanisms, reaction types or literature support for any step, capping validity and conditions. rxn_004 is a hard chemical error: it is unbalanced in carbon, uses a wrong molecular formula, and attempts Strecker chemistry on a carboxylic acid where an aldehyde is required, breaking the route. Regiochemistry at imidazole C4 (rxn_002) and the stereochemical origin of the L-enantiomer (rxn_005) are asserted without justification. Novelty is low throughout, as the steps are classic textbook prebiotic transformations.

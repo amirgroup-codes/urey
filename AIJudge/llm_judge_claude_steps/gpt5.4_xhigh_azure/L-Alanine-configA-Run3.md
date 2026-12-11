@@ -1,0 +1,16 @@
+## Step Scores
+
+| Reaction | Validity (0-5) | Conditions (0-5) | Novelty (0-5) | Justification |
+|----------|----------------|------------------|---------------|---------------|
+| rxn_001  | 3 | 3 | 1 | V: CH₄ + N₂ → HCN is well known from spark/UV chemistry and can be balanced (H₂ by-product unlisted), but no reaction type, energy source or rationale is given in the step. C: No environment or conditions stated; the implied high-energy atmospheric setting is plausible on an anoxic early Earth but entirely generic. N: Classic Miller–Urey-type HCN generation, textbook with at most trivial variation. |
+| rxn_002  | 2 | 2 | 2 | V: CH₄ + CO₂ + H₂O → acetaldehyde is not a redox-balanced or kinetically plausible transformation as written (C–C coupling of a fully oxidized and a fully reduced carbon with no stated reductant or catalyst, excess oxygen unaccounted). C: Without a discharge, UV, or mineral catalyst specified, no realistic early-Earth setting supports this condensation. N: Single-step acetaldehyde from CH₄/CO₂ is non-standard, but it is unsupported rather than demonstrably defensible. |
+| rxn_003  | 4 | 3 | 1 | V: Acetaldehyde + NH₃ → ethanimine + H₂O is balanced and textbook-correct, though no rationale, equilibrium or hydration caveat is stated. C: Conditions unstated; aqueous ammonia at ambient temperature is generically plausible but not tied to any constraint. N: Standard imine condensation. |
+| rxn_004  | 4 | 3 | 0 | V: HCN addition to the imine gives 2-aminopropanenitrile correctly and is balanced; no rationale or pH dependence given. C: No conditions stated; near-neutral/slightly basic aqueous conditions are implied and plausible but generic. N: The canonical Strecker step, purely textbook. |
+| rxn_005  | 4 | 3 | 1 | V: Nitrile hydrolysis to alanine + NH₃ balances with 2 H₂O; amide intermediate and the need for acid/base catalysis are unmentioned. C: Unstated; hydrolysis requires heat or catalysis which is not specified, though plausible in warm water. N: Routine nitrile hydrolysis. |
+| rxn_006  | 1 | 2 | 2 | V: "DL-alanine → L-alanine" is not a chemical reaction; no mechanism, chiral influence or resolution partner is given, and the two molecules even share the same (S) InChI, so the step is incoherent as written. C: No symmetry-breaking agent (circularly polarized light, chiral mineral surface, Viedma ripening conditions) is specified for any environment. N: Enantioenrichment is a non-obvious goal, but as an abstract placeholder it is chemically undefined. |
+
+**Mean scores (out of 5):** Validity [3.00], Conditions [2.67], Novelty [1.17] (n = 6)
+
+**Strengths:** The core Strecker sequence (imine formation → cyanohydrin-type nitrile → hydrolysis) is chemically correct, balanced with reasonable coefficients, and uses only prebiotically available feedstocks; the pathway notes are honest about the speculative status of the final enantioenrichment step.
+
+**Weaknesses:** No reaction carries an environment tag, conditions, catalyst, temperature or citation, capping conditions scores. The acetaldehyde-generation step is redox-implausible as written, and the final DL→L step is an abstract placeholder with no chemistry (and identical InChIs for the two "different" molecules). Novelty is low throughout: this is the canonical textbook prebiotic route to alanine.

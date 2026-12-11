@@ -1,0 +1,660 @@
+{
+  "target_molecule": "Serine",
+  "network": {
+    "target_molecule": "Serine",
+    "overall_strategy": "The network is centered on two experimentally strong convergence motifs: (i) HCN/carbonyl chemistry making serine aminonitrile from glycolaldehyde, followed by mild aqueous hydrolysis to free serine, and (ii) glycine hydroxymethylation by formaldehyde. Surface photoredox chemistry feeds glycolaldehyde or serine aminonitrile from glycolonitrile, bisulfite chemistry stores reactive glycolaldehyde as a protected sulfonate adduct, hot modified-seawater chemistry supplies cyanide without requiring a globally reducing atmosphere, and hydrothermal Strecker chemistry is included only as a transient precursor-forming branch followed by cooler hydrolysis because serine is unstable during prolonged hot residence. Free serine is kept distinct from serine nitrile throughout.",
+    "molecules": [
+      {
+        "id": "mol_001",
+        "formula": "HCN",
+        "iupac_name": "methanenitrile",
+        "common_name": "hydrogen cyanide",
+        "inchi": "InChI=1S/CHN/c1-2/h1H",
+        "role": "hub_intermediate",
+        "environment_formed": null
+      },
+      {
+        "id": "mol_002",
+        "formula": "NH3",
+        "iupac_name": "azane",
+        "common_name": "ammonia",
+        "inchi": "InChI=1S/H3N/h1H3",
+        "role": "hub_intermediate",
+        "environment_formed": null
+      },
+      {
+        "id": "mol_003",
+        "formula": "H2O",
+        "iupac_name": "oxidane",
+        "common_name": "water",
+        "inchi": "InChI=1S/H2O/h1H2",
+        "role": "starting",
+        "environment_formed": null
+      },
+      {
+        "id": "mol_004",
+        "formula": "CH2O",
+        "iupac_name": "methanal",
+        "common_name": "formaldehyde",
+        "inchi": "InChI=1S/CH2O/c1-2/h1H2",
+        "role": "starting",
+        "environment_formed": null
+      },
+      {
+        "id": "mol_005",
+        "formula": "C2H3NO",
+        "iupac_name": "2-hydroxyethanenitrile",
+        "common_name": "glycolonitrile",
+        "inchi": "InChI=1S/C2H3NO/c3-1-2-4/h4H,2H2",
+        "role": "hub_intermediate",
+        "environment_formed": "Surface"
+      },
+      {
+        "id": "mol_006",
+        "formula": "H2S",
+        "iupac_name": "sulfane",
+        "common_name": "hydrogen sulfide",
+        "inchi": "InChI=1S/H2S/h1H2",
+        "role": "starting",
+        "environment_formed": null
+      },
+      {
+        "id": "mol_007",
+        "formula": "S",
+        "iupac_name": "sulfur",
+        "common_name": "elemental sulfur",
+        "inchi": "InChI=1S/S",
+        "role": "intermediate",
+        "environment_formed": "Surface"
+      },
+      {
+        "id": "mol_008",
+        "formula": "C2H4O2",
+        "iupac_name": "2-hydroxyethanal",
+        "common_name": "glycolaldehyde",
+        "inchi": "InChI=1S/C2H4O2/c3-1-2-4/h1,4H,2H2",
+        "role": "hub_intermediate",
+        "environment_formed": "Surface"
+      },
+      {
+        "id": "mol_009",
+        "formula": "H2SO3",
+        "iupac_name": "sulfurous acid",
+        "common_name": "bisulfite pool",
+        "inchi": "InChI=1S/H2O3S/c1-4(2)3/h(H2,1,2,3)",
+        "role": "hub_intermediate",
+        "environment_formed": null
+      },
+      {
+        "id": "mol_010",
+        "formula": "C2H7NO4S",
+        "iupac_name": "1-amino-2-hydroxyethane-1-sulfonic acid",
+        "common_name": "aminohydroxyethylsulfonate",
+        "inchi": null,
+        "role": "intermediate",
+        "environment_formed": "Surface"
+      },
+      {
+        "id": "mol_011",
+        "formula": "C3H6N2O",
+        "iupac_name": "2-amino-3-hydroxypropanenitrile",
+        "common_name": "serine aminonitrile",
+        "inchi": "InChI=1S/C3H6N2O/c4-1-3(5)2-6/h3,6H,2,5H2",
+        "role": "hub_intermediate",
+        "environment_formed": null
+      },
+      {
+        "id": "mol_012",
+        "formula": "C3H7NO3",
+        "iupac_name": "2-amino-3-hydroxypropanoic acid",
+        "common_name": "serine",
+        "inchi": "InChI=1S/C3H7NO3/c4-2(1-5)3(6)7/h2,5H,1,4H2,(H,6,7)",
+        "role": "target",
+        "environment_formed": "Surface"
+      },
+      {
+        "id": "mol_013",
+        "formula": "C2H4N2",
+        "iupac_name": "2-aminoacetonitrile",
+        "common_name": "glycine nitrile",
+        "inchi": "InChI=1S/C2H4N2/c3-1-2-4/h1,3H2",
+        "role": "intermediate",
+        "environment_formed": "Surface"
+      },
+      {
+        "id": "mol_014",
+        "formula": "C2H5NO2",
+        "iupac_name": "2-aminoacetic acid",
+        "common_name": "glycine",
+        "inchi": "InChI=1S/C2H5NO2/c3-1-2(4)5/h1,3H2,(H,4,5)",
+        "role": "hub_intermediate",
+        "environment_formed": "Surface"
+      },
+      {
+        "id": "mol_015",
+        "formula": "H3NO",
+        "iupac_name": "azanol",
+        "common_name": "hydroxylamine",
+        "inchi": "InChI=1S/H3NO/c1-2/h2H,1H2",
+        "role": "starting",
+        "environment_formed": null
+      }
+    ],
+    "reactions": [
+      {
+        "id": "rxn_001",
+        "name": "Cyanohydrin formation of glycolonitrile",
+        "inputs": [
+          "mol_004",
+          "mol_001"
+        ],
+        "outputs": [
+          "mol_005"
+        ],
+        "environment": "Surface",
+        "agents": null,
+        "conditions": {
+          "temperature": "280-320K",
+          "pressure": "1 atm",
+          "catalyst": null,
+          "aqueous": true,
+          "other": "Anoxic aqueous film or shallow pool; cyanide addition favored during concentration and wet-dry cycling."
+        },
+        "mechanism": "Nucleophilic addition of cyanide to formaldehyde forms the cyanohydrin glycolonitrile.",
+        "reasoning": "Glycolonitrile is a central C2 HCN product in cyanosulfidic networks and in the later thiophosphate serine-precursor work. The carbonyl-cyanide addition itself is standard prebiotic cyanohydrin chemistry and anchors later access to glycolaldehyde and serine aminonitrile (Patel et al., 2015; Ritson & Sutherland, 2023)."
+      },
+      {
+        "id": "rxn_002",
+        "name": "Sulfide-driven photoredox reduction of glycolonitrile to glycolaldehyde",
+        "inputs": [
+          "mol_005",
+          "mol_003",
+          "mol_006"
+        ],
+        "outputs": [
+          "mol_008",
+          "mol_002",
+          "mol_007"
+        ],
+        "environment": "Surface",
+        "agents": [
+          "UV light",
+          "cyanometallate photoredox mediator"
+        ],
+        "conditions": {
+          "temperature": "290-330K",
+          "pressure": "1 atm",
+          "catalyst": "cyanometallate photoredox mediator",
+          "aqueous": true,
+          "other": "UV-exposed shallow pool or stream; H2S is the stoichiometric reductant and elemental sulfur is the oxidized sulfur product in this net representation."
+        },
+        "mechanism": "Net reductive conversion of the nitrile carbon to an aldehyde with hydrolytic return of reduced nitrogen to the ammonia pool, driven by sulfide photoredox chemistry.",
+        "reasoning": "Patel et al. (2015) established sulfide-driven UV homologation of HCN-derived nitriles, and Ritson & Sutherland (2023) directly converted glycolonitrile to glycolaldehyde using thiophosphate photochemistry. This encoded H2S-to-S step is a redox-equivalent network summary rather than a single isolated elementary reaction, but it is more faithful to the literature than an H2-only shortcut; related photoredox variants also operate with sulfite/ferrocyanide (Xu et al., 2018)."
+      },
+      {
+        "id": "rxn_003",
+        "name": "Surface Strecker formation of serine aminonitrile",
+        "inputs": [
+          "mol_008",
+          "mol_002",
+          "mol_001"
+        ],
+        "outputs": [
+          "mol_011",
+          "mol_003"
+        ],
+        "environment": "Surface",
+        "agents": null,
+        "conditions": {
+          "temperature": "295-305K",
+          "pressure": "1 atm",
+          "catalyst": null,
+          "aqueous": true,
+          "other": "Alkaline aqueous setting around pH 9.2; no mineral catalyst required."
+        },
+        "mechanism": "Glycolaldehyde forms an imine with ammonia, then cyanide adds to give the aminonitrile.",
+        "reasoning": "This is the most secure serine-skeleton-forming step: glycolaldehyde undergoes Strecker addition with ammonia and cyanide to give serine aminonitrile. Rapid Ser-CN formation from glycolaldehyde at pH 9.2 was directly shown by Ritson, Battilocchio, Ley & Sutherland (2018); the same logic underlies Miller-type discharge synthesis more generally (Miller, 1957; Ring, Wolman, Friedmann & Miller, 1972)."
+      },
+      {
+        "id": "rxn_004",
+        "name": "Mild aqueous hydrolysis of serine aminonitrile",
+        "inputs": [
+          "mol_011",
+          "mol_003"
+        ],
+        "outputs": [
+          "mol_012",
+          "mol_002"
+        ],
+        "environment": "Surface",
+        "agents": null,
+        "conditions": {
+          "temperature": "300-340K",
+          "pressure": "1 atm",
+          "catalyst": null,
+          "aqueous": true,
+          "other": "Neutral to mildly basic pool or geothermal cycling; the balanced net stoichiometry uses 2 H2O per aminonitrile hydrolyzed."
+        },
+        "mechanism": "Stepwise nitrile hydration and hydrolysis through amide-like states gives the carboxyl group and releases ammonia.",
+        "reasoning": "Free serine is often inferred from hydrolysis of serine aminonitrile or other bound precursors rather than observed directly in the same pot. Nevertheless aminonitrile hydrolysis is chemically well grounded, and Miller argued that such hydrolysis can occur on week-scale laboratory timescales under relevant conditions (Miller, 1957). This node represents natural mild aqueous hydrolysis, not analytical strong-acid work-up."
+      },
+      {
+        "id": "rxn_005",
+        "name": "Bisulfite-ammonia trapping of glycolaldehyde",
+        "inputs": [
+          "mol_008",
+          "mol_002",
+          "mol_009"
+        ],
+        "outputs": [
+          "mol_010",
+          "mol_003"
+        ],
+        "environment": "Surface",
+        "agents": null,
+        "conditions": {
+          "temperature": "290-320K",
+          "pressure": "1 atm",
+          "catalyst": null,
+          "aqueous": true,
+          "other": "Dry-down and reconstitution or other concentrating surface cycles; bisulfite acts as reversible storage chemistry, not as a catalyst."
+        },
+        "mechanism": "Aldehyde capture by ammonia and bisulfite gives a stable aminohydroxysulfonate adduct.",
+        "reasoning": "Bisulfite reversibly traps glycolaldehyde and, with ammonia, forms a stable aminohydroxysulfonate that preserves the C2 aldehyde against loss during concentration. Ritson, Battilocchio, Ley & Sutherland (2018) demonstrated this protection explicitly; bisulfite is a storage or trapping reagent, not a selective serine catalyst."
+      },
+      {
+        "id": "rxn_006",
+        "name": "Cyanide release from the protected glycolaldehyde adduct to serine aminonitrile",
+        "inputs": [
+          "mol_010",
+          "mol_001"
+        ],
+        "outputs": [
+          "mol_011",
+          "mol_009"
+        ],
+        "environment": "Surface",
+        "agents": null,
+        "conditions": {
+          "temperature": "295-305K",
+          "pressure": "1 atm",
+          "catalyst": null,
+          "aqueous": true,
+          "other": "After pH reset to about 9.2; rapid conversion on hour timescales."
+        },
+        "mechanism": "Cyanide attacks the iminium-like carbon of the aminohydroxysulfonate, displacing sulfite/bisulfite and furnishing the aminonitrile.",
+        "reasoning": "Upon readjustment to alkaline conditions, cyanide converts the protected adduct to serine aminonitrile with sulfite or bisulfite release. This step closely follows the experimentally demonstrated protected Strecker sequence of Ritson, Battilocchio, Ley & Sutherland (2018)."
+      },
+      {
+        "id": "rxn_007",
+        "name": "Strecker formation of glycine nitrile",
+        "inputs": [
+          "mol_004",
+          "mol_001",
+          "mol_002"
+        ],
+        "outputs": [
+          "mol_013",
+          "mol_003"
+        ],
+        "environment": "Surface",
+        "agents": null,
+        "conditions": {
+          "temperature": "280-320K",
+          "pressure": "1 atm",
+          "catalyst": null,
+          "aqueous": true,
+          "other": "Anoxic aqueous solution; standard carbonyl-imine-cyanide chemistry."
+        },
+        "mechanism": "Formaldehyde and ammonia form an imine, followed by cyanide addition to yield aminoacetonitrile.",
+        "reasoning": "Aminoacetonitrile is a standard Strecker product from formaldehyde, ammonia, and cyanide and was explicitly detected in the modified-seawater formaldehyde and hydroxylamine system before glycine accumulated. This makes glycine nitrile the best-defined immediate precursor in that branch (Miller, 1957; Kamaluddin, Yanagawa & Egami, 1979)."
+      },
+      {
+        "id": "rxn_008",
+        "name": "Hydrolysis of glycine nitrile to glycine",
+        "inputs": [
+          "mol_013",
+          "mol_003"
+        ],
+        "outputs": [
+          "mol_014",
+          "mol_002"
+        ],
+        "environment": "Surface",
+        "agents": null,
+        "conditions": {
+          "temperature": "300-340K",
+          "pressure": "1 atm",
+          "catalyst": null,
+          "aqueous": true,
+          "other": "Prolonged aqueous exposure or geothermal cycling; the balanced net stoichiometry uses 2 H2O."
+        },
+        "mechanism": "Nitrile hydration and hydrolysis release ammonia and form glycine.",
+        "reasoning": "Hydrolysis of aminoacetonitrile to glycine is chemically analogous to other aminonitrile hydrolyses and is consistent with the sequence aminoacetonitrile to glycinamide to glycine followed in modified-seawater studies (Miller, 1957; Kamaluddin, Yanagawa & Egami, 1979)."
+      },
+      {
+        "id": "rxn_009",
+        "name": "Hydroxymethylation of glycine to serine",
+        "inputs": [
+          "mol_014",
+          "mol_004"
+        ],
+        "outputs": [
+          "mol_012"
+        ],
+        "environment": "Surface",
+        "agents": null,
+        "conditions": {
+          "temperature": "333-353K",
+          "pressure": "1 atm",
+          "catalyst": null,
+          "aqueous": true,
+          "other": "Weakly acidic warm pool, or mildly warm near-neutral pool; no solid catalyst required."
+        },
+        "mechanism": "C-C bond formation at the alpha carbon of glycine by formaldehyde-derived hydroxymethylation gives serine.",
+        "reasoning": "Glycine plus formaldehyde gives serine under homogeneous aqueous conditions without a mineral catalyst. Serine formation was reported at pH 3.3-3.7 and 60-80 C by Ivanov & Ivanov (1983), and Mohammed et al. (2017) mapped the broader nonenzymatic glycine-formaldehyde network while emphasizing that selectivity is limited."
+      },
+      {
+        "id": "rxn_010",
+        "name": "Modified-seawater generation of cyanide from formaldehyde and hydroxylamine",
+        "inputs": [
+          "mol_004",
+          "mol_015"
+        ],
+        "outputs": [
+          "mol_001",
+          "mol_003"
+        ],
+        "environment": "Surface",
+        "agents": [
+          "kaolin",
+          "montmorillonite",
+          "dissolved Zn2+/Fe3+/Cu2+/Co2+/Mn2+ salts"
+        ],
+        "conditions": {
+          "temperature": "375-380K",
+          "pressure": "1 atm",
+          "catalyst": null,
+          "aqueous": true,
+          "other": "Modified seawater near pH 5.5; net stoichiometry is CH2O + NH2OH -> HCN + 2 H2O through formaldoxime-like intermediates."
+        },
+        "mechanism": "Formaldoxime formation followed by dehydration and rearrangement under hot modified-seawater conditions gives cyanide within a broader carbonyl-nitrogen network.",
+        "reasoning": "Hot formaldehyde plus hydroxylamine chemistry in modified seawater generated cyanide before downstream amino acids appeared. This node is a compressed net representation via formaldoxime and related intermediates, not a claim that one isolated elementary step was measured. The metal and clay mixture modulates the network but is not a uniquely established serine catalyst (Hatanaka & Egami, 1977; Kamaluddin, Yanagawa & Egami, 1979)."
+      },
+      {
+        "id": "rxn_011",
+        "name": "Hydrothermal Strecker formation of serine aminonitrile",
+        "inputs": [
+          "mol_008",
+          "mol_002",
+          "mol_001"
+        ],
+        "outputs": [
+          "mol_011",
+          "mol_003"
+        ],
+        "environment": "Hydrothermal",
+        "agents": [
+          "iron sulfide and magnetite redox-buffering minerals"
+        ],
+        "conditions": {
+          "temperature": "420-440K",
+          "pressure": "10-100 bar",
+          "catalyst": null,
+          "aqueous": true,
+          "other": "Vent-margin or subseafloor fluid; rapid cooling and export are required because free serine is unstable during prolonged hot residence."
+        },
+        "mechanism": "Thermally accelerated Strecker addition to glycolaldehyde in concentrated hydrothermal organics produces the aminonitrile precursor.",
+        "reasoning": "Hydrothermal Strecker chemistry at about 150 C and elevated pressure produced serine among other amino acids when formaldehyde, cyanide, and ammonium feedstocks were supplied (Hennet, Holm & Engel, 1992). Because serine decomposes rapidly near 200 C under reducing mineral-buffered conditions, this edge is justified only as transient precursor formation with rapid cooling or export, not prolonged hot-water accumulation (Andersson & Holm, 2000)."
+      },
+      {
+        "id": "rxn_012",
+        "name": "One-pot cyanosulfidic conversion of glycolonitrile to serine aminonitrile",
+        "inputs": [
+          "mol_005",
+          "mol_001",
+          "mol_006"
+        ],
+        "outputs": [
+          "mol_011",
+          "mol_007"
+        ],
+        "environment": "Surface",
+        "agents": [
+          "UV light",
+          "cyanometallate photoredox mediator"
+        ],
+        "conditions": {
+          "temperature": "290-320K",
+          "pressure": "1 atm",
+          "catalyst": "cyanometallate photoredox mediator",
+          "aqueous": true,
+          "other": "UV-exposed shallow pool; net shorthand for a multi-step cyanosulfidic sequence in which HCN can supply the incorporated amino nitrogen."
+        },
+        "mechanism": "UV-driven reductive homologation converts HCN-derived C2 nitrile chemistry into the C3 aminonitrile through sequential reduction, C-C bond formation, and imine-cyanide trapping.",
+        "reasoning": "UV-driven cyanosulfidic networks can move directly from HCN-derived C2 nitriles to serine aminonitrile without an externally supplied ammonia step; Patel et al. (2015) established the sulfide photoredox framework, Xu et al. (2018) directly quantified Ser-CN in a related sulfite-ferrocyanide system, and Ritson & Sutherland (2023) obtained higher Ser-CN yield with thiophosphate. The present H2S-to-S stoichiometry is a literature-guided net compression that makes the need for a stoichiometric reductant explicit."
+      }
+    ],
+    "pathways": [
+      {
+        "pathway_id": "P1",
+        "name": "Canonical surface glycolaldehyde Strecker route",
+        "description": "Direct alkaline aqueous Strecker conversion of glycolaldehyde to serine aminonitrile followed by mild hydrolysis to serine.",
+        "reaction_sequence": [
+          "rxn_003",
+          "rxn_004"
+        ],
+        "key_intermediates": [
+          "mol_008",
+          "mol_011"
+        ]
+      },
+      {
+        "pathway_id": "P2",
+        "name": "Bisulfite-protected glycolaldehyde route",
+        "description": "Glycolaldehyde is first stabilized as the aminohydroxysulfonate adduct, then released into serine aminonitrile chemistry by cyanide and hydrolyzed to serine.",
+        "reaction_sequence": [
+          "rxn_005",
+          "rxn_006",
+          "rxn_004"
+        ],
+        "key_intermediates": [
+          "mol_010",
+          "mol_011"
+        ]
+      },
+      {
+        "pathway_id": "P3",
+        "name": "Photoredox glycolonitrile to glycolaldehyde then Strecker",
+        "description": "HCN-derived glycolonitrile is photoreduced to glycolaldehyde, which then enters the canonical Strecker route to serine.",
+        "reaction_sequence": [
+          "rxn_001",
+          "rxn_002",
+          "rxn_003",
+          "rxn_004"
+        ],
+        "key_intermediates": [
+          "mol_005",
+          "mol_008",
+          "mol_011"
+        ]
+      },
+      {
+        "pathway_id": "P4",
+        "name": "Photoredox plus bisulfite storage route",
+        "description": "Photoredox chemistry supplies glycolaldehyde from glycolonitrile, after which bisulfite storage and cyanide release give serine aminonitrile and then serine.",
+        "reaction_sequence": [
+          "rxn_001",
+          "rxn_002",
+          "rxn_005",
+          "rxn_006",
+          "rxn_004"
+        ],
+        "key_intermediates": [
+          "mol_005",
+          "mol_008",
+          "mol_010",
+          "mol_011"
+        ]
+      },
+      {
+        "pathway_id": "P5",
+        "name": "One-pot cyanosulfidic serine aminonitrile route",
+        "description": "Glycolonitrile produced from formaldehyde and HCN is converted directly to serine aminonitrile in a UV sulfide-driven network, then hydrolyzed to serine.",
+        "reaction_sequence": [
+          "rxn_001",
+          "rxn_012",
+          "rxn_004"
+        ],
+        "key_intermediates": [
+          "mol_005",
+          "mol_011"
+        ]
+      },
+      {
+        "pathway_id": "P6",
+        "name": "Direct glycine hydroxymethylation route",
+        "description": "An independent non-Strecker branch in which glycine reacts directly with formaldehyde to yield serine.",
+        "reaction_sequence": [
+          "rxn_009"
+        ],
+        "key_intermediates": [
+          "mol_014"
+        ]
+      },
+      {
+        "pathway_id": "P7",
+        "name": "Formaldehyde cyanide glycine route",
+        "description": "Formaldehyde, ammonia, and cyanide first give glycine nitrile, which hydrolyzes to glycine and is then hydroxymethylated by formaldehyde to serine.",
+        "reaction_sequence": [
+          "rxn_007",
+          "rxn_008",
+          "rxn_009"
+        ],
+        "key_intermediates": [
+          "mol_013",
+          "mol_014"
+        ]
+      },
+      {
+        "pathway_id": "P8",
+        "name": "Modified-seawater hydroxylamine to glycine route",
+        "description": "Hot modified-seawater chemistry generates cyanide from formaldehyde and hydroxylamine; that cyanide then feeds glycine nitrile formation, hydrolysis to glycine, and final hydroxymethylation to serine.",
+        "reaction_sequence": [
+          "rxn_010",
+          "rxn_007",
+          "rxn_008",
+          "rxn_009"
+        ],
+        "key_intermediates": [
+          "mol_001",
+          "mol_013",
+          "mol_014"
+        ]
+      },
+      {
+        "pathway_id": "P9",
+        "name": "Hydrothermal Strecker with post-cooling hydrolysis",
+        "description": "Serine aminonitrile is formed under hydrothermal Strecker conditions and then hydrolyzed only after transfer to cooler aqueous settings, avoiding prolonged hot exposure of free serine.",
+        "reaction_sequence": [
+          "rxn_011",
+          "rxn_004"
+        ],
+        "key_intermediates": [
+          "mol_011"
+        ]
+      },
+      {
+        "pathway_id": "P10",
+        "name": "Modified-seawater HCN feeding canonical Strecker serine synthesis",
+        "description": "Cyanide generated from formaldehyde and hydroxylamine in hot modified seawater is used in the canonical glycolaldehyde Strecker step, followed by hydrolysis to serine.",
+        "reaction_sequence": [
+          "rxn_010",
+          "rxn_003",
+          "rxn_004"
+        ],
+        "key_intermediates": [
+          "mol_001",
+          "mol_011"
+        ]
+      }
+    ],
+    "hub_molecules": [
+      "mol_001",
+      "mol_004",
+      "mol_005",
+      "mol_008",
+      "mol_009",
+      "mol_011",
+      "mol_012",
+      "mol_014"
+    ],
+    "convergence_points": [
+      {
+        "molecule_id": "mol_001",
+        "incoming_reactions": [
+          "rxn_010"
+        ],
+        "outgoing_reactions": [
+          "rxn_001",
+          "rxn_003",
+          "rxn_006",
+          "rxn_007",
+          "rxn_011",
+          "rxn_012"
+        ]
+      },
+      {
+        "molecule_id": "mol_005",
+        "incoming_reactions": [
+          "rxn_001"
+        ],
+        "outgoing_reactions": [
+          "rxn_002",
+          "rxn_012"
+        ]
+      },
+      {
+        "molecule_id": "mol_008",
+        "incoming_reactions": [
+          "rxn_002"
+        ],
+        "outgoing_reactions": [
+          "rxn_003",
+          "rxn_005",
+          "rxn_011"
+        ]
+      },
+      {
+        "molecule_id": "mol_011",
+        "incoming_reactions": [
+          "rxn_003",
+          "rxn_006",
+          "rxn_011",
+          "rxn_012"
+        ],
+        "outgoing_reactions": [
+          "rxn_004"
+        ]
+      },
+      {
+        "molecule_id": "mol_014",
+        "incoming_reactions": [
+          "rxn_008"
+        ],
+        "outgoing_reactions": [
+          "rxn_009"
+        ]
+      },
+      {
+        "molecule_id": "mol_012",
+        "incoming_reactions": [
+          "rxn_004",
+          "rxn_009"
+        ],
+        "outgoing_reactions": []
+      }
+    ]
+  },
+  "config": "D"
+}

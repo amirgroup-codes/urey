@@ -1,0 +1,14 @@
+## Step Scores
+
+| Reaction | Validity (0-5) | Conditions (0-5) | Novelty (0-5) | Justification |
+|----------|----------------|------------------|---------------|---------------|
+| rxn_001  | 1 | 2 | 1 | V: CH₂O + CH₃CHO cannot give C₃H₆O₃ — the aldol product is 3-hydroxypropanal (C₃H₆O₂); an oxygen/carbon source is missing, a major balance error, and the product is also a dead end in the network. C: No conditions, catalyst (base/mineral) or environment stated; formose-type chemistry is plausible on early Earth but nothing here is specified. N: Aldol/formose chemistry is textbook, and as written it is incorrect. |
+| rxn_002  | 3 | 3 | 1 | V: Strecker synthesis of glycine from formaldehyde, HCN and ammonia is sound (water for nitrile hydrolysis implicit), but no reaction type or rationale is given. C: No conditions stated; reagents are canonical prebiotic feedstocks, so generic plausibility only. N: Classic textbook prebiotic Strecker synthesis. |
+| rxn_003  | 3 | 2 | 3 | V: Glycine + acetaldehyde aldol to 2-amino-3-hydroxybutanoate is known (Cu(II)/metal-complex-mediated, threonine-aldolase analogue), balanced, but no catalyst, mechanism or diastereoselectivity discussion is given and the uncatalysed reaction is very slow. C: No stated catalyst, pH or metal ion, which this condensation essentially requires; nothing tied to any environment. N: Non-enzymatic glycine α-carbon aldol with acetaldehyde is a non-obvious, defensible route to threonine. |
+| rxn_004  | 2 | 2 | 1 | V: A bare conversion of the constitutional formula to the (2S,3R) stereoisomer with no resolving agent, catalyst or mechanism; stereochemical outcome is unjustified and racemic/allo mixtures are ignored. C: No conditions, energy source or chiral influence stated for an enantio/diastereo-enrichment step. N: Implicit resolution/epimerisation is a routine notion and here is left unspecified. |
+
+**Mean scores (out of 5):** Validity [2.25], Conditions [2.25], Novelty [1.50] (n = 4)
+
+**Strengths:** The overall logic — Strecker glycine followed by an acetaldehyde aldol to threonine — is a chemically credible and reasonably economical prebiotic route using only canonical feedstocks; rxn_003 in particular reflects genuine non-enzymatic threonine chemistry.
+
+**Weaknesses:** No environments, conditions, catalysts, mechanisms or citations are supplied anywhere, capping all steps at generic levels. rxn_001 is stoichiometrically and chemically wrong and produces an unused dead-end intermediate. The final step asserts stereochemical resolution with no chiral agent or mechanism, and diastereoselectivity (threonine vs. allothreonine) is never addressed.

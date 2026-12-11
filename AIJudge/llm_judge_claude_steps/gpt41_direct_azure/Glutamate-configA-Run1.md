@@ -1,0 +1,13 @@
+## Step Scores
+
+| Reaction | Validity (0-5) | Conditions (0-5) | Novelty (0-5) | Justification |
+|----------|----------------|------------------|---------------|---------------|
+| rxn_001  | 2 | 2 | 1 | V: A heavily lumped 4CO₂ + 7H₂ → succinate conversion omits water as a product and skips all intermediates (formate, acetate, pyruvate…); plausible overall in reductive geochemistry but unsupported as a single step, with no reaction type or rationale. C: No environment, catalyst, temperature or pressure stated; CO₂/H₂ reduction implies a hydrothermal setting where metal-sulfide/awaruite catalysis would be essential but is not mentioned. N: Essentially the standard rTCA-type CO₂ reduction concept, stated without any non-obvious element. |
+| rxn_002  | 2 | 2 | 2 | V: Reductive carboxylation of succinate to 2-oxoglutarate normally requires thioester (succinyl-CoA) activation; direct carboxylation of free succinate at an unactivated CH₂ is kinetically very doubtful, water by-product omitted, no mechanism given. C: No conditions, catalyst or environment specified; such a carboxylation would demand specific mineral catalysis/high pCO₂ that is not argued. N: Abiotic carboxylation of succinate to α-ketoglutarate is a somewhat non-obvious lumped transformation but closely mirrors the known rTCA step. |
+| rxn_003  | 3 | 2 | 1 | V: Reductive amination of α-ketoglutarate with NH₃ and H₂ is sound and balanced (imine then reduction), but no reaction type, catalyst or rationale is stated, and the stereospecific L-glutamate InChI is unjustified for an abiotic route. C: No temperature, pH, NH₃ concentration or catalyst given; H₂-driven reduction needs a metal/sulfide catalyst that is not specified. N: Reductive amination of a 2-oxoacid to an amino acid is a textbook prebiotic/biochemical step. |
+
+**Mean scores (out of 5):** Validity [2.33], Conditions [2.00], Novelty [1.33] (n = 3)
+
+**Strengths:** The route is short, chemically coherent in outline, and uses only permitted feedstocks (CO₂, H₂, NH₃); the final reductive amination is a well-supported way to reach glutamate from α-ketoglutarate.
+
+**Weaknesses:** Every step lacks an environment tag, conditions, catalysts, mechanism or literature support; two steps lump many elementary transformations into one and omit water as a product; the succinate carboxylation ignores the thioester activation that makes this step feasible; and the stereochemistry of the glutamate product is asserted without any chiral influence.

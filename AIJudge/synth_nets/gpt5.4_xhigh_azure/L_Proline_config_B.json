@@ -1,0 +1,614 @@
+{
+  "target_molecule": "L-Proline",
+  "network": {
+    "target_molecule": "L-Proline",
+    "overall_strategy": "Use succinaldehyde as a C4 dialdehyde hub that is intrinsically predisposed to five-membered-ring chemistry. In anoxic H2-bearing surface geothermal pools, succinaldehyde undergoes reductive amination either directly to 1-pyrroline or first to gamma-aminobutyraldehyde; the aminoaldehyde can then cyclize explicitly or be trapped immediately by HCN as the cyclic imine forms. From 1-pyrroline, Strecker-type cyanation gives proline nitrile, and controlled hydrolysis proceeds either directly to racemic proline or through a prolinamide relay; one-pot cyanation-plus-hydrolysis variants are also included where the same pool experiences sequential concentration and rehydration. L-proline is obtained only by explicit physical resolution of racemic proline on a handed mineral interface, with a D-rich residual stream represented separately. This avoids unsupported direct CO2 carboxylation and keeps all H2, H2O, and NH3 bookkeeping explicit.",
+    "molecules": [
+      {
+        "id": "mol_001",
+        "formula": "H2",
+        "iupac_name": "dihydrogen",
+        "common_name": "hydrogen",
+        "inchi": "InChI=1S/H2/h1H",
+        "role": "starting",
+        "environment_formed": null
+      },
+      {
+        "id": "mol_002",
+        "formula": "H2O",
+        "iupac_name": "oxidane",
+        "common_name": "water",
+        "inchi": "InChI=1S/H2O/h1H2",
+        "role": "starting",
+        "environment_formed": null
+      },
+      {
+        "id": "mol_003",
+        "formula": "NH3",
+        "iupac_name": "azane",
+        "common_name": "ammonia",
+        "inchi": "InChI=1S/H3N/h1H3",
+        "role": "starting",
+        "environment_formed": null
+      },
+      {
+        "id": "mol_004",
+        "formula": "HCN",
+        "iupac_name": "hydrogen cyanide",
+        "common_name": "hydrocyanic acid",
+        "inchi": "InChI=1S/CHN/c1-2/h1H",
+        "role": "starting",
+        "environment_formed": null
+      },
+      {
+        "id": "mol_005",
+        "formula": "C4H6O2",
+        "iupac_name": "butane-1,4-dial",
+        "common_name": "succinaldehyde",
+        "inchi": "InChI=1S/C4H6O2/c5-3-1-2-4-6/h3-4H,1-2H2",
+        "role": "starting",
+        "environment_formed": null
+      },
+      {
+        "id": "mol_006",
+        "formula": "C4H9NO",
+        "iupac_name": "4-aminobutanal",
+        "common_name": "gamma-aminobutyraldehyde",
+        "inchi": "InChI=1S/C4H9NO/c5-3-1-2-4-6/h4H,1-3,5H2",
+        "role": "hub_intermediate",
+        "environment_formed": "Surface"
+      },
+      {
+        "id": "mol_007",
+        "formula": "C4H7N",
+        "iupac_name": "2,3,4,5-tetrahydro-1H-pyrrole",
+        "common_name": "1-pyrroline",
+        "inchi": "InChI=1S/C4H7N/c1-2-4-5-3-1/h3H,1-2,4H2",
+        "role": "hub_intermediate",
+        "environment_formed": "Surface"
+      },
+      {
+        "id": "mol_008",
+        "formula": "C5H8N2",
+        "iupac_name": "pyrrolidine-2-carbonitrile",
+        "common_name": "proline nitrile",
+        "inchi": "InChI=1S/C5H8N2/c6-4-5-2-1-3-7-5/h5,7H,1-3H2",
+        "role": "hub_intermediate",
+        "environment_formed": "Surface"
+      },
+      {
+        "id": "mol_009",
+        "formula": "C5H10N2O",
+        "iupac_name": "pyrrolidine-2-carboxamide",
+        "common_name": "prolinamide",
+        "inchi": "InChI=1S/C5H10N2O/c6-5(8)4-2-1-3-7-4/h4,7H,1-3H2,(H2,6,8)",
+        "role": "hub_intermediate",
+        "environment_formed": "Surface"
+      },
+      {
+        "id": "mol_010",
+        "formula": "C5H9NO2",
+        "iupac_name": "pyrrolidine-2-carboxylic acid",
+        "common_name": "DL-proline",
+        "inchi": "InChI=1S/C5H9NO2/c7-5(8)4-2-1-3-6-4/h4,6H,1-3H2,(H,7,8)",
+        "role": "hub_intermediate",
+        "environment_formed": "Surface"
+      },
+      {
+        "id": "mol_011",
+        "formula": "C5H9NO2",
+        "iupac_name": "(2S)-pyrrolidine-2-carboxylic acid",
+        "common_name": "L-proline",
+        "inchi": "InChI=1S/C5H9NO2/c7-5(8)4-2-1-3-6-4/h4,6H,1-3H2,(H,7,8)/t4-/m0/s1",
+        "role": "target",
+        "environment_formed": "Surface"
+      },
+      {
+        "id": "mol_012",
+        "formula": "C5H9NO2",
+        "iupac_name": "(2R)-pyrrolidine-2-carboxylic acid",
+        "common_name": "D-proline",
+        "inchi": "InChI=1S/C5H9NO2/c7-5(8)4-2-1-3-6-4/h4,6H,1-3H2,(H,7,8)/t4-/m1/s1",
+        "role": "intermediate",
+        "environment_formed": "Surface"
+      }
+    ],
+    "reactions": [
+      {
+        "id": "rxn_001",
+        "name": "Telescoped reductive amination and cyclization of succinaldehyde",
+        "inputs": [
+          "mol_005",
+          "mol_003",
+          "mol_001"
+        ],
+        "outputs": [
+          "mol_007",
+          "mol_002"
+        ],
+        "environment": "Surface",
+        "agents": [
+          "Fe-Ni metal surface"
+        ],
+        "conditions": {
+          "temperature": "335-360K",
+          "pressure": "1 atm",
+          "catalyst": "Fe-Ni metal surface",
+          "aqueous": "true",
+          "other": "Anoxic subaerial geothermal field; gas-water-mineral interface on reduced Fe-Ni grains; pH 7-9; lower water activity during drying favors telescoped ring closure while limited H2 suppresses overreduction."
+        },
+        "mechanism": "One aldehyde first undergoes reductive amination on the Fe-Ni surface; the resulting aminoaldehyde cyclizes intramolecularly and dehydrates to the cyclic imine without needing to accumulate in bulk solution.",
+        "reasoning": "This is chemically equivalent to mono-reductive amination of one aldehyde followed by spontaneous cyclodehydration of the resulting gamma-aminobutyraldehyde. Succinaldehyde is predisposed to five-membered closure, and explicit H2 on a reduced metal surface accounts for the necessary reduction without hidden redox assumptions. Lower water activity favors the telescoped outcome over accumulation of the open-chain aminoaldehyde."
+      },
+      {
+        "id": "rxn_002",
+        "name": "Mono-reductive amination of succinaldehyde to 4-aminobutanal",
+        "inputs": [
+          "mol_005",
+          "mol_003",
+          "mol_001"
+        ],
+        "outputs": [
+          "mol_006",
+          "mol_002"
+        ],
+        "environment": "Surface",
+        "agents": [
+          "Fe-Ni metal surface"
+        ],
+        "conditions": {
+          "temperature": "320-345K",
+          "pressure": "1 atm",
+          "catalyst": "Fe-Ni metal surface",
+          "aqueous": "true",
+          "other": "Same anoxic geothermal setting as rxn_001 but under wetter phases and shorter catalyst contact times; pH 7-9; monoamination can outpace full ring closure."
+        },
+        "mechanism": "One aldehyde forms an imine with ammonia and is reduced by H2 activated on the metal surface, leaving the second aldehyde intact.",
+        "reasoning": "Under wetter or shorter-contact conditions the first reductive amination product can accumulate before it cyclizes. The open-chain aminoaldehyde is likely transient, but it is a chemically reasonable branch point because it is the immediate precursor to both 1-pyrroline and direct cyanide capture."
+      },
+      {
+        "id": "rxn_003",
+        "name": "Cyclodehydration of 4-aminobutanal to 1-pyrroline",
+        "inputs": [
+          "mol_006"
+        ],
+        "outputs": [
+          "mol_007",
+          "mol_002"
+        ],
+        "environment": "Surface",
+        "agents": null,
+        "conditions": {
+          "temperature": "300-330K",
+          "pressure": "1 atm",
+          "catalyst": null,
+          "aqueous": "true",
+          "other": "Concentrating aqueous film or pool, neutral to mildly basic, anoxic."
+        },
+        "mechanism": "The amine attacks the aldehyde intramolecularly to give a cyclic hemiaminal, which dehydrates to the imine.",
+        "reasoning": "Gamma-aminobutyraldehyde is expected to equilibrate readily with 1-pyrroline. No extra redox reagent is needed; only explicit water loss must be tracked. This is one of the most secure steps in the network."
+      },
+      {
+        "id": "rxn_004",
+        "name": "Direct cyanide trapping of the aminoaldehyde/cyclic-imine pool to proline nitrile",
+        "inputs": [
+          "mol_006",
+          "mol_004"
+        ],
+        "outputs": [
+          "mol_008",
+          "mol_002"
+        ],
+        "environment": "Surface",
+        "agents": null,
+        "conditions": {
+          "temperature": "300-325K",
+          "pressure": "1 atm",
+          "catalyst": null,
+          "aqueous": "true",
+          "other": "HCN-rich evaporitic or geothermal pool; NH3/NH4+ buffering keeps a small CN- fraction available; aminoaldehyde is trapped as soon as it cyclizes."
+        },
+        "mechanism": "4-Aminobutanal equilibrates with 1-pyrroline; cyanide adds to the transient cyclic imine and the net transformation expels water from the aminoaldehyde pool.",
+        "reasoning": "Because gamma-aminobutyraldehyde continually equilibrates with the cyclic imine, dissolved HCN can trap that transient imine directly. This telescoped step is chemically conservative: it is simply cyclization plus imine cyanation with explicit water loss, not a novel transformation."
+      },
+      {
+        "id": "rxn_005",
+        "name": "Strecker capture of 1-pyrroline to proline nitrile",
+        "inputs": [
+          "mol_007",
+          "mol_004"
+        ],
+        "outputs": [
+          "mol_008"
+        ],
+        "environment": "Surface",
+        "agents": null,
+        "conditions": {
+          "temperature": "300-320K",
+          "pressure": "1 atm",
+          "catalyst": null,
+          "aqueous": "true",
+          "other": "HCN-rich drying film or pool, mildly basic with NH3/NH4+ buffering, anoxic."
+        },
+        "mechanism": "Cyanide attacks the electrophilic imine carbon of the cyclic imine to give racemic 2-cyanopyrrolidine.",
+        "reasoning": "Cyanide addition to a cyclic imine is classical Strecker-type chemistry and yields the racemic nitrile expected from an achiral pool. This route relies on imine reactivity rather than poorly supported direct carboxylation chemistry."
+      },
+      {
+        "id": "rxn_006",
+        "name": "Full hydrolysis of proline nitrile to racemic proline",
+        "inputs": [
+          "mol_008",
+          "mol_002"
+        ],
+        "outputs": [
+          "mol_010",
+          "mol_003"
+        ],
+        "environment": "Surface",
+        "agents": null,
+        "conditions": {
+          "temperature": "340-370K",
+          "pressure": "1 atm",
+          "catalyst": null,
+          "aqueous": "true",
+          "other": "Later wet phase of the same geothermal pool; prolonged heating and pH cycling from mildly acidic to mildly basic drive complete nitrile hydrolysis."
+        },
+        "mechanism": "The nitrile is hydrated to the amide and then further hydrolyzed to the carboxylic acid, releasing ammonia overall.",
+        "reasoning": "Hot aqueous nitrile hydrolysis to amino acids is prebiotically plausible but slow, so the step is assigned to prolonged wet heating in the same pool. Two waters are made explicit and NH3 is released explicitly, keeping the bookkeeping transparent. This is the chemically conservative completion of a Strecker sequence."
+      },
+      {
+        "id": "rxn_007",
+        "name": "Partial hydrolysis of proline nitrile to prolinamide",
+        "inputs": [
+          "mol_008",
+          "mol_002"
+        ],
+        "outputs": [
+          "mol_009"
+        ],
+        "environment": "Surface",
+        "agents": null,
+        "conditions": {
+          "temperature": "320-345K",
+          "pressure": "1 atm",
+          "catalyst": null,
+          "aqueous": "true",
+          "other": "Shorter or less water-rich wet phase in the same anoxic pool; partial hydrolysis is favored over full conversion."
+        },
+        "mechanism": "First hydration of the nitrile gives the corresponding carboxamide.",
+        "reasoning": "Partial hydrolysis of an amino nitrile to the corresponding amide is a standard intermediate stage. Including this node allows a realistic hydrolysis relay rather than forcing every nitrile directly to the acid under all conditions."
+      },
+      {
+        "id": "rxn_008",
+        "name": "Hydrolysis of prolinamide to racemic proline",
+        "inputs": [
+          "mol_009",
+          "mol_002"
+        ],
+        "outputs": [
+          "mol_010",
+          "mol_003"
+        ],
+        "environment": "Surface",
+        "agents": null,
+        "conditions": {
+          "temperature": "340-370K",
+          "pressure": "1 atm",
+          "catalyst": null,
+          "aqueous": "true",
+          "other": "Continued rewetting and hot exposure after prolinamide accumulation; anoxic, with repeated geothermal cycling."
+        },
+        "mechanism": "Amide hydrolysis furnishes the carboxylic acid and releases ammonia.",
+        "reasoning": "Amide hydrolysis is more sluggish than nitrile hydration but remains plausible during repeated hot wet phases. Water and NH3 are explicit, so the mass balance remains clear. This provides a chemically orthodox finish to DL-proline."
+      },
+      {
+        "id": "rxn_009",
+        "name": "One-cycle cyanation and partial hydrolysis of 1-pyrroline to prolinamide",
+        "inputs": [
+          "mol_007",
+          "mol_004",
+          "mol_002"
+        ],
+        "outputs": [
+          "mol_009"
+        ],
+        "environment": "Surface",
+        "agents": null,
+        "conditions": {
+          "temperature": "320-345K",
+          "pressure": "1 atm",
+          "catalyst": null,
+          "aqueous": "true",
+          "other": "Sequential dry-down and brief rewetting in the same HCN-bearing geothermal pool; pH and hydration change over time rather than remaining static."
+        },
+        "mechanism": "HCN first traps the cyclic imine; limited aqueous heating then hydrates the nitrile only to the amide stage.",
+        "reasoning": "If cyanide capture is followed by only partial hydrolysis in the same wet-dry cycle, prolinamide should accumulate rather than the fully hydrolyzed acid. The step is effectively rxn_005 plus rxn_007 without isolation of the nitrile."
+      },
+      {
+        "id": "rxn_010",
+        "name": "One-pot Strecker-hydrolysis of 1-pyrroline to racemic proline",
+        "inputs": [
+          "mol_007",
+          "mol_004",
+          "mol_002"
+        ],
+        "outputs": [
+          "mol_010",
+          "mol_003"
+        ],
+        "environment": "Surface",
+        "agents": null,
+        "conditions": {
+          "temperature": "330-370K",
+          "pressure": "1 atm",
+          "catalyst": null,
+          "aqueous": "true",
+          "other": "Sequential concentration followed by extended hot rewetting in the same pool; temporal pH and hydration changes allow cyanide capture first and hydrolysis later."
+        },
+        "mechanism": "HCN traps the cyclic imine and continued aqueous heating drives full nitrile hydrolysis to the amino acid.",
+        "reasoning": "Extended rehydration and heating after cyanide capture can carry the same chemistry all the way to the amino acid. Two waters and ammonia are written explicitly so the one-pot route remains chemically transparent."
+      },
+      {
+        "id": "rxn_011",
+        "name": "Fractional mineral-surface resolution of racemic proline",
+        "inputs": [
+          "mol_010"
+        ],
+        "outputs": [
+          "mol_011",
+          "mol_012"
+        ],
+        "environment": "Surface",
+        "agents": [
+          "handed alpha-quartz surface"
+        ],
+        "conditions": {
+          "temperature": "280-320K",
+          "pressure": "1 atm",
+          "catalyst": "handed alpha-quartz surface",
+          "aqueous": "true",
+          "other": "Repeated evaporation-redissolution on a handed mineral interface in an evaporitic pool; physical partitioning gives an L-enriched recoverable fraction and a D-rich residual or adsorbed fraction."
+        },
+        "mechanism": "Repeated adsorption and crystallization at a handed mineral interface partitions the racemic pool into separate L-enriched and D-enriched fractions.",
+        "reasoning": "This final step is intentionally framed as a physical resolution, not an asymmetric synthesis. A handed mineral surface can partition a racemic proline pool into separate L-enriched and D-enriched fractions; the D-rich residual is represented explicitly as mol_012 so no full chemical conversion is claimed. The achievable enantiomeric excess is uncertain and likely local rather than global, but explicit separation is more chemically honest than treating DL-proline as if it directly became L-proline."
+      }
+    ],
+    "pathways": [
+      {
+        "pathway_id": "P1",
+        "name": "Direct 1-pyrroline branch with full nitrile hydrolysis",
+        "description": "Succinaldehyde undergoes telescoped reductive amination and cyclization to 1-pyrroline, then stepwise Strecker capture to proline nitrile, full hydrolysis to DL-proline, and explicit mineral resolution.",
+        "reaction_sequence": [
+          "rxn_001",
+          "rxn_005",
+          "rxn_006",
+          "rxn_011"
+        ],
+        "key_intermediates": [
+          "mol_007",
+          "mol_008",
+          "mol_010"
+        ]
+      },
+      {
+        "pathway_id": "P2",
+        "name": "Direct 1-pyrroline branch with amide relay",
+        "description": "The same direct entry to 1-pyrroline is followed by cyanation to proline nitrile, partial hydrolysis to prolinamide, further hydrolysis to DL-proline, and mineral resolution.",
+        "reaction_sequence": [
+          "rxn_001",
+          "rxn_005",
+          "rxn_007",
+          "rxn_008",
+          "rxn_011"
+        ],
+        "key_intermediates": [
+          "mol_007",
+          "mol_008",
+          "mol_009",
+          "mol_010"
+        ]
+      },
+      {
+        "pathway_id": "P3",
+        "name": "Direct 1-pyrroline branch with one-cycle amide capture",
+        "description": "After direct formation of 1-pyrroline, cyanide capture and partial hydrolysis occur in one wet-dry cycle to prolinamide, which then hydrolyzes to DL-proline before resolution.",
+        "reaction_sequence": [
+          "rxn_001",
+          "rxn_009",
+          "rxn_008",
+          "rxn_011"
+        ],
+        "key_intermediates": [
+          "mol_007",
+          "mol_009",
+          "mol_010"
+        ]
+      },
+      {
+        "pathway_id": "P4",
+        "name": "Direct 1-pyrroline branch with one-pot amino-acid finish",
+        "description": "Direct 1-pyrroline formation is followed by one-pot cyanation plus full hydrolysis to DL-proline in the same geothermal pool, then explicit resolution.",
+        "reaction_sequence": [
+          "rxn_001",
+          "rxn_010",
+          "rxn_011"
+        ],
+        "key_intermediates": [
+          "mol_007",
+          "mol_010"
+        ]
+      },
+      {
+        "pathway_id": "P5",
+        "name": "Stepwise aminoaldehyde branch with full nitrile hydrolysis",
+        "description": "Succinaldehyde first gives gamma-aminobutyraldehyde, which cyclizes to 1-pyrroline; Strecker cyanation then gives proline nitrile, followed by full hydrolysis and mineral resolution.",
+        "reaction_sequence": [
+          "rxn_002",
+          "rxn_003",
+          "rxn_005",
+          "rxn_006",
+          "rxn_011"
+        ],
+        "key_intermediates": [
+          "mol_006",
+          "mol_007",
+          "mol_008",
+          "mol_010"
+        ]
+      },
+      {
+        "pathway_id": "P6",
+        "name": "Stepwise aminoaldehyde branch with amide relay",
+        "description": "The explicit aminoaldehyde and 1-pyrroline sequence is followed by nitrile formation, partial hydrolysis to prolinamide, completion to DL-proline, and resolution.",
+        "reaction_sequence": [
+          "rxn_002",
+          "rxn_003",
+          "rxn_005",
+          "rxn_007",
+          "rxn_008",
+          "rxn_011"
+        ],
+        "key_intermediates": [
+          "mol_006",
+          "mol_007",
+          "mol_008",
+          "mol_009",
+          "mol_010"
+        ]
+      },
+      {
+        "pathway_id": "P7",
+        "name": "Stepwise aminoaldehyde branch with one-cycle amide capture",
+        "description": "After explicit aminoaldehyde formation and cyclization, 1-pyrroline undergoes one-cycle cyanation and partial hydrolysis to prolinamide before final hydrolysis and resolution.",
+        "reaction_sequence": [
+          "rxn_002",
+          "rxn_003",
+          "rxn_009",
+          "rxn_008",
+          "rxn_011"
+        ],
+        "key_intermediates": [
+          "mol_006",
+          "mol_007",
+          "mol_009",
+          "mol_010"
+        ]
+      },
+      {
+        "pathway_id": "P8",
+        "name": "Stepwise aminoaldehyde branch with one-pot amino-acid finish",
+        "description": "Succinaldehyde gives gamma-aminobutyraldehyde, then 1-pyrroline, which is converted in one pool to DL-proline by cyanation plus full hydrolysis before mineral resolution.",
+        "reaction_sequence": [
+          "rxn_002",
+          "rxn_003",
+          "rxn_010",
+          "rxn_011"
+        ],
+        "key_intermediates": [
+          "mol_006",
+          "mol_007",
+          "mol_010"
+        ]
+      },
+      {
+        "pathway_id": "P9",
+        "name": "Aminoaldehyde direct-capture branch with full nitrile hydrolysis",
+        "description": "Gamma-aminobutyraldehyde is formed first and then trapped directly as proline nitrile by HCN without isolating 1-pyrroline; full hydrolysis and explicit resolution then yield the target branch.",
+        "reaction_sequence": [
+          "rxn_002",
+          "rxn_004",
+          "rxn_006",
+          "rxn_011"
+        ],
+        "key_intermediates": [
+          "mol_006",
+          "mol_008",
+          "mol_010"
+        ]
+      },
+      {
+        "pathway_id": "P10",
+        "name": "Aminoaldehyde direct-capture branch with amide relay",
+        "description": "The aminoaldehyde/cyclic-imine pool is trapped directly as proline nitrile, which hydrolyzes through prolinamide before DL-proline is physically resolved to the L-enriched fraction.",
+        "reaction_sequence": [
+          "rxn_002",
+          "rxn_004",
+          "rxn_007",
+          "rxn_008",
+          "rxn_011"
+        ],
+        "key_intermediates": [
+          "mol_006",
+          "mol_008",
+          "mol_009",
+          "mol_010"
+        ]
+      }
+    ],
+    "hub_molecules": [
+      "mol_005",
+      "mol_006",
+      "mol_007",
+      "mol_008",
+      "mol_009",
+      "mol_010"
+    ],
+    "convergence_points": [
+      {
+        "molecule_id": "mol_006",
+        "incoming_reactions": [
+          "rxn_002"
+        ],
+        "outgoing_reactions": [
+          "rxn_003",
+          "rxn_004"
+        ]
+      },
+      {
+        "molecule_id": "mol_007",
+        "incoming_reactions": [
+          "rxn_001",
+          "rxn_003"
+        ],
+        "outgoing_reactions": [
+          "rxn_005",
+          "rxn_009",
+          "rxn_010"
+        ]
+      },
+      {
+        "molecule_id": "mol_008",
+        "incoming_reactions": [
+          "rxn_004",
+          "rxn_005"
+        ],
+        "outgoing_reactions": [
+          "rxn_006",
+          "rxn_007"
+        ]
+      },
+      {
+        "molecule_id": "mol_009",
+        "incoming_reactions": [
+          "rxn_007",
+          "rxn_009"
+        ],
+        "outgoing_reactions": [
+          "rxn_008"
+        ]
+      },
+      {
+        "molecule_id": "mol_010",
+        "incoming_reactions": [
+          "rxn_006",
+          "rxn_008",
+          "rxn_010"
+        ],
+        "outgoing_reactions": [
+          "rxn_011"
+        ]
+      }
+    ]
+  },
+  "config": "B"
+}

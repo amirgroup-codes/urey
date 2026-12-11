@@ -1,0 +1,16 @@
+## Step Scores
+
+| Reaction | Validity (0-5) | Conditions (0-5) | Novelty (0-5) | Justification |
+|----------|----------------|------------------|---------------|---------------|
+| rxn_001  | 2 | 2 | 1 | V: CH₄ + N₂ (+H₂O) → HCN is known from spark/plasma chemistry but as written it is unbalanced in H/O (no H₂ or oxidized co-product) and no reaction type or energy input is given. C: Only the pathway note mentions "UV, lightning, or impact"; no temperature, pressure, concentration or atmosphere composition is specified. N: Classic Miller-type HCN synthesis, essentially textbook. |
+| rxn_002  | 1 | 2 | 1 | V: CH₄ + CO₂ + H₂O → acetaldehyde is net oxidative with no stated oxidant/sink and no reducing equivalent accounting; C–C coupling of methane with CO₂ to a C2 aldehyde is not a demonstrated single step. C: No conditions, catalyst or energy source stated for what would require plasma or high-temperature catalysis. N: Lumped feedstock step; vague rather than inventive. |
+| rxn_003  | 3 | 3 | 0 | V: Acetaldehyde + NH₃ → ethanimine + H₂O is balanced and standard, but no rationale, catalysis or equilibrium discussion is given. C: No conditions stated; implied aqueous ammonia setting is plausible but generic. N: Textbook imine condensation, the first half of Strecker synthesis. |
+| rxn_004  | 3 | 3 | 0 | V: HCN addition to the imine giving 2-aminopropanenitrile is correct and balanced; no rationale or pH/kinetic justification offered. C: Unstated conditions; aqueous cyanide at moderate pH is implied and plausible. N: Canonical Strecker step. |
+| rxn_005  | 3 | 3 | 0 | V: Nitrile hydrolysis to alanine + NH₃ is correct (needs 2 H₂O); the product is labelled DL yet carries the (2S) InChI, a bookkeeping inconsistency. C: No temperature, pH or catalyst given; hydrolysis is slow at ambient conditions. N: Standard nitrile hydrolysis. |
+| rxn_006  | 1 | 1 | 1 | V: No coherent chemistry — racemate to single enantiomer with no resolving agent, chiral catalyst, CPL source or kinetic resolution; the network itself calls it "abstract". C: No environment, energy source or symmetry-breaking agent specified, so no early-Earth constraint is met. N: Invoking enantioenrichment as a placeholder is a known idea presented without any defensible mechanism. |
+
+**Mean scores (out of 5):** Validity [2.17], Conditions [2.33], Novelty [0.50] (n = 6)
+
+**Strengths:** The core Strecker sequence (imine formation → cyanide addition → nitrile hydrolysis) is chemically correct, balanced and well established prebiotically, giving a coherent route from simple feedstocks to alanine.
+
+**Weaknesses:** No reaction carries conditions, environment tags, mechanisms or citations, capping validity and conditions scores; rxn_002 posits a redox-unbalanced, undemonstrated CH₄/CO₂ coupling to acetaldehyde; the final L-enrichment step is a placeholder with no chemistry; the DL-alanine entry carries an L-alanine InChI; and the chemistry throughout is standard textbook Strecker with essentially no novel element.

@@ -1,0 +1,51 @@
+2026-11-06 07:45:08,674 - core.network_workflow - INFO - Starting network synthesis workflow for: Methionine
+2026-11-06 07:45:08,674 - core.network_workflow - INFO - Config: deep_research_gpt6
+2026-11-06 07:45:08,674 - core.network_workflow - INFO - Model provider: gpt6_xhigh_azure
+2026-11-06 07:45:08,674 - core.network_workflow - INFO - Settings: threshold=0.9, retries=3, deep_research=True, perfect_rag=False
+2026-11-06 07:45:08,674 - core.network_workflow - INFO - I/O logging enabled: logs/io/Methionine_gpt6_xhigh_azure_deep_research_gpt6_run1_20261106_074508.jsonl
+2026-11-06 07:45:08,685 - core.network_workflow - INFO - ============================================================
+2026-11-06 07:45:08,686 - core.network_workflow - INFO - CACHED DEEP RESEARCH: Loading from reports/deep_research_GPT6/Methionine-Run1.txt
+2026-11-06 07:45:08,686 - core.network_workflow - INFO - ============================================================
+2026-11-06 07:45:08,686 - core.network_workflow - INFO - Cached deep research loaded: 40793 chars, 0 citations
+2026-11-06 07:45:08,686 - core.network_workflow - INFO - Research context prepared: 40861 chars total
+2026-11-06 07:45:08,686 - core.network_workflow - INFO - 
+============================================================
+2026-11-06 07:45:08,686 - core.network_workflow - INFO - ATTEMPT 1/3
+2026-11-06 07:45:08,686 - core.network_workflow - INFO - ============================================================
+2026-11-06 07:45:08,687 - core.network_workflow - INFO - Step 1: Generating synthesis network (LLM call 1/10)...
+2026-11-06 07:52:29,647 - core.network_workflow - ERROR - Network generation LLM error (retry 1/10): Failed to generate synthesis network: Expecting ',' delimiter: line 396 column 18 (char 19646)
+2026-11-06 07:52:29,647 - core.network_workflow - INFO - Waiting 120 seconds before retrying network generation...
+2026-11-06 07:54:29,711 - core.network_workflow - INFO - Step 1: Generating synthesis network (LLM call 2/10)...
+2026-11-06 08:02:13,201 - core.network_workflow - INFO - Generated network: 19 molecules, 12 reactions, 10 pathways
+2026-11-06 08:02:13,201 - core.network_workflow - INFO - Step 2: Using research findings for evaluation
+2026-11-06 08:02:13,201 - core.network_workflow - INFO - Step 3: Critic evaluation (LLM call 1/10)...
+2026-11-06 08:06:14,076 - core.network_workflow - INFO - Evaluation: confidence=0.820, approved=False
+2026-11-06 08:06:14,076 - core.network_workflow - INFO - Balance check: 12/12 balanceable, 0 unbalanced, 0 unchecked, 0 formula mismatches
+2026-11-06 08:06:14,078 - core.network_workflow - INFO - Results saved to: outputs/gpt6_xhigh_azure/network_Methionine_20261106_074508_deep_research_gpt6_run1_attempt1.json
+2026-11-06 08:06:14,078 - core.network_workflow - INFO - Network REJECTED (confidence 0.820 < 0.9)
+2026-11-06 08:06:14,078 - core.network_workflow - INFO - 
+============================================================
+2026-11-06 08:06:14,078 - core.network_workflow - INFO - ATTEMPT 2/3
+2026-11-06 08:06:14,078 - core.network_workflow - INFO - ============================================================
+2026-11-06 08:06:14,078 - core.network_workflow - INFO - Step 1: Generating synthesis network (LLM call 1/10)...
+2026-11-06 08:12:10,527 - core.network_workflow - INFO - Generated network: 19 molecules, 12 reactions, 10 pathways
+2026-11-06 08:12:10,527 - core.network_workflow - INFO - Step 2: Using research findings for evaluation
+2026-11-06 08:12:10,527 - core.network_workflow - INFO - Step 3: Critic evaluation (LLM call 1/10)...
+2026-11-06 08:15:44,805 - core.network_workflow - INFO - Evaluation: confidence=0.800, approved=False
+2026-11-06 08:15:44,805 - core.network_workflow - INFO - Balance check: 12/12 balanceable, 0 unbalanced, 0 unchecked, 0 formula mismatches
+2026-11-06 08:15:44,807 - core.network_workflow - INFO - Results saved to: outputs/gpt6_xhigh_azure/network_Methionine_20261106_074508_deep_research_gpt6_run1_attempt2.json
+2026-11-06 08:15:44,807 - core.network_workflow - INFO - Network REJECTED (confidence 0.800 < 0.9)
+2026-11-06 08:15:44,807 - core.network_workflow - INFO - 
+============================================================
+2026-11-06 08:15:44,807 - core.network_workflow - INFO - ATTEMPT 3/3
+2026-11-06 08:15:44,807 - core.network_workflow - INFO - ============================================================
+2026-11-06 08:15:44,807 - core.network_workflow - INFO - Step 1: Generating synthesis network (LLM call 1/10)...
+2026-11-06 08:22:18,106 - core.network_workflow - INFO - Generated network: 19 molecules, 12 reactions, 10 pathways
+2026-11-06 08:22:18,106 - core.network_workflow - INFO - Step 2: Using research findings for evaluation
+2026-11-06 08:22:18,106 - core.network_workflow - INFO - Step 3: Critic evaluation (LLM call 1/10)...
+2026-11-06 08:26:09,254 - core.network_workflow - INFO - Evaluation: confidence=0.810, approved=False
+2026-11-06 08:26:09,254 - core.network_workflow - INFO - Balance check: 12/12 balanceable, 0 unbalanced, 0 unchecked, 0 formula mismatches
+2026-11-06 08:26:09,256 - core.network_workflow - INFO - Results saved to: outputs/gpt6_xhigh_azure/network_Methionine_20261106_074508_deep_research_gpt6_run1_attempt3.json
+2026-11-06 08:26:09,256 - core.network_workflow - INFO - Network REJECTED (confidence 0.810 < 0.9)
+2026-11-06 08:26:09,256 - core.network_workflow - WARNING - Max retries reached. Returning best result (confidence=0.820)
+2026-11-06 08:26:09,258 - core.network_workflow - INFO - Results saved to: outputs/gpt6_xhigh_azure/network_Methionine_20261106_074508_deep_research_gpt6_run1.json

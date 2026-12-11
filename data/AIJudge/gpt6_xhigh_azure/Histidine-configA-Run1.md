@@ -1,0 +1,17 @@
+## Step Scores
+
+| Reaction | Validity (0-5) | Conditions (0-5) | Novelty (0-5) | Justification |
+|----------|----------------|------------------|---------------|---------------|
+| rxn_001  | 4 | 3 | 1 | V: Balanced formose initiation with a specific reference and an honest flag that initiation/selectivity are problematic; the autocatalytic/umpolung difficulty is noted rather than hidden. C: "Aqueous, mineral or alkaline catalysis, energy input" is generic and not tied to a specified environment or published concentration constraints. N: Classic formose initiation, textbook prebiotic chemistry with only the computational-study framing as variation. |
+| rxn_002  | 4 | 3 | 1 | V: Glycolaldehyde self-aldol to tetroses is sound and balanced, with explicit acknowledgment that erythrose is only one isomer in a mixture. C: Mildly alkaline aqueous/mineral conditions are plausible but unquantified and not geochemically anchored. N: Standard aldol/formose chemistry. |
+| rxn_003  | 4 | 3 | 2 | V: HCN + NH₃ → formamidine is balanced and reported in HCN–ammonia chemistry; the idealized nature and hydrolytic instability are flagged. C: "Aqueous ammonia, HCN-containing environment" with no concentration, pH or temperature constraints; the known difficulty of accumulating formamidine is admitted but not resolved. N: Mostly standard nucleophilic addition to nitrile, with formamidine as a somewhat non-obvious prebiotic node. |
+| rxn_004  | 5 | 3 | 4 | V: Key ring-forming step is balanced, experimentally demonstrated (Shen/Miller/Oró), with yield reported and mechanism (condensation/Amadori/cyclization/dehydration) specified. C: Only "aqueous, concentrated erythrose and formamidine" — the required concentrations are admitted elsewhere to be hard to justify naturally. N: Non-obvious multistep sugar–amidine imidazole annulation, well beyond textbook. |
+| rxn_005  | 4 | 3 | 1 | V: Reversible aldimine formation is balanced and correct; flagged as inferred, not isolated. C: Generic aqueous ammonia; no pH/concentration constraint for an unfavorable equilibrium in water. N: Textbook imine condensation. |
+| rxn_006  | 4 | 3 | 1 | V: Canonical cyanide addition to imine giving α-aminonitrile, balanced, flagged as mechanistic inference. C: "Aqueous HCN" only; no concentration or pH window given. N: Textbook Strecker step. |
+| rxn_007  | 4 | 3 | 1 | V: Nitrile hydrolysis to the amino acid is correctly balanced (2 H₂O, NH₃ released) and supported by the demonstrated overall conversion; intermediate amide not mentioned. C: "Acid, base, or thermal assistance" is vague — hydrolysis needs real forcing conditions that are not specified. N: Textbook hydrolysis. |
+
+**Mean scores (out of 5):** Validity [4.14], Conditions [3.00], Novelty [1.57] (n = 7)
+
+**Strengths:** All steps are stoichiometrically balanced and chemically correct; the network is anchored to a genuine experimental precedent (Shen, Yang, Miller & Oró) with yields and DOIs, and it is unusually candid about limitations (tetrose mixtures, formamidine instability, unisolated intermediates, racemic product).
+
+**Weaknesses:** Conditions are uniformly generic ("aqueous", "mineral or alkaline catalysis") with no environment tags, temperatures, pH values, or geochemically justified concentrations — especially problematic for the formamidine and erythrose accumulation steps the network itself identifies as fragile. Apart from the imidazole annulation, the chemistry is textbook formose plus textbook Strecker.

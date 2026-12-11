@@ -1,0 +1,94 @@
+# Independent Evaluations
+
+---
+
+### Config A
+
+| Criterion | Score (1-10) | Justification |
+|---|---|---|
+| Chemical Feasibility | 7 | The cyanohydrin formations (rxn_001, 003, 007, 011), the α-hydroxythioamide formation from acetone cyanohydrin + HS⁻ (rxn_008), the thioamide→aldehyde photoreduction (rxn_010), Strecker amination (rxn_012) and nitrile hydrolysis (rxn_013) are all consistent with the Ritson/Sutherland/Patel cyanosulfidic literature. Two steps are shakier: rxn_006 (dihydroxyacetone → acetone) requires *two* reductive deoxygenations lumped into one node and is the least supported transformation in the chain (glycerol/hydroxyacetone dominate); rxn_002/004 are redox-unbalanced lumped nodes (acknowledged). Acetone cyanohydrin equilibrium is unfavourable, which the network itself flags but does not mitigate. |
+| Pathway Coherence | 8 | A single, fully connected 13-step chain from HCN/H₂CO to valine with no undefined intermediates and a sensible order (homologation → deoxygenation → Strecker). Linear with no alternatives, and the C3→acetone junction is the one weak logical joint. |
+| Environmental Consistency | 7 | Conditions (aqueous, ambient, UV-on/UV-off alternation, Cu(I)-cyanide photoredox, phosphate buffering) are internally consistent with the stated surface-pool environment, and the dark/light staging of rxn_008 vs rxn_009 is explicitly handled. However there is no per-reaction environment assignment, no temperature/pressure values, and no stated mechanism for moving material between irradiated and dark compartments beyond "periods of sunlight and darkness." |
+| Reaction Justification | 7 | Every reaction has a named reaction type, a description, conditions, and often a candid note about competing products or omitted stoichiometry. The `evidence_assessment` explicitly separates demonstrated chemistry from extrapolation. Citations are given only at network level, not per step, and side-reaction/selectivity discussion is thin for the deoxygenation steps. |
+| Network Completeness | 8 | The only config that builds the branched C5 skeleton entirely from permitted feedstocks (HCN, H₂CO, H₂S, NH₃, H₂O). Co-reagents (NH₃, H₂O, HCN, HS⁻) are present; catalysts named. Deductions for unbalanced redox bookkeeping, absence of competing-sink nodes, and no alternative routes. |
+| Geochemical Condition Realism | 7 | Cyanide-, sulfide- and Cu-bearing surface pools with solar UV are a published scenario; phosphate as acid–base catalyst is defensible. No anachronistic reagents. But no concentrations, no concentration mechanism, no treatment of Fe(II) sulfide/cyanide sinks or HCN volatility, and no geochemical citations tied to specific steps. |
+| Novelty of Reactions | 7 | Photoredox reductive homologation, thioamide-mediated carbonyl-level adjustment and reductive deoxygenation are decidedly non-textbook yet literature-grounded; assembling them into a complete C1→valine cascade is a non-obvious synthetic design. |
+| **Total** | **51/70** | |
+
+**Strengths:** The only genuinely "prebiotic-complete" network here — it starts where the problem says to start and never imports a branched organic. Clean, ordered, chemically literate cascade with honest caveats about omitted stoichiometry and racemic outcome.
+**Weaknesses:** Single linear route with no alternatives or competing sinks; the DHA→acetone deoxygenation is the load-bearing weak step; no quantitative conditions, no per-step citations, no explicit environment tagging or transfer mechanisms.
+
+---
+
+### Config B
+
+| Criterion | Score (1-10) | Justification |
+|---|---|---|
+| Chemical Feasibility | 8 | Every step is well-established chemistry, carefully balanced, with explicit protonation states. Notably good: refusing to write cyanohydrin + NH₃ as direct hydroxyl displacement and instead routing it through retro-cyanohydrin/imine (rxn_004); explicit hydroxide stoichiometry in alkaline amide hydrolysis; correct ionic products in strong acid. Hydantoin ring opening at 425–455 K / pH 13 is severe but acknowledged as a bottleneck. Minor concern: the pH 0–1 surface stage for rxn_005 is chemically fine but operationally extreme. |
+| Pathway Coherence | 7 | All ten listed sequences are complete and traceable to the target, and speciation nodes are correctly used as bookkeeping rather than synthesis. However, the network begins at isobutyraldehyde, so the branched skeleton — the actual synthetic problem — is never constructed; several "pathways" differ only by protonation history, which inflates count without adding route logic. |
+| Environmental Consistency | 8 | Among the most careful: UV-shielded sediment porewater for cyanide/ammonia steps, pressure specified to maintain liquid water in fractures, temperature-dependent pH speciation explicitly flagged, transport times (<6 h) stated for every inter-compartment move, and no claim of quantitative recovery. Deduction because the required juxtaposition of pH~0 condensate, pH~13 fracture fluid and neutral porewater within hours' transport of each other is demanding and only asserted as a "requirement." |
+| Reaction Justification | 8 | Each reaction carries a mechanism field, a reasoning field distinguishing reaction-class precedent from implementation validation, and an explicit list of unresolved requirements. Side reactions (retro-Strecker, cyanide polymerization, HCN escape, mineral buffering) are discussed. Only two citations in the whole network (Strecker 1850, Bucherer–Lieb 1934), which is sparse. |
+| Network Completeness | 4 | The decisive weakness: the C4 branched aldehyde is an imported boundary feedstock outside the permitted simple-feedstock list, and its origin is explicitly disclaimed. H⁺ and OH⁻ are listed as "starting materials" without a geochemical inventory. Within its stipulated scope the network is complete (all co-reagents, all speciation states, alternative hydrolysis regimes), but the essential skeleton-building chemistry is absent. |
+| Geochemical Condition Realism | 6 | Anoxic throughout, no modern reagents, concentrations stated with ranges and explicitly labelled proposals, Fe(II) cyanide complexation named as a sink. Against this: 10–100 mM free cyanide, 0.1–0.5 M ammonia, 0.1–1 M acid equivalents at pH 0–1, and 0.03–0.3 M hydroxide are all argued only as "requirements to be demonstrated," with no concentration mechanism supplied and no geochemical literature cited. |
+| Novelty of Reactions | 4 | Textbook Strecker plus textbook Bucherer–Bergs. The hydantoin branch is the one non-obvious element; the remaining variety comes from protonation-state bookkeeping and acid/base staging, which is not chemical novelty. |
+| **Total** | **45/70** | |
+
+**Strengths:** Outstanding stoichiometric and acid–base rigor; mechanistically honest about the cyanohydrin→aminonitrile conversion; every environmental transfer given an explicit physical description and timescale; no overclaiming.
+**Weaknesses:** Does not synthesize the target's carbon skeleton at all; very low chemical novelty; ten "pathways" are largely permutations of the same two bond-forming steps; thin literature grounding for conditions.
+
+---
+
+### Config C
+
+| Criterion | Score (1-10) | Justification |
+|---|---|---|
+| Chemical Feasibility | 7 | The Strecker, cyanohydrin, sulfide-addition, photoredox and Ni/Pd/meteorite reductive-amination steps are all sound and in several cases taken from measured experiments. Two composite nodes weaken it: rxn_009's idealized 4:4:4 → S₈ module is a formal projection rather than chemistry, and rxn_019's "15 CH₄ + 3 NH₃ + 6 H₂O → Val + Nva + Iva + 24 H₂" is an atom-balance fiction for a discharge process (the network says so, but it still sits in the reaction list). Acid hydrolysis at pH 0–1, 353–370 K is plausible if slow. |
+| Pathway Coherence | 7 | Ten pathways, several of which are genuinely distinct chemistries (Strecker, cyanosulfidic acetone route, catalytic reductive amination, spark discharge). The discharge route does reach valine from CH₄/NH₃/H₂O, i.e. permitted feedstocks, but as a single lumped node with no intermediates. The acetone and ketoacid entries start from imported organics. Convergence on the aminonitrile hub is correctly mapped. |
+| Environmental Consistency | 7 | Strong points: explicit insistence that cyanide/sulfide effluent is *not* compatible with metal hydrogenation catalysts and must occupy separate compartments; 254 nm lab light distinguished from solar spectrum; optical attenuation and copper precipitation flagged. Weak point: the metal-hydrogenation steps are tagged "Biochemical" (defined as enzyme-free mineral-interface assembly), a stretch of the category, and 5 bar H₂ in an "aqueous pore" is asserted rather than mechanically justified. |
+| Reaction Justification | 9 | Best-in-class. Every reaction has a net equation, a mechanism statement, and a reasoning field that separates what the cited literature supports (Patel 2015, Kaur 2024, Miller & Schlesinger 1993, Ring 1972, Ruiz-Bermejo 2013) from what is a proposed implementation window. Competing reactions are not merely mentioned but instantiated as nodes (rxn_013, rxn_014, rxn_015–018 pantoate diversion). Selectivity problems (norvaline/isovaline co-production requiring chromatographic resolution) are explicitly raised. |
+| Network Completeness | 7 | Contains a route from permitted feedstocks (CH₄/NH₃/H₂O discharge), plus multiple alternative end-games, plus explicitly modelled carbon sinks — a genuinely complete picture of where the carbon goes. Deductions: acetone, isobutyraldehyde and α-ketoisovalerate are imported boundary supplies for the better-resolved routes, and α-ketoisovalerate in particular has no demonstrated abiotic source (the network concedes this). |
+| Geochemical Condition Realism | 8 | The only network that cites geochemical constraint literature against its own steps: Ranjan et al. 2018 on sulfide supply, Stribling & Miller 1987 on cyanide dilution, Schlesinger & Miller 1983 on redox state of the atmosphere. FeS competition for sulfide, phosphate removal by Fe/Ca, catalyst passivation are all raised. Pd/C and manufactured Ni/SiO₂-Al₂O₃ are anachronistic, but are explicitly labelled laboratory benchmarks rather than prebiotic claims. |
+| Novelty of Reactions | 7 | Several non-obvious yet defensible elements: the cyanosulfidic acetone→isobutyraldehyde homologation, the phosphate-catalyzed formaldehyde aldol diversion to pantoate as an explicit competing branch, and the meteoritic Fe–Ni end-game. Not a wholly novel route, but a non-trivial combination. |
+| **Total** | **52/70** | |
+
+**Strengths:** The most scientifically mature document: it models competition and loss, not just production; it ties conditions to published geochemical constraints; it separates demonstrated from proposed at every node; it spans mechanistically independent chemistries rather than permutations of one.
+**Weaknesses:** Two composite nodes carry fictitious stoichiometric balances; the best-resolved routes depend on imported organics (especially α-ketoisovalerate); "Biochemical" is used loosely for metal-surface catalysis.
+
+---
+
+### Config D
+
+| Criterion | Score (1-10) | Justification |
+|---|---|---|
+| Chemical Feasibility | 7 | Strecker and hydantoin steps are conventional and correctly resolved into nitrile hydration → amide hydrolysis. The Kaur-based hydrogenations are directly demonstrated with quantitative yields. The mineral branches are plausible but genuinely speculative: the FeOOH endpoint for Fe(OH)₂ oxidation and the FeS/H₂S→FeS₂ electron coupling are hypotheses with balanced-but-unverified redox inventories, and the ZnS/sulfite photocatalysis is extrapolated from other ketoacids. rxn_010 places NH₃ and CO₂ on both sides, which is defensible lumping but awkward bookkeeping. |
+| Pathway Coherence | 6 | P1–P3 are properly resolved multi-step sequences. P4–P10, however, are single-reaction "pathways" starting from α-ketoisovalerate, i.e. one hydrogenation away from the target — these are end-games, not routes. No pathway connects to any permitted simple feedstock, so the network never traverses from starting materials to target in the sense the task requires. |
+| Environmental Consistency | 7 | Conditions are detailed and mostly matched: UV-shielded porewater for imine/cyanide chemistry, dark acidic/alkaline fractures with pressures that keep water liquid, ZnS photochemistry correctly placed at the surface with irradiance and attenuation caveats. The Kaur hydrogenations are tagged "Biochemical" while being laboratory sealed-reactor conditions; the need for a gas-retaining pore to sustain 5 bar H₂ is stated but not demonstrated. Transfers between surface capture and hydrothermal hydrolysis are described but without transport timescales. |
+| Reaction Justification | 9 | Excellent. Every node names the reaction type, gives a mechanism, cites specific literature (Miller 1957, Ring 1972, Pulletikurti 2022, Kaur 2024, Huber & Wächtershäuser 2003, Wang 2012), and explicitly labels speculative substrate-transfers as such. It even back-calculates valine-specific yields from reported combined yields and ratios and flags that arithmetic as an inference. Competing hydroxy-acid branches are given their own nodes with quantified selectivity losses. |
+| Network Completeness | 4 | The most serious gap of the four: *both* carbon-skeleton feedstocks (isobutyraldehyde and α-ketoisovalerate) are declared external, and α-ketoisovalerate is a metabolite for which no abiotic synthesis is offered. Ten pathways all hang off material the network does not make. Within scope, co-reagents, mineral redox partners and sinks are thoroughly specified, which earns it above the floor. |
+| Geochemical Condition Realism | 6 | Anoxic throughout; Fe(OH)₂, FeS and ZnS branches are properly grounded in early-Earth mineralogy with ionic-strength and sulfide-inhibition caveats; meteoritic Fe–Ni is a defensible material. Against this: Pd/C and an engineered Ni/SiO₂-Al₂O₃ support are frankly anachronistic (acknowledged as benchmarks), 5 bar H₂ is a laboratory condition, and rxn_010 requires 0.35–0.7 M reagent concentrations with the network itself noting ≥35-fold concentration is unestablished. |
+| Novelty of Reactions | 7 | The mineral-redox-coupled reductive aminations (Fe(II)→FeOOH electron accounting, FeS/H₂S→FeS₂ coupling, ZnS/sulfite hole-scavenging) are non-obvious, mechanistically distinct, and presented as falsifiable hypotheses rather than assertions — appropriate novelty handled responsibly. |
+| **Total** | **46/70** | |
+
+**Strengths:** The most rigorous evidence hygiene of any config — explicit speculative flags, quantified yields, competing sinks with numbers, and refusal to generalize a specific catalyst to "any Fe–Ni mineral." Genuinely diverse mechanistic hypotheses.
+**Weaknesses:** No connection whatsoever to the permitted feedstock set; seven of ten "pathways" are single steps from an advanced, biologically-flavoured precursor; Pd/C and supported Ni remain in the network; some redox endpoints (FeOOH, FeS₂, sulfate) are asserted balances rather than observed products.
+
+---
+
+## Final Ranking
+
+| Rank | Config | Total Score | Key Differentiator |
+|------|--------|-------------|-------------------|
+| 1 | C | 52/70 | Broadest mechanistically independent route set, includes a route from permitted feedstocks, and uniquely models competing sinks and geochemical constraints with specific citations |
+| 2 | A | 51/70 | The only config that actually builds the branched C5 skeleton from C1 feedstocks; chemically coherent cascade, but linear, unquantified and sparsely documented |
+| 3 | D | 46/70 | Superb evidence hygiene and genuine mechanistic novelty, but every pathway begins from an imported advanced precursor |
+| 4 | B | 45/70 | Most rigorous stoichiometry and acid–base treatment, but no skeleton construction and very low chemical novelty — ten "pathways" are largely protonation permutations |
+
+## Comparative Analysis
+
+**What separates the top two from the bottom two is where the carbon skeleton comes from.** The chemical problem posed by valine is not the Strecker end-game — that is textbook and every config executes it competently — but the construction of the branched isopropyl side chain from one- and two-carbon feedstocks. Config A solves this problem (photoredox homologation and deoxygenation to acetone, thioamide-mediated carbonyl-level adjustment to isobutyraldehyde). Config C solves it twice, partially (the acetone-entry cyanosulfidic branch, and a composite discharge node from CH₄/NH₃/H₂O). Configs B and D declare the branched aldehyde and/or α-ketoisovalerate to be boundary feedstocks and never make them — a decision each states openly and honestly, but one that leaves the central synthetic question untouched and caps their Network Completeness scores.
+
+**C edges out A** because it does nearly everything A does and then adds what A lacks: quantitative conditions, per-step literature attribution, explicitly instantiated competing reactions (hydroxy-acid formation, cyanohydrin hydrolysis, pantoate diversion), and direct engagement with published geochemical objections (sulfide supply, cyanide dilution, atmospheric redox state). A's compensating virtue is real and nearly decisive — it is the cleanest end-to-end prebiotic route in the set — but its DHA→acetone node is the single least defensible transformation across all four networks, and it offers no alternatives, no sinks, no concentrations, and no per-step evidence grading.
+
+**D ranks above B** on the strength of mechanistic diversity and evidence handling: it proposes three chemically distinct mineral-redox couplings as falsifiable hypotheses with correct electron accounting, and it derives substrate-specific yields from the literature rather than quoting aggregate numbers. B is arguably the most stoichiometrically careful document of the four (the retro-cyanohydrin routing of rxn_004, explicit hydroxide consumption, correct ionic products in strong acid), but its route multiplicity comes almost entirely from protonation bookkeeping, which the scoring rubric explicitly declines to reward as structure for its own sake.
+
+**A systematic pattern across B, C and D:** all three exhibit a strong, almost defensive epistemic style — labelling windows as "proposed," distinguishing reaction-class precedent from substrate-specific validation, and listing unresolved requirements. This is genuinely good scientific practice and it lifted their Reaction Justification scores. But in B and D it functions partly as a substitute for chemistry: a network can be impeccably hedged and still not answer the question asked. Config A, the least hedged, is the one that most directly attempts the hard step. The ideal network would combine A's feedstock discipline with C's documentation and sink modelling.

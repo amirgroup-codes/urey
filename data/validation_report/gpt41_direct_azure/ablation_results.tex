@@ -1,0 +1,60 @@
+% Requires: \usepackage[table]{xcolor}
+\begin{table}[htbp]
+\centering
+\small
+\caption{Ablation study results (mean $\pm$ std across attempts). Configs: no_research=Baseline: No research, deep_research_claude=Deep Research from Claude, deep_research_gemini=Deep Research from Gemini, deep_research_gpt5.4=Deep Research from ChatGPT, deep_research_gpt6=Deep Research from GPT-6, deep_research_claudeopus5.5=Deep Research from Claude Opus 5.5, perfect_rag=Perfect RAG, Naive=Naive. \colorbox{green!25}{Best} and \colorbox{red!25}{worst} mean recall per molecule are highlighted.}
+\label{tab:ablation_results}
+\begin{tabular}{llrrrrrrrrr}
+\toprule
+Molecule & Config & Confidence & Recall & Precision & Mol Match & $\geq$75\% & \#$\geq$75\% & 100\% & \#100\% & \#Total \\
+\midrule
+Arginine & Naive & -- & $0.1256 \pm 0.0000$ & $0.24 \pm 0.00$ & $55.6 \pm 0.0$ & $0.0000 \pm 0.0000$ & $0.0 \pm 0.0$ & $0.0000 \pm 0.0000$ & $0.0 \pm 0.0$ & $12.0 \pm 0.0$ \\
+Arginine & deep_research_claudeopus5.5 & 0.68 & $0.2935 \pm 0.0017$ & $0.27 \pm 0.02$ & $42.1 \pm 1.2$ & $0.1667 \pm 0.0000$ & $2.0 \pm 0.0$ & $0.1667 \pm 0.0000$ & $2.0 \pm 0.0$ & $12.0 \pm 0.0$ \\
+Arginine & deep_research_gpt6 & 0.78 & $0.2572 \pm 0.0414$ & $0.21 \pm 0.02$ & $40.3 \pm 2.1$ & $0.1389 \pm 0.0393$ & $1.7 \pm 0.5$ & $0.0833 \pm 0.0681$ & $1.0 \pm 0.8$ & $12.0 \pm 0.0$ \\
+Arginine & no_research & 0.70 & \cellcolor{red!25}$0.1203 \pm 0.0177$ & $0.17 \pm 0.00$ & $29.4 \pm 2.9$ & $0.0000 \pm 0.0000$ & $0.0 \pm 0.0$ & $0.0000 \pm 0.0000$ & $0.0 \pm 0.0$ & $12.0 \pm 0.0$ \\
+Arginine & perfect_rag & 0.96 & \cellcolor{green!25}$0.5050 \pm 0.0087$ & $0.50 \pm 0.01$ & $98.0 \pm 2.8$ & $0.3333 \pm 0.0000$ & $4.0 \pm 0.0$ & $0.2500 \pm 0.0000$ & $3.0 \pm 0.0$ & $12.0 \pm 0.0$ \\
+\midrule
+Glutamate & Naive & -- & $0.3649 \pm 0.0000$ & $0.55 \pm 0.00$ & $85.7 \pm 0.0$ & $0.1818 \pm 0.0000$ & $2.0 \pm 0.0$ & $0.0000 \pm 0.0000$ & $0.0 \pm 0.0$ & $11.0 \pm 0.0$ \\
+Glutamate & deep_research_claudeopus5.5 & 0.78 & $0.4745 \pm 0.0189$ & $0.40 \pm 0.05$ & $43.2 \pm 4.1$ & $0.2424 \pm 0.0429$ & $2.7 \pm 0.5$ & $0.1212 \pm 0.0429$ & $1.3 \pm 0.5$ & $11.0 \pm 0.0$ \\
+Glutamate & deep_research_gpt6 & 0.77 & $0.4159 \pm 0.0091$ & $0.49 \pm 0.02$ & $35.7 \pm 3.1$ & $0.1818 \pm 0.0000$ & $2.0 \pm 0.0$ & $0.1212 \pm 0.0429$ & $1.3 \pm 0.5$ & $11.0 \pm 0.0$ \\
+Glutamate & no_research & 0.81 & \cellcolor{red!25}$0.3144 \pm 0.0393$ & $0.31 \pm 0.03$ & $34.2 \pm 4.4$ & $0.0606 \pm 0.0857$ & $0.7 \pm 0.9$ & $0.0000 \pm 0.0000$ & $0.0 \pm 0.0$ & $11.0 \pm 0.0$ \\
+Glutamate & perfect_rag & 0.90 & \cellcolor{green!25}$0.9965 \pm 0.0035$ & $0.94 \pm 0.07$ & $97.0 \pm 3.0$ & $1.0000 \pm 0.0000$ & $11.0 \pm 0.0$ & $0.9091 \pm 0.0909$ & $10.0 \pm 1.0$ & $11.0 \pm 0.0$ \\
+\midrule
+Glycine & Naive & -- & \cellcolor{red!25}$0.1828 \pm 0.0000$ & $0.36 \pm 0.00$ & $71.4 \pm 0.0$ & $0.0833 \pm 0.0000$ & $1.0 \pm 0.0$ & $0.0833 \pm 0.0000$ & $1.0 \pm 0.0$ & $12.0 \pm 0.0$ \\
+Glycine & deep_research_claudeopus5.5 & 0.90 & $0.3613 \pm 0.0428$ & $0.37 \pm 0.05$ & $38.0 \pm 3.5$ & $0.0833 \pm 0.0681$ & $1.0 \pm 0.8$ & $0.0556 \pm 0.0786$ & $0.7 \pm 0.9$ & $12.0 \pm 0.0$ \\
+Glycine & deep_research_gpt6 & 0.85 & $0.3229 \pm 0.0072$ & $0.33 \pm 0.03$ & $29.9 \pm 1.5$ & $0.0833 \pm 0.0000$ & $1.0 \pm 0.0$ & $0.0000 \pm 0.0000$ & $0.0 \pm 0.0$ & $12.0 \pm 0.0$ \\
+Glycine & no_research & 0.98 & $0.2395 \pm 0.0937$ & $0.22 \pm 0.07$ & $34.4 \pm 3.2$ & $0.0416 \pm 0.0416$ & $0.5 \pm 0.5$ & $0.0416 \pm 0.0416$ & $0.5 \pm 0.5$ & $12.0 \pm 0.0$ \\
+Glycine & perfect_rag & 0.91 & \cellcolor{green!25}$0.8897 \pm 0.0000$ & $0.89 \pm 0.00$ & $100.0 \pm 0.0$ & $0.8333 \pm 0.0000$ & $10.0 \pm 0.0$ & $0.8333 \pm 0.0000$ & $10.0 \pm 0.0$ & $12.0 \pm 0.0$ \\
+\midrule
+L-Alanine & Naive & -- & \cellcolor{red!25}$0.2217 \pm 0.0000$ & $0.35 \pm 0.00$ & $44.4 \pm 0.0$ & $0.1250 \pm 0.0000$ & $1.0 \pm 0.0$ & $0.1250 \pm 0.0000$ & $1.0 \pm 0.0$ & $8.0 \pm 0.0$ \\
+L-Alanine & deep_research_claudeopus5.5 & 0.94 & $0.6097 \pm 0.0645$ & $0.43 \pm 0.02$ & $47.4 \pm 0.0$ & $0.4375 \pm 0.1875$ & $3.5 \pm 1.5$ & $0.1250 \pm 0.1250$ & $1.0 \pm 1.0$ & $8.0 \pm 0.0$ \\
+L-Alanine & deep_research_gpt6 & 0.89 & $0.4380 \pm 0.1301$ & $0.36 \pm 0.09$ & $41.2 \pm 3.2$ & $0.2500 \pm 0.1768$ & $2.0 \pm 1.4$ & $0.2500 \pm 0.1768$ & $2.0 \pm 1.4$ & $8.0 \pm 0.0$ \\
+L-Alanine & no_research & 0.80 & $0.5535 \pm 0.0204$ & $0.35 \pm 0.03$ & $41.5 \pm 4.1$ & $0.4583 \pm 0.0589$ & $3.7 \pm 0.5$ & $0.0833 \pm 0.0589$ & $0.7 \pm 0.5$ & $8.0 \pm 0.0$ \\
+L-Alanine & perfect_rag & 0.90 & \cellcolor{green!25}$0.9848 \pm 0.0130$ & $0.89 \pm 0.07$ & $97.2 \pm 3.9$ & $1.0000 \pm 0.0000$ & $8.0 \pm 0.0$ & $0.8750 \pm 0.1021$ & $7.0 \pm 0.8$ & $8.0 \pm 0.0$ \\
+\midrule
+L-Proline & Naive & -- & \cellcolor{red!25}$0.0830 \pm 0.0000$ & $0.06 \pm 0.00$ & $37.5 \pm 0.0$ & $0.0000 \pm 0.0000$ & $0.0 \pm 0.0$ & $0.0000 \pm 0.0000$ & $0.0 \pm 0.0$ & $5.0 \pm 0.0$ \\
+L-Proline & deep_research_claudeopus5.5 & 0.80 & $0.2322 \pm 0.0378$ & $0.16 \pm 0.02$ & $33.4 \pm 5.4$ & $0.0000 \pm 0.0000$ & $0.0 \pm 0.0$ & $0.0000 \pm 0.0000$ & $0.0 \pm 0.0$ & $5.0 \pm 0.0$ \\
+L-Proline & deep_research_gpt6 & 0.80 & $0.3688 \pm 0.0230$ & $0.30 \pm 0.02$ & $35.6 \pm 5.0$ & $0.2000 \pm 0.0000$ & $1.0 \pm 0.0$ & $0.2000 \pm 0.0000$ & $1.0 \pm 0.0$ & $5.0 \pm 0.0$ \\
+L-Proline & no_research & 0.72 & $0.1531 \pm 0.0206$ & $0.13 \pm 0.01$ & $34.4 \pm 5.0$ & $0.0000 \pm 0.0000$ & $0.0 \pm 0.0$ & $0.0000 \pm 0.0000$ & $0.0 \pm 0.0$ & $5.0 \pm 0.0$ \\
+L-Proline & perfect_rag & 0.85 & \cellcolor{green!25}$0.5619 \pm 0.0036$ & $0.40 \pm 0.04$ & $79.7 \pm 8.2$ & $0.4000 \pm 0.0000$ & $2.0 \pm 0.0$ & $0.4000 \pm 0.0000$ & $2.0 \pm 0.0$ & $5.0 \pm 0.0$ \\
+\midrule
+Serine & Naive & -- & $0.4603 \pm 0.0000$ & $0.44 \pm 0.00$ & $71.4 \pm 0.0$ & $0.3333 \pm 0.0000$ & $1.0 \pm 0.0$ & $0.3333 \pm 0.0000$ & $1.0 \pm 0.0$ & $3.0 \pm 0.0$ \\
+Serine & deep_research_claudeopus5.5 & 0.88 & $0.8667 \pm 0.0000$ & $0.47 \pm 0.05$ & $33.3 \pm 0.0$ & $0.6667 \pm 0.0000$ & $2.0 \pm 0.0$ & $0.6667 \pm 0.0000$ & $2.0 \pm 0.0$ & $3.0 \pm 0.0$ \\
+Serine & deep_research_gpt6 & 0.90 & $0.8667 \pm 0.0000$ & $0.21 \pm 0.00$ & $29.4 \pm 0.0$ & $0.6667 \pm 0.0000$ & $2.0 \pm 0.0$ & $0.6667 \pm 0.0000$ & $2.0 \pm 0.0$ & $3.0 \pm 0.0$ \\
+Serine & no_research & 0.77 & \cellcolor{red!25}$0.4049 \pm 0.0054$ & $0.19 \pm 0.02$ & $32.6 \pm 1.0$ & $0.0000 \pm 0.0000$ & $0.0 \pm 0.0$ & $0.0000 \pm 0.0000$ & $0.0 \pm 0.0$ & $3.0 \pm 0.0$ \\
+Serine & perfect_rag & 0.88 & \cellcolor{green!25}$1.0000 \pm 0.0000$ & $0.33 \pm 0.01$ & $38.6 \pm 3.0$ & $1.0000 \pm 0.0000$ & $3.0 \pm 0.0$ & $1.0000 \pm 0.0000$ & $3.0 \pm 0.0$ & $3.0 \pm 0.0$ \\
+\midrule
+Threonine & Naive & -- & \cellcolor{red!25}$0.1822 \pm 0.0000$ & $0.15 \pm 0.00$ & $62.5 \pm 0.0$ & $0.0000 \pm 0.0000$ & $0.0 \pm 0.0$ & $0.0000 \pm 0.0000$ & $0.0 \pm 0.0$ & $4.0 \pm 0.0$ \\
+Threonine & deep_research_claudeopus5.5 & 0.70 & $0.4601 \pm 0.0680$ & $0.26 \pm 0.05$ & $43.9 \pm 2.2$ & $0.1667 \pm 0.1179$ & $0.7 \pm 0.5$ & $0.1667 \pm 0.1179$ & $0.7 \pm 0.5$ & $4.0 \pm 0.0$ \\
+Threonine & deep_research_gpt6 & 0.82 & $0.5262 \pm 0.0026$ & $0.32 \pm 0.01$ & $36.2 \pm 2.8$ & $0.2500 \pm 0.0000$ & $1.0 \pm 0.0$ & $0.2500 \pm 0.0000$ & $1.0 \pm 0.0$ & $4.0 \pm 0.0$ \\
+Threonine & no_research & 0.81 & $0.3781 \pm 0.1445$ & $0.20 \pm 0.06$ & $38.0 \pm 7.2$ & $0.1667 \pm 0.1179$ & $0.7 \pm 0.5$ & $0.1667 \pm 0.1179$ & $0.7 \pm 0.5$ & $4.0 \pm 0.0$ \\
+Threonine & perfect_rag & 0.82 & \cellcolor{green!25}$1.0000 \pm 0.0000$ & $0.44 \pm 0.06$ & $62.9 \pm 2.0$ & $1.0000 \pm 0.0000$ & $4.0 \pm 0.0$ & $1.0000 \pm 0.0000$ & $4.0 \pm 0.0$ & $4.0 \pm 0.0$ \\
+\midrule
+Valine & Naive & -- & $0.2819 \pm 0.0000$ & $0.46 \pm 0.00$ & $62.5 \pm 0.0$ & $0.1250 \pm 0.0000$ & $1.0 \pm 0.0$ & $0.1250 \pm 0.0000$ & $1.0 \pm 0.0$ & $8.0 \pm 0.0$ \\
+Valine & deep_research_claudeopus5.5 & 0.82 & $0.2654 \pm 0.0592$ & $0.21 \pm 0.03$ & $26.5 \pm 7.3$ & $0.0833 \pm 0.0589$ & $0.7 \pm 0.5$ & $0.0833 \pm 0.0589$ & $0.7 \pm 0.5$ & $8.0 \pm 0.0$ \\
+Valine & deep_research_gpt6 & 0.86 & $0.3029 \pm 0.0140$ & $0.24 \pm 0.00$ & $34.0 \pm 2.6$ & $0.1250 \pm 0.0000$ & $1.0 \pm 0.0$ & $0.0833 \pm 0.0589$ & $0.7 \pm 0.5$ & $8.0 \pm 0.0$ \\
+Valine & no_research & 0.92 & \cellcolor{red!25}$0.2279 \pm 0.0543$ & $0.13 \pm 0.02$ & $28.8 \pm 6.5$ & $0.0625 \pm 0.0625$ & $0.5 \pm 0.5$ & $0.0625 \pm 0.0625$ & $0.5 \pm 0.5$ & $8.0 \pm 0.0$ \\
+Valine & perfect_rag & 0.86 & \cellcolor{green!25}$0.8113 \pm 0.0104$ & $0.69 \pm 0.02$ & $97.8 \pm 3.2$ & $0.7500 \pm 0.0000$ & $6.0 \pm 0.0$ & $0.5000 \pm 0.0000$ & $4.0 \pm 0.0$ & $8.0 \pm 0.0$ \\
+\bottomrule
+\end{tabular}
+\end{table}

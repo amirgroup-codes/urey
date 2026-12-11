@@ -1,0 +1,645 @@
+{
+  "target_molecule": "L-Proline",
+  "network": {
+    "target_molecule": "L-Proline",
+    "overall_strategy": "Use Patel's cyanosulfidic route as the mechanistic backbone because it is the most explicit proline-specific pathway in the literature, represent hydrothermal HCN/HCHO chemistry, hot HCHO/NH3 chemistry, molybdate-clay HCHO/NH2OH chemistry, and direct discharge chemistry as balanced overall route-family nodes, and connect these to simple-gas source modules that supply HCN/NH3 and formaldehyde/H2 pools. All branches converge on stereochemically unresolved proline; conversion to L-proline is kept as a separate explicitly speculative enrichment node because the supplied literature does not demonstrate a robust abiotic L-selective synthesis. Exogenous formamide and interstellar-ice routes are not expanded here because they do not improve convergence within the 15-molecule cap and likewise do not solve homochirality.",
+    "molecules": [
+      {
+        "id": "mol_001",
+        "formula": "CH4",
+        "iupac_name": "methane",
+        "common_name": "methane",
+        "inchi": "InChI=1S/CH4/h1H4",
+        "role": "starting",
+        "environment_formed": null
+      },
+      {
+        "id": "mol_002",
+        "formula": "N2",
+        "iupac_name": "dinitrogen",
+        "common_name": "nitrogen",
+        "inchi": "InChI=1S/N2/c1-2",
+        "role": "starting",
+        "environment_formed": null
+      },
+      {
+        "id": "mol_003",
+        "formula": "H2O",
+        "iupac_name": "water",
+        "common_name": "water",
+        "inchi": "InChI=1S/H2O/h1H2",
+        "role": "hub_intermediate",
+        "environment_formed": null
+      },
+      {
+        "id": "mol_004",
+        "formula": "NH3",
+        "iupac_name": "ammonia",
+        "common_name": "ammonia",
+        "inchi": "InChI=1S/H3N/h1H3",
+        "role": "hub_intermediate",
+        "environment_formed": null
+      },
+      {
+        "id": "mol_005",
+        "formula": "HCN",
+        "iupac_name": "hydrogen cyanide",
+        "common_name": "hydrogen cyanide",
+        "inchi": "InChI=1S/CHN/c1-2/h1H",
+        "role": "hub_intermediate",
+        "environment_formed": "Surface"
+      },
+      {
+        "id": "mol_006",
+        "formula": "CH2O",
+        "iupac_name": "methanal",
+        "common_name": "formaldehyde",
+        "inchi": "InChI=1S/CH2O/c1-2/h1H2",
+        "role": "hub_intermediate",
+        "environment_formed": "Surface"
+      },
+      {
+        "id": "mol_007",
+        "formula": "C2H2",
+        "iupac_name": "ethyne",
+        "common_name": "acetylene",
+        "inchi": "InChI=1S/C2H2/c1-2/h1-2H",
+        "role": "starting",
+        "environment_formed": "Surface"
+      },
+      {
+        "id": "mol_008",
+        "formula": "H2",
+        "iupac_name": "dihydrogen",
+        "common_name": "hydrogen",
+        "inchi": "InChI=1S/H2/h1H",
+        "role": "hub_intermediate",
+        "environment_formed": null
+      },
+      {
+        "id": "mol_009",
+        "formula": "NH2OH",
+        "iupac_name": "hydroxylamine",
+        "common_name": "hydroxylamine",
+        "inchi": "InChI=1S/H3NO/c1-2/h2H,1H2",
+        "role": "starting",
+        "environment_formed": null
+      },
+      {
+        "id": "mol_010",
+        "formula": "CO",
+        "iupac_name": "carbon monoxide",
+        "common_name": "carbon monoxide",
+        "inchi": "InChI=1S/CO/c1-2",
+        "role": "intermediate",
+        "environment_formed": null
+      },
+      {
+        "id": "mol_011",
+        "formula": "C3H6N2",
+        "iupac_name": "3-aminopropanenitrile",
+        "common_name": "beta-aminopropionitrile",
+        "inchi": "InChI=1S/C3H6N2/c4-2-1-3-5/h1-2,4H2",
+        "role": "intermediate",
+        "environment_formed": "Surface"
+      },
+      {
+        "id": "mol_012",
+        "formula": "C3H7NO",
+        "iupac_name": "3-aminopropanal",
+        "common_name": "beta-aminopropionaldehyde",
+        "inchi": "InChI=1S/C3H7NO/c4-2-1-3-5/h3H,1-2,4H2",
+        "role": "intermediate",
+        "environment_formed": "Surface"
+      },
+      {
+        "id": "mol_013",
+        "formula": "C5H8N2",
+        "iupac_name": "pyrrolidine-2-carbonitrile",
+        "common_name": null,
+        "inchi": "InChI=1S/C5H8N2/c6-4-5-2-1-3-7-5/h5,7H,1-3H2",
+        "role": "intermediate",
+        "environment_formed": "Surface"
+      },
+      {
+        "id": "mol_014",
+        "formula": "C5H9NO2",
+        "iupac_name": "pyrrolidine-2-carboxylic acid",
+        "common_name": "proline",
+        "inchi": "InChI=1S/C5H9NO2/c7-5(8)4-2-1-3-6-4/h4,6H,1-3H2,(H,7,8)",
+        "role": "hub_intermediate",
+        "environment_formed": null
+      },
+      {
+        "id": "mol_015",
+        "formula": "C5H9NO2",
+        "iupac_name": "(2S)-pyrrolidine-2-carboxylic acid",
+        "common_name": "L-proline",
+        "inchi": "InChI=1S/C5H9NO2/c7-5(8)4-2-1-3-6-4/h4,6H,1-3H2,(H,7,8)/t4-/m0/s1",
+        "role": "target",
+        "environment_formed": "Biochemical"
+      }
+    ],
+    "reactions": [
+      {
+        "id": "rxn_001",
+        "name": "Electric-discharge generation of hydrogen cyanide and ammonia",
+        "inputs": [
+          "mol_001",
+          "mol_002"
+        ],
+        "outputs": [
+          "mol_005",
+          "mol_004"
+        ],
+        "environment": "Surface",
+        "agents": [
+          "silicate surface"
+        ],
+        "conditions": {
+          "temperature": "localized plasma; bulk 300-350K",
+          "pressure": "1 atm",
+          "catalyst": "silicate surface effects possible",
+          "aqueous": false,
+          "other": "electrical discharge; strongly reducing local gas mixture; water vapor or condensed water may be present experimentally but is omitted from the minimal balanced bookkeeping"
+        },
+        "mechanism": "Plasma fragmentation of methane and dinitrogen generates CN-bearing radicals and reduced nitrogen species that recombine to hydrogen cyanide and ammonia.",
+        "reasoning": "Net source module for the HCN and NH3 inventory used elsewhere in the network. Ring et al. detected proline and many simpler nitrogen-bearing organics in CH4/N2/H2O/trace-NH3 discharge mixtures, implying abundant HCN-type intermediates, and vessel surfaces can materially change product distributions (Ring et al., 1972; Criado-Reyes et al., 2021). Atmospheric modeling also supports HCN production in some N2-rich atmospheres even without a globally methane-dominated atmosphere (Rugheimer and Rimmer, 2019). Because a globally CH4-rich atmosphere is contested, this reaction is assigned only to localized or transient reducing surface settings rather than global average Hadean air (Trail et al., 2011)."
+      },
+      {
+        "id": "rxn_002",
+        "name": "Energetic methane-water conversion to formaldehyde and reducing power",
+        "inputs": [
+          "mol_001",
+          "mol_003"
+        ],
+        "outputs": [
+          "mol_006",
+          "mol_008"
+        ],
+        "environment": "Surface",
+        "agents": [],
+        "conditions": {
+          "temperature": "280-350K bulk with energetic hot spots",
+          "pressure": "1 atm",
+          "catalyst": null,
+          "aqueous": false,
+          "other": "energetic UV or discharge processing at gas-water interfaces; speculative bookkeeping source module for C1 carbonyls and H2"
+        },
+        "mechanism": "Energetic oxidation of methane-derived radicals by water-derived oxidants yields formaldehyde overall; excess reducing equivalents are represented as H2.",
+        "reasoning": "Speculative balanced source module included to connect methane-rich energetic chemistry to formaldehyde-dependent routes. Formaldehyde is a recurrent feedstock in experimentally supported proline routes, especially the hot HCHO/NH3 and hydrothermal HCN/HCHO networks (Fox and Windsor, 1970; Hennet et al., 1992). Miller-type energetic methane chemistry is known to generate diverse carbonyl products, but the exact net stoichiometry written here was not isolated as such in the provided proline literature, so this node should be read as bookkeeping for atmospheric or plume C1 processing rather than as a single demonstrated elementary step (Ring et al., 1972; Criado-Reyes et al., 2021)."
+      },
+      {
+        "id": "rxn_003",
+        "name": "Net cyanosulfidic formation of beta-aminopropionitrile",
+        "inputs": [
+          "mol_005",
+          "mol_007",
+          "mol_004"
+        ],
+        "outputs": [
+          "mol_011"
+        ],
+        "environment": "Surface",
+        "agents": [
+          "Cu(I)/Cu(II)",
+          "HS-"
+        ],
+        "conditions": {
+          "temperature": "300-330K",
+          "pressure": "1 atm",
+          "catalyst": "Cu(I)/Cu(II)",
+          "aqueous": true,
+          "other": "UV irradiation in shallow cyanide-rich pools; net compression of acrylonitrile formation followed by ammonia addition"
+        },
+        "mechanism": "HCN adds to acetylene to give acrylonitrile, then ammonia undergoes conjugate addition to give beta-aminopropionitrile.",
+        "reasoning": "Patel et al. experimentally resolved the acrylonitrile branch and then showed high conversion of acrylonitrile to beta-aminopropionitrile. The present node is a balanced net compression of those two documented transformations, used to keep the graph compact while preserving the key C3 proline precursor (Patel et al., 2015). The main caveat is environmental co-location of cyanide, acetylene, sulfide, copper, and UV flux."
+      },
+      {
+        "id": "rxn_004",
+        "name": "Reductive conversion of beta-aminopropionitrile to beta-aminopropanal",
+        "inputs": [
+          "mol_011",
+          "mol_003",
+          "mol_008"
+        ],
+        "outputs": [
+          "mol_012",
+          "mol_004"
+        ],
+        "environment": "Surface",
+        "agents": [
+          "Cu(I)/Cu(II)",
+          "HS-"
+        ],
+        "conditions": {
+          "temperature": "300-330K",
+          "pressure": "1 atm",
+          "catalyst": "Cu(I)/Cu(II), with HS- as reductant in the laboratory chemistry",
+          "aqueous": true,
+          "other": "UV irradiation; H2 is used here as balanced redox bookkeeping for the sulfide-driven reduction, not as a claim about the direct laboratory reductant"
+        },
+        "mechanism": "Photoreductive conversion of the nitrile manifold followed by hydration gives the corresponding aldehyde overall.",
+        "reasoning": "Patel et al. explicitly identified beta-aminopropanal as the next proline-branch intermediate after beta-aminopropionitrile. Their chemistry uses HS- and UV, with copper assisting some steps; this balanced node summarizes that redox sequence while keeping sulfur as an external agent rather than a retained atom in the graph (Patel et al., 2015). This is a net step rather than a single elementary reaction, but it remains closely tied to the best-resolved proline-specific pathway."
+      },
+      {
+        "id": "rxn_005",
+        "name": "Net cyanation and cyclization to pyrrolidine-2-carbonitrile",
+        "inputs": [
+          "mol_012",
+          "mol_005",
+          "mol_008"
+        ],
+        "outputs": [
+          "mol_013",
+          "mol_004",
+          "mol_003"
+        ],
+        "environment": "Surface",
+        "agents": [
+          "Cu(I)/Cu(II)",
+          "HS-"
+        ],
+        "conditions": {
+          "temperature": "300-330K",
+          "pressure": "1 atm",
+          "catalyst": "Cu(I)/Cu(II), with HS- as stoichiometric reductant",
+          "aqueous": true,
+          "other": "UV irradiation; balanced net summary of cyanohydrin formation, sulfurization to thioamide or thiolactam intermediates, reductive ring closure, and final cyanation"
+        },
+        "mechanism": "The aminoaldehyde forms a cyanohydrin; sulfur-mediated activation and cyclization generate a five-membered ring, and reductive cyanation furnishes pyrrolidine-2-carbonitrile overall.",
+        "reasoning": "This is the key proline-specific ring-construction node. Patel et al. tracked the branch through cyanohydrin and sulfur-bearing intermediates including a cyclic thioamide or gamma-butyrothiolactam manifold before reaching the pyrrolidine aminonitrile precursor. The present reaction is therefore deliberately labeled as a balanced net summary of several experimentally supported steps, not as a one-flask elementary event (Patel et al., 2015)."
+      },
+      {
+        "id": "rxn_006",
+        "name": "Hydrolysis of pyrrolidine-2-carbonitrile to proline",
+        "inputs": [
+          "mol_013",
+          "mol_003"
+        ],
+        "outputs": [
+          "mol_014",
+          "mol_004"
+        ],
+        "environment": "Biochemical",
+        "agents": [],
+        "conditions": {
+          "temperature": "300-370K",
+          "pressure": "1 atm",
+          "catalyst": null,
+          "aqueous": true,
+          "other": "mild aqueous hydrolysis in pools or during wet-dry cycling; two water molecules are implied by balancing"
+        },
+        "mechanism": "The nitrile hydrolyzes to the corresponding carboxylic acid, releasing ammonia overall.",
+        "reasoning": "Patel et al. stopped experimentally at the aminonitrile, but conversion of alpha-aminonitriles to amino acids by hydrolysis is standard chemistry. This step is therefore plausible but partly extrapolative relative to the most direct cyanosulfidic evidence, and it should be distinguished from a measured high-yield free-proline isolation under the same sequence (Patel et al., 2015). The importance of hydrolysis-based release is also consistent with older proline observations made after hydrolysis in formaldehyde chemistry (Fox and Windsor, 1970; Hatanaka and Egami, 1977)."
+      },
+      {
+        "id": "rxn_007",
+        "name": "Hydrothermal HCN-formaldehyde network to proline",
+        "inputs": [
+          "mol_005",
+          "mol_006"
+        ],
+        "outputs": [
+          "mol_014",
+          "mol_004",
+          "mol_010"
+        ],
+        "environment": "Hydrothermal",
+        "agents": [
+          "pyrite-pyrrhotite-magnetite assemblage",
+          "illite"
+        ],
+        "conditions": {
+          "temperature": "420-430K",
+          "pressure": "10 bar",
+          "catalyst": "Fe-S mineral redox buffer and/or illite",
+          "aqueous": true,
+          "other": "overall route-family summary of concentrated HCN/HCHO/NH4+ hydrothermal chemistry; short residence times and quench to cooler zones favored"
+        },
+        "mechanism": "A cyanide-carbonyl network under reducing mineral buffering forms aminonitriles and related intermediates, with emergent ring closure giving proline as a minor branch.",
+        "reasoning": "Hennet et al. detected proline under simulated hydrothermal conditions with HCN, formaldehyde, ammonium, and geologically motivated mineral assemblages. The present node is explicitly an overall balanced summary, not a claim of a single elementary step. The literature also emphasizes two limitations: the experimental precursor concentrations were intentionally high and amino-acid destruction becomes severe at higher temperatures unless residence times are short and hydrogen fugacity is high (Hennet et al., 1992; Marshall, 1994; Bada et al., 1995; Yanagawa and Kobayashi, 1997)."
+      },
+      {
+        "id": "rxn_008",
+        "name": "Thermal formaldehyde-ammonia condensation to proline-releasing products",
+        "inputs": [
+          "mol_006",
+          "mol_004"
+        ],
+        "outputs": [
+          "mol_014",
+          "mol_010",
+          "mol_003"
+        ],
+        "environment": "Surface",
+        "agents": [],
+        "conditions": {
+          "temperature": "455-460K",
+          "pressure": "sealed vessel / near 1 atm",
+          "catalyst": null,
+          "aqueous": true,
+          "other": "hot aqueous condensation; net summary of hydrolysable precursor formation and release of proline on workup"
+        },
+        "mechanism": "Extensive formaldehyde condensation with ammonia builds higher-carbon nitrogenous material; a minor branch cyclizes to a proline-releasing precursor that yields proline upon hydrolysis.",
+        "reasoning": "Fox and Windsor reported proline after hydrolysis of heated formaldehyde-ammonia products at about 185 C. This network encodes that chemistry as a balanced route-family node rather than an elementary direct synthesis of free proline, because the actual C5 ring-forming intermediates were not resolved. Analytical caution about hydrolysis-based amino-acid detection was recognized early by Wolman and coworkers (Fox and Windsor, 1970; Wolman et al., 1971)."
+      },
+      {
+        "id": "rxn_009",
+        "name": "Molybdate-clay formaldehyde-hydroxylamine route to proline-releasing products",
+        "inputs": [
+          "mol_006",
+          "mol_009"
+        ],
+        "outputs": [
+          "mol_014",
+          "mol_004",
+          "mol_010",
+          "mol_003"
+        ],
+        "environment": "Surface",
+        "agents": [
+          "molybdate",
+          "kaolinite",
+          "montmorillonite",
+          "multimetal ions"
+        ],
+        "conditions": {
+          "temperature": "373-383K",
+          "pressure": "sealed / near 1 atm under N2",
+          "catalyst": "molybdate-clay-transition-metal medium",
+          "aqueous": true,
+          "other": "pH about 5.5; seven-day heating; proline quantified after strong-acid hydrolysis"
+        },
+        "mechanism": "Oxime and nitrogen-carbon condensation chemistry in a multimetal mineral medium redirects the product distribution toward more complex hydrolysable amino-acid precursors, including a proline branch.",
+        "reasoning": "Hatanaka and Egami showed that raising molybdate strongly enhanced the fraction of proline among hydrolyzed products in formaldehyde-hydroxylamine chemistry. This reaction is written as an overall balanced summary because the detailed ring-forming mechanism remains unresolved and the laboratory readout depended on hydrolysis. The major caveats are the unresolved prebiotic source of hydroxylamine and the geochemical difficulty of invoking roughly 10 mM molybdate in anoxic Hadean waters without special concentrating niches (Hatanaka and Egami, 1977; Scott et al., 2008)."
+      },
+      {
+        "id": "rxn_010",
+        "name": "Direct Miller-type electric-discharge synthesis of proline",
+        "inputs": [
+          "mol_001",
+          "mol_002",
+          "mol_003"
+        ],
+        "outputs": [
+          "mol_014",
+          "mol_004"
+        ],
+        "environment": "Surface",
+        "agents": [
+          "silicate surface"
+        ],
+        "conditions": {
+          "temperature": "localized plasma; bulk 300-350K",
+          "pressure": "1 atm",
+          "catalyst": "silicate surface effects possible",
+          "aqueous": true,
+          "other": "electrical discharge in CH4/N2/H2O with trace NH3 in the historical experiments; low proline abundance"
+        },
+        "mechanism": "Discharge chemistry generates HCN, carbonyls, and reduced nitrogen compounds that feed a complex mixture network in which pyrrolidine ring formation is a minor branch.",
+        "reasoning": "Ring et al. directly detected proline in discharge products from simple gases, which makes this the oldest direct proline route family in the literature. However, the mechanism is unresolved, proline is a minor product, reactor-surface effects matter, and the strongly reducing bulk atmospheric scenario remains debated. This node is therefore best treated as a route-family summary for local transient environments rather than as a global atmospheric steady state (Ring et al., 1972; Criado-Reyes et al., 2021; Trail et al., 2011)."
+      },
+      {
+        "id": "rxn_011",
+        "name": "Speculative post-synthetic enrichment to L-proline",
+        "inputs": [
+          "mol_014"
+        ],
+        "outputs": [
+          "mol_015"
+        ],
+        "environment": "Biochemical",
+        "agents": [
+          "mineral interfaces"
+        ],
+        "conditions": {
+          "temperature": "273-323K",
+          "pressure": "1 atm",
+          "catalyst": null,
+          "aqueous": true,
+          "other": "speculative sorting or amplification module rather than a demonstrated synthesis step"
+        },
+        "mechanism": "Preferential adsorption, crystallization, or other physical symmetry-breaking processes selectively enrich the L enantiomer from an initially nonselective proline pool.",
+        "reasoning": "No surveyed prebiotic synthesis establishes significant intrinsic L-selective formation of proline from achiral feedstocks. Interstellar-ice work and meteoritic analyses show racemic or mixed enantiomeric outcomes rather than a solved route to L-proline. This node is therefore intentionally speculative and is included only to represent the separate unresolved homochirality problem after synthesis of the proline skeleton (Munoz Caro et al., 2002; Bernstein et al., 2002; Engel and Nagy, 1982)."
+      }
+    ],
+    "pathways": [
+      {
+        "pathway_id": "P1",
+        "name": "Direct cyanosulfidic Patel route",
+        "description": "Uses pre-existing HCN, acetylene, NH3, H2, and water in the Patel surface network to reach pyrrolidine-2-carbonitrile, then hydrolyzes to proline and passes through the unresolved L-selection node.",
+        "reaction_sequence": [
+          "rxn_003",
+          "rxn_004",
+          "rxn_005",
+          "rxn_006",
+          "rxn_011"
+        ],
+        "key_intermediates": [
+          "mol_011",
+          "mol_012",
+          "mol_013",
+          "mol_014"
+        ]
+      },
+      {
+        "pathway_id": "P2",
+        "name": "Discharge-augmented cyanosulfidic route",
+        "description": "Local discharge generation of HCN and NH3 augments the Patel sequence before hydrolysis to proline and speculative enantioenrichment.",
+        "reaction_sequence": [
+          "rxn_001",
+          "rxn_003",
+          "rxn_004",
+          "rxn_005",
+          "rxn_006",
+          "rxn_011"
+        ],
+        "key_intermediates": [
+          "mol_011",
+          "mol_012",
+          "mol_013",
+          "mol_014"
+        ]
+      },
+      {
+        "pathway_id": "P3",
+        "name": "Methane-water-augmented cyanosulfidic route",
+        "description": "Energetic CH4/H2O processing augments the reducing-equivalent pool used by the Patel branch, which then proceeds through the aminonitrile and hydrolysis steps to proline.",
+        "reaction_sequence": [
+          "rxn_002",
+          "rxn_003",
+          "rxn_004",
+          "rxn_005",
+          "rxn_006",
+          "rxn_011"
+        ],
+        "key_intermediates": [
+          "mol_011",
+          "mol_012",
+          "mol_013",
+          "mol_014"
+        ]
+      },
+      {
+        "pathway_id": "P4",
+        "name": "Direct hydrothermal HCN-formaldehyde route",
+        "description": "Uses the Hennet-type hydrothermal HCN/HCHO network directly, then passes through the unresolved L-selection node.",
+        "reaction_sequence": [
+          "rxn_007",
+          "rxn_011"
+        ],
+        "key_intermediates": [
+          "mol_014"
+        ]
+      },
+      {
+        "pathway_id": "P5",
+        "name": "Discharge-augmented hydrothermal route",
+        "description": "Electric-discharge chemistry contributes HCN and reduced nitrogen to the hydrothermal HCN/HCHO route before speculative L-enrichment.",
+        "reaction_sequence": [
+          "rxn_001",
+          "rxn_007",
+          "rxn_011"
+        ],
+        "key_intermediates": [
+          "mol_014"
+        ]
+      },
+      {
+        "pathway_id": "P6",
+        "name": "Methane-water-augmented hydrothermal route",
+        "description": "Energetic CH4/H2O processing contributes a formaldehyde pool that feeds the hydrothermal HCN/HCHO network, followed by the unresolved L-selection node.",
+        "reaction_sequence": [
+          "rxn_002",
+          "rxn_007",
+          "rxn_011"
+        ],
+        "key_intermediates": [
+          "mol_014"
+        ]
+      },
+      {
+        "pathway_id": "P7",
+        "name": "Direct thermal formaldehyde-ammonia route",
+        "description": "Uses the Fox-Windsor hot HCHO/NH3 condensation route to proline-releasing products, then passes through the unresolved L-selection node.",
+        "reaction_sequence": [
+          "rxn_008",
+          "rxn_011"
+        ],
+        "key_intermediates": [
+          "mol_014"
+        ]
+      },
+      {
+        "pathway_id": "P8",
+        "name": "Discharge-augmented thermal route",
+        "description": "Electric-discharge chemistry contributes reduced nitrogen to the hot HCHO/NH3 route before speculative L-enrichment.",
+        "reaction_sequence": [
+          "rxn_001",
+          "rxn_008",
+          "rxn_011"
+        ],
+        "key_intermediates": [
+          "mol_014"
+        ]
+      },
+      {
+        "pathway_id": "P9",
+        "name": "Molybdate-clay formaldehyde-hydroxylamine route",
+        "description": "Uses the Hatanaka-Egami molybdate-clay HCHO/NH2OH route to hydrolysable proline-releasing products, then passes through the unresolved L-selection node.",
+        "reaction_sequence": [
+          "rxn_009",
+          "rxn_011"
+        ],
+        "key_intermediates": [
+          "mol_014"
+        ]
+      },
+      {
+        "pathway_id": "P10",
+        "name": "Direct electric-discharge route",
+        "description": "Uses direct Miller-type discharge chemistry to reach proline as a minor mixture component, then passes through the unresolved L-selection node.",
+        "reaction_sequence": [
+          "rxn_010",
+          "rxn_011"
+        ],
+        "key_intermediates": [
+          "mol_014"
+        ]
+      }
+    ],
+    "hub_molecules": [
+      "mol_003",
+      "mol_004",
+      "mol_005",
+      "mol_006",
+      "mol_008",
+      "mol_014"
+    ],
+    "convergence_points": [
+      {
+        "molecule_id": "mol_005",
+        "incoming_reactions": [
+          "rxn_001"
+        ],
+        "outgoing_reactions": [
+          "rxn_003",
+          "rxn_005",
+          "rxn_007"
+        ]
+      },
+      {
+        "molecule_id": "mol_006",
+        "incoming_reactions": [
+          "rxn_002"
+        ],
+        "outgoing_reactions": [
+          "rxn_007",
+          "rxn_008",
+          "rxn_009"
+        ]
+      },
+      {
+        "molecule_id": "mol_008",
+        "incoming_reactions": [
+          "rxn_002"
+        ],
+        "outgoing_reactions": [
+          "rxn_004",
+          "rxn_005"
+        ]
+      },
+      {
+        "molecule_id": "mol_004",
+        "incoming_reactions": [
+          "rxn_001",
+          "rxn_004",
+          "rxn_005",
+          "rxn_006",
+          "rxn_007",
+          "rxn_009",
+          "rxn_010"
+        ],
+        "outgoing_reactions": [
+          "rxn_003",
+          "rxn_008"
+        ]
+      },
+      {
+        "molecule_id": "mol_014",
+        "incoming_reactions": [
+          "rxn_006",
+          "rxn_007",
+          "rxn_008",
+          "rxn_009",
+          "rxn_010"
+        ],
+        "outgoing_reactions": [
+          "rxn_011"
+        ]
+      }
+    ]
+  },
+  "config": "D"
+}

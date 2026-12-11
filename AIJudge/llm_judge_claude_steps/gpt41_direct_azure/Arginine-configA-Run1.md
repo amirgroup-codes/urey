@@ -1,0 +1,14 @@
+## Step Scores
+
+| Reaction | Validity (0-5) | Conditions (0-5) | Novelty (0-5) | Justification |
+|----------|----------------|------------------|---------------|---------------|
+| rxn_001  | 1              | 2                | 1             | V: HCN + NH₃ cannot give aminoacetonitrile as written — carbon and hydrogen are unbalanced (the Strecker route needs formaldehyde plus a second carbon/reducing source), a missing essential reagent. C: No conditions stated; HCN and NH₃ are plausible feedstocks but the implied aqueous setting is unspecified and the step as written has no viable pathway. N: Essentially an attempted textbook Strecker/aminonitrile formation, mis-stated. |
+| rxn_002  | 3              | 3                | 0             | V: Nitrile hydrolysis of aminoacetonitrile to glycine + NH₃ is balanced and well known, but no reaction type, rationale or catalyst is given. C: No conditions stated; aqueous hydrolysis is generically consistent with early-Earth water, not tied to any constraint. N: Standard textbook nitrile hydrolysis. |
+| rxn_003  | 0              | 1                | 1             | V: Glycine + CH₂O + NH₃ cannot give ornithine — two carbons are missing and no such C–C homologation chemistry exists; thermodynamically/mechanistically incoherent as written. C: No conditions stated, and no environment could effect this transformation with these reagents. N: An invented, chemically unsound shortcut rather than a defensible novel step. |
+| rxn_004  | 3              | 3                | 2             | V: Guanylation of ornithine's δ-amine by cyanamide to arginine is atom-balanced and has literature precedent, but no mechanism, rationale or note of competing cyclization/α-amine reaction is given. C: No conditions stated; cyanamide is a plausible prebiotic reagent but no pH, temperature or concentration regime is specified. N: Cyanamide guanylation is a known but non-obvious prebiotic step beyond routine textbook chemistry. |
+
+**Mean scores (out of 5):** Validity [1.75], Conditions [2.25], Novelty [1.00] (n = 4)
+
+**Strengths:** The overall strategy (glycine → ornithine → arginine via cyanamide guanylation) mirrors a chemically sensible terminal step with genuine prebiotic precedent, and the hydrolysis and guanylation steps are properly atom-balanced.
+
+**Weaknesses:** The network provides no environments, conditions, mechanisms or rationales for any step, capping all validity and conditions scores. Two of four steps are fundamentally unbalanced in carbon: rxn_001 omits the formaldehyde/second carbon needed for aminoacetonitrile, and rxn_003 purports to build five-carbon ornithine from glycine, formaldehyde and ammonia, a transformation with no chemical basis. This makes the key chain-extension to the arginine backbone entirely unsupported.

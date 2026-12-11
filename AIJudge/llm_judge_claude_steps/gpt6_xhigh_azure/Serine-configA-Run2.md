@@ -1,0 +1,15 @@
+## Step Scores
+
+| Reaction | Validity (0-5) | Conditions (0-5) | Novelty (0-5) | Justification |
+|----------|----------------|------------------|---------------|---------------|
+| rxn_001  | 4 | 3 | 2 | V: Balanced formose-type C–C coupling of two formaldehyde to glycolaldehyde, correct product, cited olivine-mediated work, with the honest caveat that selectivity is poor (autocatalytic induction/glycolaldehyde seeding left unstated). C: Aqueous mineral catalysis is plausible and literature-backed, but no environment is named and concentration, pH and temperature are unspecified. N: Formose chemistry is textbook, but the specific mineral-catalyzed stop at the C2 stage is a modest non-obvious element. |
+| rxn_002  | 4 | 3 | 1 | V: Standard reversible aldehyde–ammonia condensation to the imine, balanced, correctly flagged as a non-accumulating equilibrium species. C: "Aqueous ammonia, pH-dependent" is consistent with early-Earth water but entirely generic and not tied to published NH₃ concentration constraints. N: Textbook imine formation with only the note that it need not be isolated. |
+| rxn_003  | 4 | 3 | 1 | V: Cyanide addition to the imine giving serine aminonitrile is sound and experimentally supported (cited flow-chemistry work); the new stereocentre is acknowledged as racemic. C: Correctly notes pH sensitivity of cyanide chemistry but gives no actual pH, HCN concentration or temperature window. N: Classic Strecker step, essentially textbook prebiotic chemistry. |
+| rxn_004  | 4 | 3 | 0 | V: Nitrile → amide hydration is balanced and well-established; no catalyst specified and competing retro-Strecker/decomposition not discussed. C: "Heating or acid/base" is plausible anywhere on early Earth but unspecified and untied to geochemical constraints. N: Standard hydrolysis. |
+| rxn_005  | 4 | 3 | 0 | V: Amide hydrolysis to serine plus ammonia is balanced and correct, with honest admission that the whole sequence is unvalidated end-to-end; serine's known thermal lability is not addressed. C: "Warm aqueous conditions, prolonged hydrolysis" is generic, with no temperature or pH values or environment tag. N: Textbook hydrolysis. |
+
+**Mean scores (out of 5):** Validity [4.00], Conditions [3.00], Novelty [0.80] (n = 5)
+
+**Strengths:** A clean, atom-balanced, internally consistent route that reaches serine from genuinely simple feedstocks; literature citations are relevant and accurately used; stereochemical outcome and limitations (racemate, competing formose products, pH sensitivity) are explicitly and honestly stated.
+
+**Weaknesses:** No environment tags and uniformly vague conditions — no pH values, concentrations, temperatures or catalysts tied to published geochemical constraints — cap every step at 3 on conditions. Chemically the pathway is the canonical Strecker synthesis applied to glycolaldehyde, so novelty is minimal; no discussion of competing pathways such as glycolaldehyde's propensity to continue the formose cascade or of retro-Strecker losses during hydrolysis.

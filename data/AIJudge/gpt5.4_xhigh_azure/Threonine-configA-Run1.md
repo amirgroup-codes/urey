@@ -1,0 +1,15 @@
+## Step Scores
+
+| Reaction | Validity (0-5) | Conditions (0-5) | Novelty (0-5) | Justification |
+|----------|----------------|------------------|---------------|---------------|
+| rxn_001  | 3 | 3 | 0 | V: HCN trimerization to aminomalononitrile is well-established and balanced, but no mechanism, rationale or literature is given. C: No conditions or environment stated; HCN chemistry is generically plausible on early Earth (requires concentrated/eutectic HCN, unmentioned). N: The canonical textbook prebiotic HCN oligomerization. |
+| rxn_002  | 2 | 2 | 3 | V: Mass-balanced, and the C–H flanked by two nitriles is acidic enough for aldol-type addition, but aminomalononitrile's dominant reaction with aldehydes is imine formation at NH₂, and retro-aldol reversibility is ignored; rationale is generic. C: No catalyst, pH or base specified, which is exactly what decides C- vs N-attack and aldol stability. N: Using AMN as a carbon nucleophile to install the threonine β-hydroxy side chain is a non-obvious, partly defensible strategy. |
+| rxn_003  | 3 | 2 | 1 | V: Atom-balanced double nitrile hydrolysis with NH₃ release is sound, though amide intermediates, lactonization/dehydration of the β-hydroxy group and harsh requirements are unaddressed. C: Nitrile hydrolysis needs acid/base and heat; none stated and no environment given. N: Standard nitrile hydrolysis as in Strecker-type routes. |
+| rxn_004  | 3 | 2 | 1 | V: α-Amino malonic acid decarboxylation is facile and the formula balance is correct; no rationale or citation given. C: Mild heating suffices but temperature, pH and setting are entirely unstated. N: Textbook malonic-acid decarboxylation. |
+| rxn_005  | 3 | 2 | 2 | V: Same decarboxylation producing the allo diastereomer is correct chemistry (planar enol intermediate gives no facial selectivity); duplicated step with no added justification. C: Same unstated conditions as rxn_004. N: Explicitly modelling the diastereomeric branch is a mildly non-obvious accounting choice, not new chemistry. |
+
+**Mean scores (out of 5):** Validity [2.80], Conditions [2.20], Novelty [1.40] (n = 5)
+
+**Strengths:** The route is short, atom-balanced throughout, and uses a chemically sensible disconnection (acetaldehyde supplies the CH(OH)CH₃ unit, HCN-derived aminomalononitrile supplies the α-amino acid core). It honestly flags non-stereoselectivity by including allothreonine as a parallel product and states its simplifying assumptions.
+
+**Weaknesses:** No environment tags, no conditions, no catalysts and no literature support for any step, which caps conditions and validity scores. The key step (rxn_002) assumes C-attack of aminomalononitrile on acetaldehyde when N-attack/imine formation is the documented pathway, and the aldol adduct's reversibility is unexamined. Hydrolysis and decarboxylation steps are standard and unelaborated, and rxn_005 merely duplicates rxn_004.

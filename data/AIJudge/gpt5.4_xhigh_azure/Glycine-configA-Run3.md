@@ -1,0 +1,16 @@
+## Step Scores
+
+| Reaction | Validity (0-5) | Conditions (0-5) | Novelty (0-5) | Justification |
+|----------|----------------|------------------|---------------|---------------|
+| rxn_001  | 3 | 3 | 0 | V: Balanced, well-known equilibrium condensation of formaldehyde with ammonia, but the description is generic and no literature, pH dependence or competing hexamethylenetetramine/formose side chemistry is mentioned. C: No environment or conditions stated; reagents are standard prebiotic feedstocks, so it is consistent with early Earth in general but entirely unspecified. N: Textbook imine formation, the first step of Strecker synthesis. |
+| rxn_002  | 3 | 3 | 0 | V: Balanced and correct product; HCN addition to methanimine is established, but no rationale, catalysis or cyanide/HCN speciation discussion is given. C: No conditions given; implied aqueous mildly basic medium is plausible but unspecified and untied to published constraints. N: Standard Strecker nitrile-forming step. |
+| rxn_003  | 3 | 3 | 1 | V: Nitrile → amide hydrolysis is valid and balanced, though it is kinetically slow without acid/base or metal catalysis at ambient temperature and no rationale is offered. C: No temperature, pH or catalyst stated, which matters because this hydrolysis is the rate-limiting step. N: Explicitly isolating the amide intermediate rather than writing direct nitrile→acid is a minor refinement of the textbook route. |
+| rxn_004  | 3 | 3 | 0 | V: Amide hydrolysis to glycine plus ammonia is balanced and correct, but given with no rationale or kinetic/condition justification. C: Unstated conditions; plausible in any warm aqueous early-Earth setting but generic. N: Textbook amide hydrolysis. |
+| rxn_005  | 3 | 3 | 0 | V: Cyanohydrin formation from formaldehyde and HCN is well established and balanced; no catalysis (cyanide ion) or rationale stated. C: No conditions stated; the required slightly alkaline aqueous medium is implied but unsupported. N: Classic textbook cyanohydrin synthesis. |
+| rxn_006  | 2 | 3 | 2 | V: Glycolonitrile + ammonia → aminoacetonitrile is documented, but it proceeds via retro-cyanohydrin/imine rather than direct OH substitution as described, and competing hydrolysis to glycolamide is ignored; description is mechanistically misleading. C: No conditions; needs appreciable NH₃ concentration and the ammonia/HCN balance is not addressed. N: The convergent branch via glycolonitrile is slightly less obvious than the direct Strecker line, but still standard prebiotic chemistry. |
+
+**Mean scores (out of 5):** Validity 2.83, Conditions 3.00, Novelty 0.50 (n = 6)
+
+**Strengths:** Every step is chemically correct, balanced and uses only bona fide prebiotic feedstocks; the convergence of the cyanohydrin branch onto aminoacetonitrile is chemically sensible and the route to glycine is the best-supported one known.
+
+**Weaknesses:** No environments, conditions, catalysts, concentrations, temperatures, mechanisms or citations are given anywhere, capping validity and conditions at the generic level; the network is the textbook Strecker synthesis with essentially no novel chemistry, and known complications (formose/HMT side reactions, slow nitrile hydrolysis, glycolonitrile hydrolysis) go unaddressed.

@@ -1,0 +1,210 @@
+=== [Thu Nov  5 22:00:49 EST 2026] SUPERVISOR START gpt41_direct_azure | molecules: Asparagine,Aspartate,Cysteine,Glutamine,Isoleucine,Leucine,Lysine,Methionine,Phenylalanine,Tryptophan,Tyrosine | configs: deep_research_claudeopus5.5,deep_research_gpt6
+=== [Thu Nov  5 22:00:49 EST 2026] generate attempt 1 (done: 0/22)
+
+======================================================================
+AutoGen Molecular Synthesis - Ablation Study (generate)
+======================================================================
+  Model Provider: Azure AI Foundry deployment (GPT-4.1, direct)
+  Model: gpt-4.1  |  Tools: none
+
+  Ablation Configs: 2
+    deep_research_claudeopus5.5: Deep Research from Claude Opus 5.5
+    deep_research_gpt6: Deep Research from GPT-6
+  Target Molecules: 11
+  Runs per Config: 1
+  Total Runs: 22
+  Confidence Threshold: 0.9
+  Max Retries: 3
+  Number of Pathways: 10
+  I/O Logging: Enabled
+  Output Dir: outputs/gpt41_direct_azure
+
+  Resume: 35 completed runs found (will be skipped)
+
+######################################################################
+# MOLECULE 1/11: Asparagine
+######################################################################
+
+  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  deep_research_claudeopus5.5: Deep Research from Claude Opus 5.5
+  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+    --- Run 1/1 ---
+    Deep Research cache: reports/deep_research_ClaudeOpus5.5/Asparagine-Run1.txt
+    Perfect RAG cache:   NOT FOUND
+    Result: confidence=0.750, approved=False, attempts=3
+    Output: outputs/gpt41_direct_azure/network_Asparagine_20261105_220050_deep_research_claudeopus5.5_run1.json
+
+======================================================================
+NETWORK SYNTHESIS WORKFLOW RESULTS
+======================================================================
+
+Target Molecule: Asparagine
+Overall Success: No
+Attempts: 3
+
+Notes: Max retries reached. Best confidence: 0.750
+
+----------------------------------------------------------------------
+NETWORK SUMMARY:
+----------------------------------------------------------------------
+
+Strategy: The synthesis network models asparagine as a kinetic, late-stage branch off the aspartate/aminosuccinonitrile node using all experimentally supported and plausible routes from molecular precursors. The most reliable pathway is via partial hydrolysis of 2-aminosuccinonitrile (from cyanoacetylene + HCN + NH3). Aspartate is synthesized robustly from oxaloacetate and related metabolic or Bucherer–Bergs chemistry intermediates, but chemical amidation of Asp remains hypothetical. Ten pathways are mapped: 1) Cyanoacetylene Strecker-type route, 2) Full hydrolysis to Asp, 3) Spark discharge/atmospheric analog, 4) Metabolism-first hydrothermal route, 5) Bucherer–Bergs/hydantoin branch, 6) Thermal ammonium dicarboxylate condensation, 7) Succimide/aspartimide ring-opening amidation, 8) Direct amide installation (speculative), 9) Meteorite/asteroidal inventory, 10) Tholin hydrolysis. All reactions are chemically and elementally balanced, with critique and literature support indicated.
+Molecules: 15 nodes
+Reactions: 13 nodes
+Pathways: 10
+Hub Molecules: mol_004, mol_005, mol_007
+
+----------------------------------------------------------------------
+MOLECULES:
+----------------------------------------------------------------------
+  - mol_001: HCN (hydrogen cyanide) [starting]
+  - mol_002: NH3 (ammonia) [starting]
+  - mol_003: C2H2 (acetylene) [starting]
+  - mol_004: HC3N (cyanoacetylene) [hub_intermediate]
+  - mol_005: C4H5N3 (2-aminosuccinonitrile) [hub_intermediate]
+  - mol_006: C4H8N2O2 (asparagine) [target]
+  - mol_007: C4H7NO4 (aspartate) [hub_intermediate]
+  - mol_008: H2O (water) [starting]
+  - mol_009: CO2 (carbon dioxide) [starting]
+  - mol_010: C4H4O5 (oxaloacetate) [hub_intermediate]
+  - mol_011: H2 (hydrogen) [starting]
+  - mol_012: C4H6O4 (malate) [starting]
+  - mol_013: C4H4O4 (fumarate) [starting]
+  - mol_014: C4H3N (cyanoacetaldehyde) [intermediate]
+  - mol_015: C4H3NO2 (aspartimide) [intermediate]
+
+----------------------------------------------------------------------
+REACTIONS:
+----------------------------------------------------------------------
+  - rxn_001: mol_003, mol_001 -> mol_004, mol_008
+    Name: Cu(I) mediated oxidative coupling of acetylene and HCN to form cyanoacetylene
+    Environment: Surface
+    Mechanism: Cu(I) catalyzes coupling of acetylene and HCN, yielding cyanoacetylene and water.
+  - rxn_002: mol_004, mol_001, mol_002 -> mol_005
+    Name: Conjugate addition of HCN and NH3 to cyanoacetylene (Strecker-type)
+    Environment: Surface
+    Mechanism: Cyanoacetylene undergoes Strecker-type addition reactions with HCN and NH3 to give 2-aminosuccinonit...
+  - rxn_003: mol_005, mol_008 -> mol_006, mol_001
+    Name: Partial hydrolysis of 2-aminosuccinonitrile to asparagine
+    Environment: Surface
+    Mechanism: Hydration of the β-nitrile group yields asparagine, liberating HCN.
+  - rxn_004: mol_005, mol_008 -> mol_007, mol_002
+    Name: Full hydrolysis of 2-aminosuccinonitrile to aspartate
+    Environment: Surface
+    Mechanism: Hydration cleaves both nitrile groups to carboxylates, yielding aspartate plus ammonia.
+  - rxn_005: mol_006, mol_008 -> mol_007, mol_002
+    Name: Aspartagine hydrolysis to aspartate (deamidation)
+    Environment: Surface
+    Mechanism: Hydrolytic removal of the amide group in asparagine yields aspartate and ammonia.
+  - rxn_006: mol_010, mol_002, mol_011, mol_008 -> mol_007, mol_009
+    Name: Hydrogenation/reductive amination of oxaloacetate with ammonia to aspartate
+    Environment: Hydrothermal
+    Mechanism: Fe–NiS catalyzes reductive amination yielding aspartate and CO2.
+  - rxn_007: mol_007, mol_002 -> mol_006, mol_008
+    Name: Speculative chemical amidation of aspartate to asparagine (activated Asp intermediate)
+    Environment: Biochemical
+    Mechanism: Aspartate is activated (e.g., as anhydride or ester) and amidated by NH3; water released.
+  - rxn_008: mol_010, mol_002, mol_001, mol_009, mol_008 -> mol_007, mol_003
+    Name: Bucherer–Bergs synthesis: Hydantoin formation from oxaloacetate, NH3, CO2, HCN
+    Environment: Hydrothermal
+    Mechanism: Oxaloacetate reacts with NH3, HCN, and CO2, cyclizing to hydantoin and then hydrolyzing to aspartate...
+  - rxn_009: mol_012, mol_002 -> mol_007, mol_008
+    Name: Thermal condensation of malate and ammonia to aspartic acid
+    Environment: Hydrothermal
+    Mechanism: Malate is dehydrated and ammonolyzed to aspartate, releasing water as byproduct.
+  - rxn_010: mol_013, mol_002 -> mol_007
+    Name: Amination of fumarate to aspartate
+    Environment: Hydrothermal
+    Mechanism: Fe–NiS catalyzes addition of NH3 across C=C double bond in fumarate; yielding aspartate.
+  - rxn_011: mol_015, mol_002 -> mol_006
+    Name: Aspartimide ring opening by ammonia to asparagine
+    Environment: Biochemical
+    Mechanism: Aspartimide is opened nucleophilically by NH3, yielding asparagine.
+  - rxn_012: mol_004, mol_008 -> mol_014
+    Name: Cyanoacetylene hydration to cyanoacetaldehyde (side sink)
+    Environment: Surface
+    Mechanism: Hydration of cyanoacetylene yields cyanoacetaldehyde (side reaction; sink).
+  - rxn_013: mol_001, mol_002 -> mol_006, mol_007
+    Name: Tholin hydrolysate conversion to asparagine/aspartate
+    Environment: Surface
+    Mechanism: Electric discharge generates HCN, NH3, cyanoacetylene yielding Asn and Asp after hydrolysis.
+
+----------------------------------------------------------------------
+PATHWAYS:
+----------------------------------------------------------------------
+
+  P1: Cyanoacetylene-Strecker partial hydrolysis pathway to Asparagine
+    Description: Surface pathway: acetylene + HCN yields cyanoacetylene, which reacts with HCN and NH3 to form 2-aminosuccinonitrile. Partial hydrolysis gives Asn.
+    Reactions: rxn_001 -> rxn_002 -> rxn_003
+    Key intermediates: mol_004, mol_005
+
+  P2: Strecker full hydrolysis pathway to Asp
+    Description: Surface pathway: follows P1 up to 2-aminosuccinonitrile, full hydrolysis yields Asp. Competing reaction to Asn branch.
+    Reactions: rxn_001 -> rxn_002 -> rxn_004
+    Key intermediates: mol_004, mol_005, mol_007
+
+  P3: Cyanoacetylene hydration sink
+    Description: Surface pathway modeling cyanoacetylene hydration to cyanoacetaldehyde, representing competition for the Asn-forming branch.
+    Reactions: rxn_001 -> rxn_012
+    Key intermediates: mol_004, mol_014
+
+  P4: Hydrothermal metabolism-first (oxaloacetate amination) route to Asp
+    Description: Hydrothermal reduction and amination of oxaloacetate produces aspartate; hypothetical amidation yields Asn.
+    Reactions: rxn_006 -> rxn_007
+    Key intermediates: mol_010, mol_007
+
+  P5: Bucherer–Bergs/hydantoin network through aspartate
+    Description: Hydrothermal pathway: oxaloacetate reacts with NH3, HCN, CO2 to produce aspartate; amidation to Asn is hypothetical.
+    Reactions: rxn_008 -> rxn_007
+    Key intermediates: mol_010, mol_007
+
+  P6: Thermal ammonium dicarboxylate condensation
+    Description: Hydrothermal route: malate+NH3 under dry, hot conditions yields aspartate, then speculative amidation to Asn.
+    Reactions: rxn_009 -> rxn_007
+    Key intermediates: mol_012, mol_007
+
+  P7: Fumarate amination branch
+    Description: Hydrothermal pathway: fumarate+NH3 with Fe–NiS yields aspartate, hypothetical amidation produces Asn.
+    Reactions: rxn_010 -> rxn_007
+    Key intermediates: mol_013, mol_007
+
+  P8: Aspartimide ring-opening amidation
+    Description: Biochemical/Surface: aspartimide reacts with NH3 to give asparagine.
+    Reactions: rxn_011
+    Key intermediates: mol_015
+
+  P9: Tholin hydrolysate discharge route
+    Description: Surface route: electric discharge of HCN+NH3 yields Asn and Asp following hydrolysis steps.
+    Reactions: rxn_013
+    Key intermediates: mol_001, mol_002
+
+  P10: Aspartagine hydrolytic instability branch
+    Description: Competitor path: Asn hydrolysis yields Asp; back-reaction modeled for kinetic fragility.
+    Reactions: rxn_005
+    Key intermediates: mol_006, mol_007
+
+----------------------------------------------------------------------
+EVALUATION:
+----------------------------------------------------------------------
+
+Overall Confidence: 0.750
+Approved: False
+Best Pathway: P1
+
+Feedback: This asparagine synthesis network comprehensively models all experimentally and theoretically plausible prebiotic routes and maps them to the literature with appropriate awareness of the amidation bottleneck. The main limitation is chemical feasibility: of the 13 network reactions, only one is balanced as written, two can be balanced with large coefficients, and ten are unbalanced according to strict mass/charge conservation. These issues affect most pathways, including the best-supported (cyanoacetylene-Strecker) route. Pathway coherence, environmental consistency, and literature alignment are otherwise excellent. No pathway achieves 'approved' status (>0.8 confidence) due to these mass-balance issues. To approve, the network must provide revised, fully balanced reaction steps (ideally, with atom-level mapping or published stoichiometries), especially for: rxn_001 (Cu-mediated cyanoacetylene synthesis), rxn_003 (partial hydrolysis to Asn), and other major branch points. Once the balancing errors are fixed, the network would be among the best-justified prebiotic Asn models available.
+
+======================================================================
+
+Detailed results saved to: outputs/gpt41_direct_azure/network_Asparagine_20261105_220050_deep_research_claudeopus5.5_run1.json
+======================================================================
+
+
+  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  deep_research_gpt6: Deep Research from GPT-6
+  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+    --- Run 1/1 ---
+    Deep Research cache: reports/deep_research_GPT6/Asparagine-Run1.txt
+    Perfect RAG cache:   NOT FOUND
+=== [Thu Nov  5 22:07:05 EST 2026] STOPPED by user request (only gpt6_xhigh_azure runs for this batch)
