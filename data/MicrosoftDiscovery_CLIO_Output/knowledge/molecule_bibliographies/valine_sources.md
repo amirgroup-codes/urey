@@ -1,6 +1,6 @@
 # Valine: literature retrieved by live database search
 
-- Retrieved: 2026-10-21 by [tools/build_bibliographies.ps1](tools/build_bibliographies.ps1); raw search results are cached in [tools/cache/valine.json](tools/cache/valine.json).
+- Retrieved: 2026-10-21 by [tools/build_bibliographies.ps1](tools/build_bibliographies.ps1). Raw search results are not redistributed; the script writes them to `tools/cache/` when run.
 - Databases: OpenAlex (8070 matches, 600 retrieved) and Europe PMC (56 matches, 56 retrieved).
 - Unique records after merging by DOI/title: 528.
 - Removed by title/abstract screening: 382 without the molecule name, 55 without an origin-of-life term, 2 nutrition/plant-stress papers, 7 non-article records.

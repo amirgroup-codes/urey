@@ -1,10 +1,10 @@
 """
 ChemOriginsValidator: Validates synthesis reactions against ChemOrigins reference data.
 
-Computes InChI similarity for ALL reference reactions and selects the best match
-by highest average of product and reactant similarity.
+Computes the DRFP Tanimoto similarity to ALL reference reactions and selects the
+highest-scoring one as the best match.
 """
-from typing import Dict, Any, List, Optional, Tuple, TYPE_CHECKING
+from typing import Dict, Any, List, Tuple
 
 from core.chemorigins_loader import ChemOriginsLoader, ReferenceReaction
 from models.validator_schemas import (
@@ -13,32 +13,23 @@ from models.validator_schemas import (
     ReferenceCitation
 )
 
-if TYPE_CHECKING:
-    from core.validation_io_logger import ValidationIOLogger
-
 
 class ChemOriginsValidator:
     """
     Validates synthesis reactions against ChemOrigins reference data.
 
-    Computes InChI similarity for all reference reactions and selects the
-    best match by highest average of product and reactant similarity.
+    Computes the DRFP Tanimoto similarity to all reference reactions and selects
+    the highest-scoring one as the best match.
     """
 
-    def __init__(
-        self,
-        reference_loader: ChemOriginsLoader,
-        io_logger: Optional["ValidationIOLogger"] = None
-    ):
+    def __init__(self, reference_loader: ChemOriginsLoader):
         """
         Initialize the ChemOriginsValidator.
 
         Args:
             reference_loader: Loaded ChemOrigins reference data
-            io_logger: Optional logger for I/O
         """
         self.reference_loader = reference_loader
-        self.io_logger = io_logger
 
         # Build reaction lookup by key
         self._reactions_by_key: Dict[str, ReferenceReaction] = {}
@@ -67,7 +58,7 @@ class ChemOriginsValidator:
         match_data: List[Tuple[PathwayMatch, float]] = []
 
         for reaction_key, ref_rxn in self._reactions_by_key.items():
-            match, drfp_score = self._compute_inchi_match(
+            match, drfp_score = self._compute_drfp_match(
                 reaction, ref_rxn, reaction_key
             )
             match_data.append((match, drfp_score))
@@ -109,7 +100,7 @@ class ChemOriginsValidator:
             reference_recommendations=recommendations
         )
 
-    def _compute_inchi_match(
+    def _compute_drfp_match(
         self,
         reaction: Dict[str, Any],
         ref_rxn: ReferenceReaction,

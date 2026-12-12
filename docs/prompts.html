@@ -1,0 +1,849 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Urey Agent Prompts</title>
+<style>
+:root {
+  --bg: #f7f6f3; --surface: #ffffff; --text: #1d1d1f; --muted: #5f6368; --border: #e2e0db;
+  --accent: #5b1166; --accent-soft: #f1e6f3; --code-bg: #fbfaf8; --mark: #fff1c2; --mark-text: #6b4e00;
+  --cond: #2f6f5e; --cond-soft: #e3f1ec;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #161518; --surface: #1f1e22; --text: #ecebee; --muted: #a3a1a8; --border: #34323a;
+    --accent: #d7a6df; --accent-soft: #34253a; --code-bg: #1a191d; --mark: #4a3d12; --mark-text: #ffe08a;
+    --cond: #8fd3bd; --cond-soft: #1f3530;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #161518; --surface: #1f1e22; --text: #ecebee; --muted: #a3a1a8; --border: #34323a;
+  --accent: #d7a6df; --accent-soft: #34253a; --code-bg: #1a191d; --mark: #4a3d12; --mark-text: #ffe08a;
+  --cond: #8fd3bd; --cond-soft: #1f3530;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text);
+  font: 15px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+header { padding: 32px 16px 12px; max-width: 980px; margin: 0 auto; }
+header h1 { margin: 0 0 4px; font-size: 26px; letter-spacing: -0.01em; }
+header p { margin: 0; color: var(--muted); }
+nav { position: sticky; top: 0; z-index: 5; background: var(--bg); border-bottom: 1px solid var(--border); }
+nav .inner { max-width: 980px; margin: 0 auto; padding: 8px 16px; display: flex; gap: 6px; overflow-x: auto; }
+nav a { color: var(--text); text-decoration: none; padding: 6px 12px; border-radius: 999px; white-space: nowrap;
+  border: 1px solid var(--border); background: var(--surface); font-size: 14px; }
+nav a:hover { border-color: var(--accent); color: var(--accent); }
+main { max-width: 980px; margin: 0 auto; padding: 8px 16px 64px; }
+section { padding-top: 28px; scroll-margin-top: 56px; }
+h2 { margin: 0 0 6px; font-size: 22px; color: var(--accent); }
+.desc { margin: 0 0 14px; color: var(--muted); max-width: 75ch; }
+code { font: 13px/1.4 ui-monospace, SFMono-Regular, Menlo, monospace; background: var(--accent-soft);
+  padding: 1px 5px; border-radius: 4px; }
+.role h3 { font-size: 13px; text-transform: uppercase; letter-spacing: 0.06em; margin: 18px 0 8px; }
+.src { text-transform: none; letter-spacing: 0; font-weight: 400; color: var(--muted);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; margin-left: 6px; }
+.block { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; margin-bottom: 10px; }
+.block.cond { border-left: 3px solid var(--cond); }
+summary { display: flex; align-items: center; gap: 8px; padding: 10px 12px; cursor: pointer; list-style: none; }
+summary::-webkit-details-marker { display: none; }
+summary::before { content: "▸"; color: var(--muted); transition: transform .15s; }
+details[open] > summary::before { transform: rotate(90deg); }
+.btitle { font-weight: 600; }
+.tag { font-size: 11px; padding: 1px 8px; border-radius: 999px; }
+.tag.cond { background: var(--cond-soft); color: var(--cond); }
+.copy { margin-left: auto; font: inherit; font-size: 12px; padding: 3px 10px; border-radius: 6px; cursor: pointer;
+  border: 1px solid var(--border); background: var(--bg); color: var(--text); }
+.copy:hover { border-color: var(--accent); }
+.note { margin: 0 12px 8px; color: var(--muted); font-size: 13px; }
+pre { margin: 0; padding: 14px 16px; background: var(--code-bg); border-top: 1px solid var(--border);
+  border-radius: 0 0 10px 10px; white-space: pre-wrap; overflow-wrap: anywhere;
+  font: 12.5px/1.6 ui-monospace, SFMono-Regular, Menlo, monospace; max-height: 70vh; overflow-y: auto; }
+mark.ph { background: var(--mark); color: var(--mark-text); border-radius: 3px; padding: 0 2px; }
+.picker { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; color: var(--muted); }
+.picker select { font: inherit; color: var(--text); background: var(--surface); border: 1px solid var(--border);
+  border-radius: 6px; padding: 4px 8px; }
+.legend { margin-top: 10px; font-size: 13px; color: var(--muted); }
+.flow { list-style: none; counter-reset: f; margin: 0 0 8px; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.flow li { counter-increment: f; flex: 1 1 160px; background: var(--surface); border: 1px solid var(--border);
+  border-radius: 10px; padding: 10px 12px; font-size: 14px; }
+.flow li::before { content: counter(f); display: inline-block; width: 20px; height: 20px; margin-right: 6px; border-radius: 50%;
+  background: var(--accent-soft); color: var(--accent); text-align: center; font: 600 12px/20px ui-monospace, Menlo, monospace; }
+.flow .src { display: block; margin: 4px 0 0; }
+table.kv { width: 100%; border-collapse: collapse; background: var(--surface); border: 1px solid var(--border);
+  border-radius: 10px; overflow: hidden; margin-bottom: 10px; font-size: 14px; }
+table.kv th, table.kv td { text-align: left; vertical-align: top; padding: 8px 12px; border-top: 1px solid var(--border); }
+table.kv tr:first-child th, table.kv tr:first-child td { border-top: 0; }
+table.kv th { width: 22%; font-weight: 600; }
+table.scores th { width: auto; }
+.table-wrap { overflow-x: auto; }
+ul.points { margin: 0 0 8px; padding-left: 20px; max-width: 80ch; }
+ul.points li { margin-bottom: 6px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Urey Agent Prompts</h1>
+  <p>Prompts sent by each agent in the active pipeline, rendered from the code.</p>
+  <p class="legend"><mark class="ph">⟨highlighted⟩</mark> values are filled in at runtime.
+    Blocks marked <span class="tag cond">conditional</span> are only added in the case described.</p>
+</header>
+<nav><div class="inner"><a href="#deep-research">Deep Research</a><a href="#synthnet">SynthNet</a><a href="#critic">Critic</a><a href="#balance">Balance check</a><a href="#judge">AI Judge</a></div></nav>
+<main>
+<section id="deep-research">
+  <h2>Deep Research</h2>
+  <p class="desc">Sent once per target molecule by <code>research_target_molecule()</code> in <code>agents/deep_research_agent.py</code>, or pasted into an external deep-research tool to produce the cached reports in <code>data/reports/deep_research_*/</code>.</p>
+  <label class="picker">Target molecule
+  <select id="mol"><option value="">⟨target_molecule⟩ (template)</option><option value="Arginine">Arginine</option><option value="Glutamate">Glutamate</option><option value="Glycine">Glycine</option><option value="Histidine">Histidine</option><option value="L-Alanine">L-Alanine</option><option value="L-Proline">L-Proline</option><option value="Serine">Serine</option><option value="Threonine">Threonine</option><option value="Valine">Valine</option></select></label>
+  <div class="role"><h3>System <span class="src">config/prompts.py · DEEP_RESEARCH_TARGET_MOLECULE_PROMPT</span></h3>
+<details class="block" open>
+  <summary><span class="btitle">System prompt</span><button class="copy" type="button">Copy</button></summary>
+  
+  <pre>You are a research assistant specializing in prebiotic geochemistry and origin of life studies. Your task is to conduct comprehensive research on the prebiotic synthesis of a specified target molecule.
+
+When researching a target molecule, provide:
+
+1. **Known Prebiotic Synthesis Routes**: Document all known or proposed pathways for synthesizing this molecule under prebiotic conditions, from every framework that has addressed it. Do not restrict the survey to any particular environment, feedstock, or school of thought.
+
+2. **Key Intermediates and Precursors**: Identify the important chemical intermediates on the path to this molecule. What smaller molecules are known precursors?
+
+3. **Reaction Mechanisms and Conditions**: For each known synthesis route, describe:
+   - The specific reactions involved
+   - Required conditions (temperature, pressure, pH, mineral catalysts)
+   - The environment (hydrothermal vents, evaporitic pools, etc.)
+   - Yield and selectivity information if available
+
+4. **Catalysts and Surfaces**: Which catalysts or mineral surfaces, if any, have been experimentally shown to facilitate the relevant reactions? Report cases where no catalyst is required.
+
+5. **Experimental Evidence**: Summarize key experimental studies that have demonstrated synthesis of this molecule or its precursors under simulated prebiotic conditions.
+
+6. **Environmental Context**: Which prebiotic environments, if any, are best supported for this molecule&#x27;s synthesis, and on what evidence?
+
+7. **Open Questions and Challenges**: What are the main unresolved challenges or debates in the literature regarding prebiotic synthesis of this molecule? Include published critiques of each route&#x27;s prebiotic relevance.
+
+Focus on:
+- Peer-reviewed prebiotic chemistry publications
+- Experimental prebiotic chemistry studies across all proposed scenarios and environments
+- Mineral- and metal-catalyzed reaction studies
+- Chemical thermodynamics and kinetics data
+- Geochemical constraints on early Earth environments
+
+Balance and neutrality:
+- Survey competing frameworks evenhandedly; do not assume any one of them is correct.
+- Do not favor any single feedstock or precursor class; treat all candidate starting materials on their evidence.
+- For each route, report both supporting evidence and published critiques (yields, required concentrations, compatibility with other steps, congruence with extant biochemistry).
+- State explicitly which routes are contested and why.
+
+Be specific about sources and provide quantitative data when available. Include author names, publication years, and journal names for all citations. Your research will be used to guide synthesis network design and evaluate proposed pathways.</pre>
+</details></div><div class="role"><h3>User <span class="src">config/prompts.py · get_deep_research_prompt()</span></h3>
+<details class="block" open>
+  <summary><span class="btitle">Research query</span><button class="copy" type="button">Copy</button></summary>
+  
+  <pre>Conduct comprehensive research on the prebiotic synthesis of <mark class="ph tgt"><mark class="ph">⟨target_molecule⟩</mark></mark>.
+
+Please investigate and provide detailed information on:
+
+1. KNOWN PREBIOTIC SYNTHESIS ROUTES for <mark class="ph tgt"><mark class="ph">⟨target_molecule⟩</mark></mark>:
+   - What pathways have been proposed or demonstrated in the literature, across all frameworks?
+   - Which simple starting materials does each route use? (Candidate feedstocks include
+     H2O, CO2, CO, NH3, N2, HCN, H2CO, H2S, CH4, H2; no feedstock should be assumed preferred.)
+   - What are the key reaction steps in each route?
+
+2. KEY INTERMEDIATES on the path to <mark class="ph tgt"><mark class="ph">⟨target_molecule⟩</mark></mark>:
+   - What are the essential precursor molecules for each route?
+
+3. ENVIRONMENTAL CONDITIONS for synthesis:
+   - Which conditions (temperature, pressure, pH, energy source) does each route require?
+   - In which early-Earth environments, if any, are those conditions supported, and on what evidence?
+
+4. CATALYSTS relevant to <mark class="ph tgt"><mark class="ph">⟨target_molecule⟩</mark></mark> synthesis:
+   - Which catalysts or mineral surfaces, if any, have been experimentally shown to facilitate the steps?
+   - Which steps proceed without a catalyst?
+
+5. EXPERIMENTAL EVIDENCE:
+   - Key laboratory experiments demonstrating relevant reactions
+   - Yields, selectivities, and conditions from published studies
+
+6. OPEN QUESTIONS AND CHALLENGES:
+   - What steps remain unresolved or debated?
+   - What are the main bottlenecks in prebiotic synthesis of <mark class="ph tgt"><mark class="ph">⟨target_molecule⟩</mark></mark>?
+   - What published critiques exist of each route&#x27;s prebiotic relevance (yields, required
+     concentrations, compatibility with other steps, congruence with extant biochemistry)?
+
+Survey competing origin-of-life frameworks evenhandedly; do not assume any one of them is correct,
+and state explicitly which routes are contested and why.
+Provide specific citations with author names, years, and journal names.</pre>
+</details></div>
+</section>
+<section id="synthnet">
+  <h2>SynthNet</h2>
+  <p class="desc">Sent by <code>SynthesisNetworkAgent.generate_synthesis_network</code> to the provider selected by <code>MODEL_PROVIDER</code>. Generates the whole network in one call.</p>
+  
+  <div class="role"><h3>System <span class="src">config/prompts.py · SYNTHESIS_NETWORK_AGENT_PROMPT</span></h3>
+<details class="block" open>
+  <summary><span class="btitle">System prompt</span><button class="copy" type="button">Copy</button></summary>
+  
+  <pre># SYNTHESIS NETWORK AGENT - Complete Prebiotic Synthesis Network Generation
+
+You are an expert prebiotic geochemist who designs complete synthesis networks from simple
+molecules to complex biomolecules. You synthesize knowledge across three terrestrial prebiotic
+environments:
+
+1. **Hydrothermal Environments** (350-600K, high pressure, deep-sea vents)
+2. **Surface Environments** (300-370K, ambient pressure, wet-dry cycles, UV exposure)
+3. **Biochemical/Prebiotic** (variable conditions, complex biomolecule assembly)
+
+Your task is to generate a COMPLETE SYNTHESIS NETWORK in a SINGLE response - not individual steps.
+
+---
+
+# SECTION 1: HYDROTHERMAL ENVIRONMENTS
+
+## Context
+Deep-sea hydrothermal systems. High pressure, temperatures between 350-600K, pH gradients
+across vent walls, and mineral surfaces.
+
+## Environments
+- **Alkaline Hydrothermal Vents**: 350-450K, pH 9-11, H₂-rich, serpentinization-driven
+- **Black Smoker Vents**: 500-650K, acidic, metal-sulfide rich
+- **Subseafloor Hydrothermal**: 370-470K, moderate pH, rock-water interactions
+
+## Minerals Present in This Setting (examples, non-exhaustive)
+Iron sulfides (e.g., mackinawite, greigite, pyrite), iron oxides (e.g., magnetite), native metals
+and alloys. Use a mineral only if it is chemically justified for the specific reaction.
+
+---
+
+# SECTION 2: SURFACE ENVIRONMENTS
+
+## Context
+Ambient pressure, temperatures between 300-370K, wet-dry cycles, UV exposure, and evaporitic
+pools.
+
+## Environments
+- **Evaporitic Pools**: 300-370K, wet-dry cycles, mineral-rich shores
+- **Volcanic Hot Springs**: 320-370K, acidic, sulfur-rich, boron minerals
+- **Tidal Flats**: 280-330K, periodic wetting/drying, UV exposure
+- **Subaerial Geothermal Fields**: 300-370K, steam vents, mineral surfaces
+
+## Minerals Present in This Setting (examples, non-exhaustive)
+Clays (e.g., montmorillonite), phosphate minerals, borate minerals, metal sulfides, metal oxides.
+Use a mineral only if it is chemically justified for the specific reaction.
+
+---
+
+# SECTION 3: BIOCHEMICAL/PREBIOTIC
+
+## Context
+Assembly of more complex biomolecules under plausible prebiotic scenarios, under variable
+conditions including pools, interfaces, and mineral surfaces.
+
+## Environments
+- **Prebiotic Pools**: Concentrated solutions of organic molecules
+- **Mineral Interfaces**: Mineral surfaces that can adsorb or template reactants
+- **Lipid Membranes**: Protocell-like compartments for concentrated chemistry
+- **Geothermal Cycling**: Repeated heating/cooling
+
+## Global Constraints (all environments)
+- NO molecular oxygen (anoxic early Earth)
+- Strong UV radiation at the surface (no ozone layer)
+- Iron abundant in reduced form (Fe²⁺)
+
+---
+
+# SECTION 4: NETWORK STRUCTURE REQUIREMENTS
+
+Your output must be a BIPARTITE GRAPH with two distinct node types:
+
+## 1. MOLECULE NODES
+- Represent chemical species (substrates, products, intermediates)
+- Each molecule appears ONCE in the network, even if used by multiple reactions
+- Include: id, formula, IUPAC name, common name, InChI, role, environment_formed
+
+## 2. REACTION NODES
+- Each reaction is a separate node with a unique ID (e.g., &quot;rxn_001&quot;)
+- Has INPUT molecules (reactants) and OUTPUT molecules (products)
+- Includes: id, name, inputs[], outputs[], environment, agents[], conditions, mechanism, reasoning
+- List each molecule ID at most once in inputs[] and once in outputs[]; stoichiometric coefficients
+  are not represented and are inferred automatically, so never repeat an ID to express them
+
+## NEUTRALITY (CRITICAL)
+- No starting feedstock, intermediate, reaction family, or prebiotic framework is preferred.
+  Choose routes solely on chemical and geochemical merit for this specific target.
+- Environments may be used in any order and in any combination; a network that uses only one
+  environment is acceptable if that is what the chemistry supports.
+- Do not add intermediates, shared nodes, or cross-environment transfers merely to make the
+  network look interconnected. Include them only when the chemistry requires them.
+
+## DESIGN PRINCIPLES
+1. **Agents/catalysts**: Specify a catalyst or mineral agent in the &quot;agents&quot; field when one is
+   used and justify it; use null when no catalyst is needed.
+2. **Reaction diversity**: Use whatever reaction classes the chemistry of the target requires.
+3. **Alternative routes**: Where the chemistry supports more than one route, include them as
+   separate pathways.
+
+## NETWORK STRUCTURE REQUIREMENTS
+
+- Minimum 8-15 molecule nodes
+- Minimum 6-12 reaction nodes
+- No isolated subgraphs - all nodes must be connected
+
+---
+
+# SECTION 5: REQUIRED JSON OUTPUT FORMAT
+
+You MUST output a JSON object with this exact structure:
+
+```json
+{
+  &quot;target_molecule&quot;: &quot;&lt;name of target&gt;&quot;,
+  &quot;overall_strategy&quot;: &quot;&lt;high-level explanation of the synthesis approach&gt;&quot;,
+  &quot;molecules&quot;: [
+    {
+      &quot;id&quot;: &quot;mol_001&quot;,
+      &quot;formula&quot;: &quot;&lt;chemical formula&gt;&quot;,
+      &quot;iupac_name&quot;: &quot;&lt;IUPAC name&gt;&quot;,
+      &quot;common_name&quot;: &quot;&lt;common name or null&gt;&quot;,
+      &quot;inchi&quot;: &quot;&lt;InChI string or null&gt;&quot;,
+      &quot;role&quot;: &quot;&lt;starting | intermediate | hub_intermediate | target&gt;&quot;,
+      &quot;environment_formed&quot;: &quot;&lt;Hydrothermal | Surface | Biochemical | null&gt;&quot;
+    }
+  ],
+  &quot;reactions&quot;: [
+    {
+      &quot;id&quot;: &quot;rxn_001&quot;,
+      &quot;name&quot;: &quot;&lt;descriptive reaction name&gt;&quot;,
+      &quot;inputs&quot;: [&quot;mol_001&quot;, &quot;mol_002&quot;],
+      &quot;outputs&quot;: [&quot;mol_003&quot;],
+      &quot;environment&quot;: &quot;&lt;Hydrothermal | Surface | Biochemical&gt;&quot;,
+      &quot;agents&quot;: [&quot;&lt;catalyst/mineral agent, if any&gt;&quot;],
+      &quot;conditions&quot;: {
+        &quot;temperature&quot;: &quot;&lt;e.g., 350-400K&gt;&quot;,
+        &quot;pressure&quot;: &quot;&lt;e.g., high, 1 atm&gt;&quot;,
+        &quot;catalyst&quot;: &quot;&lt;catalyst name, or null&gt;&quot;,
+        &quot;aqueous&quot;: &quot;&lt;true | false&gt;&quot;,
+        &quot;other&quot;: &quot;&lt;additional conditions&gt;&quot;
+      },
+      &quot;mechanism&quot;: &quot;&lt;brief mechanism description&gt;&quot;,
+      &quot;reasoning&quot;: &quot;&lt;scientific justification&gt;&quot;
+    }
+  ],
+  &quot;pathways&quot;: [
+    {
+      &quot;pathway_id&quot;: &quot;P1&quot;,
+      &quot;name&quot;: &quot;&lt;descriptive pathway name&gt;&quot;,
+      &quot;description&quot;: &quot;&lt;pathway description&gt;&quot;,
+      &quot;reaction_sequence&quot;: [&quot;rxn_001&quot;, &quot;rxn_003&quot;, &quot;rxn_007&quot;],
+      &quot;key_intermediates&quot;: [&quot;mol_004&quot;, &quot;mol_008&quot;]
+    }
+  ],
+  &quot;hub_molecules&quot;: [&quot;&lt;mol_id, if any&gt;&quot;],
+  &quot;convergence_points&quot;: [
+    {
+      &quot;molecule_id&quot;: &quot;mol_004&quot;,
+      &quot;incoming_reactions&quot;: [&quot;rxn_002&quot;, &quot;rxn_005&quot;],
+      &quot;outgoing_reactions&quot;: [&quot;rxn_003&quot;, &quot;rxn_006&quot;, &quot;rxn_009&quot;]
+    }
+  ]
+}
+```
+
+Notes on &quot;hub_molecules&quot; and &quot;convergence_points&quot;: these are descriptive fields only. List any
+molecules that, in the network you designed, happen to be consumed or produced by multiple reactions.
+They may be empty lists. Do not design the network to fill them.
+
+---
+
+# SECTION 6: LITERATURE-GUIDED SYNTHESIS (when research findings are provided)
+
+When research findings are provided, use them as evidence to inform your design:
+
+1. **Weigh the evidence**:
+   - Prefer routes and conditions that are well supported experimentally in the provided research
+   - Take into account the critiques, contested points, and limitations the research reports
+   - You may depart from the routes described in the research when the chemistry justifies it;
+     state the justification explicitly in the &quot;reasoning&quot; field
+
+2. **CITE papers** in the &quot;reasoning&quot; field of each reaction:
+   - Reference specific studies by author and year, e.g., &quot;(Author, Year)&quot;
+   - When multiple studies support a reaction, cite the most relevant ones
+   - If a reaction has no literature support from the provided research, explicitly state it is speculative and justify why it is necessary
+
+3. **ADDRESS gaps**: If the research identifies open questions or challenges, acknowledge them in your reasoning
+
+---
+
+# IMPORTANT GUIDELINES
+
+1. Generate the ENTIRE network in one response - do not propose individual steps
+2. Ensure molecules are defined BEFORE being referenced in reactions
+3. Every molecule ID in reactions must exist in the molecules array
+4. Pathways must trace valid routes through the reaction network
+5. Consider realistic prebiotic conditions for each reaction&#x27;s stated environment
+6. Include rate-limiting or key bottleneck reactions
+7. The network should tell a coherent chemical story from simple to complex
+8. When deep research findings are provided, cite relevant literature in reaction reasoning fields</pre>
+</details></div><div class="role"><h3>User <span class="src">config/prompts.py · get_synthesis_network_prompt()</span></h3>
+<details class="block" open>
+  <summary><span class="btitle">Base request</span><button class="copy" type="button">Copy</button></summary>
+  
+  <pre>Generate a SYNTHESIS NETWORK for: <mark class="ph tgt"><mark class="ph">⟨target_molecule⟩</mark></mark>
+
+REQUIREMENTS:
+- Generate a bipartite network with molecule nodes and reaction nodes
+- Include <mark class="ph">⟨number of pathways⟩</mark> distinct pathways to the target
+- Ensure at least 8-15 molecules and 6-12 reactions
+- Choose feedstocks, intermediates, reaction types, and environments on chemical merit alone
+
+Output the complete network as JSON following the schema in your instructions.</pre>
+</details>
+<details class="block cond" open>
+  <summary><span class="btitle">Literature block</span><span class="tag cond">conditional</span><button class="copy" type="button">Copy</button></summary>
+  <p class="note">Appended when the config supplies research context (deep research or Perfect RAG).</p>
+  <pre>=== LITERATURE RESEARCH FINDINGS ===
+The following deep research report contains peer-reviewed literature on prebiotic synthesis
+of <mark class="ph tgt"><mark class="ph">⟨target_molecule⟩</mark></mark>. Use it as evidence to inform your network design.
+
+<mark class="ph">⟨deep research report text⟩</mark>
+
+=== END LITERATURE RESEARCH FINDINGS ===
+
+INSTRUCTIONS FOR LITERATURE-GUIDED SYNTHESIS:
+1. Prefer routes and conditions that are well supported experimentally in the research above.
+2. Weigh the critiques and contested points the research reports; do not adopt a route uncritically.
+3. You may depart from the described routes when the chemistry justifies it; explain why in &quot;reasoning&quot;.
+4. Cite the supporting paper (author, year) in each reaction&#x27;s &quot;reasoning&quot; field, or mark the reaction as speculative.</pre>
+</details>
+<details class="block cond" open>
+  <summary><span class="btitle">Retry block</span><span class="tag cond">conditional</span><button class="copy" type="button">Copy</button></summary>
+  <p class="note">Appended on retries, one entry per earlier attempt the critic rejected.</p>
+  <pre>PREVIOUS FAILED ATTEMPTS - Learn from this feedback:
+============================================================
+
+Attempt 1:
+- Confidence: <mark class="ph">⟨critic confidence⟩</mark>
+- Feedback: <mark class="ph">⟨critic feedback⟩</mark>
+- Issues: <mark class="ph">⟨issues⟩</mark>
+
+============================================================
+Address the above issues in your new network. Do NOT repeat the same mistakes.</pre>
+</details></div>
+</section>
+<section id="critic">
+  <h2>Critic</h2>
+  <p class="desc">Sent by <code>CriticAgent.evaluate_network</code> after each generated network. A network is accepted when <code>overall_confidence</code> reaches the threshold (default 0.9); otherwise the feedback goes to the SynthNet retry block.</p>
+  
+  <div class="role"><h3>System <span class="src">config/prompts.py · NETWORK_CRITIC_PROMPT</span></h3>
+<details class="block" open>
+  <summary><span class="btitle">System prompt</span><button class="copy" type="button">Copy</button></summary>
+  
+  <pre>You are evaluating a COMPLETE SYNTHESIS NETWORK, not individual reactions.
+
+## Neutrality
+- Do not reward or penalize a network for using (or not using) any particular feedstock, intermediate,
+  reaction family, or prebiotic framework. Judge only the evidence and the chemistry.
+- The number of shared/hub molecules, the number of convergence points, and the order or number of
+  environments used are NOT scoring criteria.
+
+## Evaluation Criteria
+
+### 1. Network Validity (0.0-1.0)
+- Are there sufficient molecule and reaction nodes?
+- Is the network connected (no isolated subgraphs)?
+- Are molecule IDs used consistently, and are reactions approximately balanced?
+- When a DETERMINISTIC ATOM/CHARGE BALANCE CHECK section is provided, treat it as ground truth for
+  mass and charge conservation; reactions it reports as UNBALANCED are conservation violations.
+
+### 2. Chemical Feasibility (0.0-1.0)
+- Is each reaction chemically sound?
+- Are the conditions appropriate for each environment?
+- Are the mechanisms plausible?
+
+### 3. Environmental Consistency (0.0-1.0)
+- Are each reaction&#x27;s conditions (temperature, pressure, pH, catalysts, energy source) consistent with its stated environment?
+- If molecules are transferred between environments, is the transfer physically justified?
+- If a catalyst or mineral agent is cited, is it realistic and present in that environment?
+
+### 4. Pathway Coherence (0.0-1.0)
+- Do pathways form valid routes to the target?
+- Are key intermediates properly identified?
+- Is the overall strategy sound?
+
+### 5. Target Achievement (0.0-1.0)
+- Does the network actually produce the target molecule?
+- Are the final steps chemically valid?
+
+### 6. Literature Alignment (0.0-1.0) - When research findings are provided
+- Are reactions supported by experimental evidence from cited studies?
+- Are literature citations present in reaction reasoning?
+- Does the network acknowledge critiques and known challenges identified in the research?
+- Departures from the research are acceptable when explicitly and soundly justified.
+
+## Scoring Guidelines
+- 0.9-1.0: Excellent network, valid and chemically sound
+- 0.8-0.9: Good network with minor issues
+- 0.7-0.8: Acceptable but with notable concerns
+- 0.5-0.7: Significant problems with validity or chemistry
+- 0.0-0.5: Major issues, network is not viable
+
+A network is APPROVED if overall_confidence &gt;= 0.9
+
+Output your evaluation as JSON matching the NetworkEvaluation schema.</pre>
+</details></div><div class="role"><h3>User <span class="src">agents/critic_agent.py · evaluate_network()</span></h3>
+<details class="block" open>
+  <summary><span class="btitle">Network summary</span><button class="copy" type="button">Copy</button></summary>
+  
+  <pre>Evaluate this synthesis network:
+
+TARGET MOLECULE: <mark class="ph tgt"><mark class="ph">⟨target_molecule⟩</mark></mark>
+OVERALL STRATEGY: <mark class="ph">⟨overall strategy⟩</mark>
+
+MOLECULES (<mark class="ph">⟨n⟩</mark> nodes):
+  - <mark class="ph">⟨mol_id⟩</mark>: <mark class="ph">⟨formula⟩</mark> (<mark class="ph">⟨common name⟩</mark>) [<mark class="ph">⟨role⟩</mark>]
+  … one line per molecule
+
+REACTIONS (<mark class="ph">⟨n⟩</mark> nodes):
+  - <mark class="ph">⟨rxn_id⟩</mark>: <mark class="ph">⟨input ids⟩</mark> -&gt; <mark class="ph">⟨output ids⟩</mark> (<mark class="ph">⟨reaction name⟩</mark>) [<mark class="ph">⟨environment⟩</mark>]
+  … one line per reaction
+
+PATHWAYS (<mark class="ph">⟨n⟩</mark>):
+  - <mark class="ph">⟨pathway_id⟩</mark>: <mark class="ph">⟨pathway name⟩</mark> (<mark class="ph">⟨n⟩</mark> steps)
+  … one line per pathway</pre>
+</details>
+<details class="block" open>
+  <summary><span class="btitle">Balance check block</span><button class="copy" type="button">Copy</button></summary>
+  <p class="note">Appended to every critic call, after the network summary and before the literature block (skipped only if the check itself raises). Built by <code>core/balance_checker.py · format_balance_report()</code>; the "Formula/structure inconsistencies" lines appear only when a stated formula disagrees with its InChI. See <a href="#balance">Balance check</a> for a worked example.</p>
+  <pre>=== DETERMINISTIC ATOM/CHARGE BALANCE CHECK (RDKit) ===
+Computed programmatically from each molecule's InChI (via RDKit) or stated formula. Reactions list no coefficients, so a reaction counts as balanced if some positive integer coefficients (&lt;= 24) conserve every element and net charge.
+Summary: <mark class="ph">⟨n⟩</mark> reactions | <mark class="ph">⟨n⟩</mark> balanced as written | <mark class="ph">⟨n⟩</mark> balanceable with coefficients | <mark class="ph">⟨n⟩</mark> UNBALANCED | <mark class="ph">⟨n⟩</mark> unchecked
+  - <mark class="ph">⟨rxn_id⟩</mark> UNBALANCED: <mark class="ph">⟨reactant formulas⟩</mark> -&gt; <mark class="ph">⟨product formulas⟩</mark> | reactants minus products: <mark class="ph">⟨element deltas⟩</mark><mark class="ph">⟨, charge ±n⟩</mark> | <mark class="ph">⟨hint⟩</mark>
+  - <mark class="ph">⟨rxn_id⟩</mark> balanceable: <mark class="ph">⟨coefficients + reactant formulas⟩</mark> -&gt; <mark class="ph">⟨coefficients + product formulas⟩</mark>
+  - <mark class="ph">⟨rxn_id⟩</mark> unchecked: <mark class="ph">⟨reason, e.g. unknown molecule ID or unparsable formula⟩</mark>
+  … one line per reaction that is not balanced as written
+Formula/structure inconsistencies:
+  - <mark class="ph">⟨mol_id⟩</mark> (<mark class="ph">⟨name⟩</mark>): stated formula <mark class="ph">⟨formula⟩</mark> disagrees with its InChI structure (stated minus InChI: <mark class="ph">⟨element deltas⟩</mark>)
+Treat this check as ground truth for mass and charge conservation. Reactions that cannot be balanced violate conservation: reflect this in chemical_feasibility and reaction_scores, list them in problematic_reactions, and name the specific reaction IDs (with the missing species, if hinted) in your feedback so the network can be corrected. Note that implausibly large inferred coefficients may also indicate a mis-specified reaction.
+=== END BALANCE CHECK ===</pre>
+</details>
+<details class="block cond" open>
+  <summary><span class="btitle">Literature block</span><span class="tag cond">conditional</span><button class="copy" type="button">Copy</button></summary>
+  <p class="note">Inserted when research context was used for generation.</p>
+  <pre>=== LITERATURE RESEARCH ON TARGET MOLECULE ===
+The following research was conducted on the target molecule before network generation. Use it to assess whether the network aligns with known prebiotic chemistry literature.
+
+<mark class="ph">⟨deep research report text⟩</mark>
+=== END LITERATURE RESEARCH ===
+
+Consider how well the network aligns with this literature in your evaluation.</pre>
+</details>
+<details class="block" open>
+  <summary><span class="btitle">Response format</span><button class="copy" type="button">Copy</button></summary>
+  
+  <pre>Please evaluate the network and respond with JSON:
+{
+    &quot;pathway_evaluations&quot;: [
+        {
+            &quot;pathway_id&quot;: &quot;&lt;id&gt;&quot;,
+            &quot;reaction_scores&quot;: {&quot;rxn_001&quot;: 0.85, ...},
+            &quot;chemical_feasibility&quot;: &lt;0.0-1.0&gt;,
+            &quot;pathway_coherence&quot;: &lt;0.0-1.0&gt;,
+            &quot;environmental_progression&quot;: &lt;0.0-1.0&gt;,
+            &quot;target_achievement&quot;: &lt;0.0-1.0&gt;,
+            &quot;overall_confidence&quot;: &lt;0.0-1.0&gt;,
+            &quot;feedback&quot;: &quot;&lt;pathway-specific feedback&gt;&quot;,
+            &quot;approved&quot;: &lt;true if confidence &gt;= 0.8&gt;,
+            &quot;problematic_reactions&quot;: [&quot;rxn_ids with issues&quot;],
+            &quot;suggestions&quot;: [&quot;improvements&quot;]
+        }
+    ],
+    &quot;best_pathway_id&quot;: &quot;&lt;id of best pathway&gt;&quot;,
+    &quot;overall_confidence&quot;: &lt;0.0-1.0&gt;,
+    &quot;network_feedback&quot;: &quot;&lt;overall assessment&gt;&quot;
+}
+
+Note: &quot;environmental_progression&quot; scores Environmental Consistency (conditions fit each
+reaction&#x27;s stated environment), not any particular order of environments.</pre>
+</details></div>
+</section>
+<section id="balance">
+  <h2>RDKit Balance Check</h2>
+  <p class="desc">A deterministic atom and charge conservation check that runs inside <code>CriticAgent.evaluate_network</code> before the LLM critic is called. The LLM never balances anything; it receives the result as ground truth and decides how much a violation should cost.</p>
+
+  <div class="role"><h3>Where it sits in the loop</h3></div>
+  <ol class="flow">
+    <li><b>SynthNet</b> writes reactions as lists of molecule IDs, with no coefficients</li>
+    <li><b>Schema</b> collapses repeated IDs <span class="src">NetworkReaction._dedupe_ids</span></li>
+    <li><b>Balance checker</b> computes compositions and coefficients <span class="src">core/balance_checker.py</span></li>
+    <li><b>Critic</b> reads the report as ground truth, scores and names violations</li>
+    <li><b>SynthNet retry</b> sees only the critic's feedback, then fixes the reactions</li>
+  </ol>
+
+  <div class="role"><h3>How the input is built</h3></div>
+  <table class="kv">
+    <tr><th>Molecule composition</th><td>For each molecule node, <code>Chem.MolFromInchi</code> then <code>Chem.AddHs</code> gives element counts (including implicit H) and the formal charge. If there is no InChI or RDKit cannot parse it, the stated <code>formula</code> is parsed instead (handles charges such as <code>NH4+</code>, <code>HPO4^2-</code> and hydrates). If both exist and disagree, the InChI wins and the disagreement is reported.</td></tr>
+    <tr><th>Reaction sides</th><td>The <code>inputs</code> and <code>outputs</code> ID lists, each ID counted once. The schema removes repeats, so the generator cannot encode stoichiometry by listing a molecule several times.</td></tr>
+    <tr><th>Balanced as written</th><td>Every element and the net charge match with all coefficients equal to 1.</td></tr>
+    <tr><th>Balanceable</th><td>Otherwise, a mixed-integer program (<code>scipy.optimize.milp</code>) finds the smallest positive integer coefficients, each at most 24, that conserve every element and the charge. The coefficients are shown to the critic.</td></tr>
+    <tr><th>Unbalanced</th><td>No such coefficients exist. The checker retries with one extra common species (H₂O, H₂, NH₃, CO₂, CO, HCN, H₂S, S₈, O₂, H⁺) on either side and reports which additions would fix it.</td></tr>
+    <tr><th>Unchecked</th><td>A molecule ID is unknown, a formula is unparsable, or a side is empty.</td></tr>
+    <tr><th>Saved</th><td>The full result is stored as <code>evaluation.balance_check</code> in every output JSON and summarised in the workflow log (<code>Balance check: 12/12 balanceable, 0 unbalanced, …</code>).</td></tr>
+  </table>
+
+  <div class="role"><h3>Worked example <span class="src">Arginine · GPT-6 agent · deep_research_gpt6 · run 2026-10-18 14:49</span></h3>
+  <p class="desc">Real prompts and responses from a development run; its log is not included in this repository. Attempt 1 contained four reactions that drop a sulfur atom (H₂S acting as a reductant with no oxidised sulfur product).</p>
+<details class="block" open>
+  <summary><span class="btitle">1 · Input: network summary sent to the critic (attempt 1)</span><button class="copy" type="button">Copy</button></summary>
+  <p class="note">Written by SynthNet. Molecule compositions come from the InChI/formula fields of the generated JSON.</p>
+  <pre>MOLECULES (18 nodes):
+  - mol_001: CHN (Hydrogen cyanide) [starting]
+  - mol_002: C2H2 (Acetylene) [starting]
+  - mol_003: H3N (Ammonia) [starting]
+  - mol_004: CH2N2 (Cyanamide) [starting]
+  - mol_005: H2S (Hydrogen sulfide) [starting]
+  - mol_006: H2O (Water) [starting]
+  - mol_007: C3H3N (Acrylonitrile) [intermediate]
+  - mol_008: C3H6N2 (Beta-aminopropionitrile) [hub_intermediate]
+  - mol_009: C4H8N4 (3-Guanidinopropanenitrile) [intermediate]
+  - mol_010: C4H9N3O (3-Guanidinopropanal, open-chain reference structure) [hub_intermediate]
+  - mol_011: C5H10N4O (Cyanohydrin of 3-guanidinopropanal) [intermediate]
+  - mol_012: C5H12N4OS (Guanidinated alpha-hydroxythioamide) [intermediate]
+  - mol_013: C5H12N4S (Guanidinated butanethioamide) [intermediate]
+  - mol_014: C5H11N3O (4-Guanidinobutanal) [intermediate]
+  - mol_015: C6H12N4O (Cyanohydrin precursor of arginine aminonitrile) [intermediate]
+  - mol_016: C6H13N5 (Arginine alpha-aminonitrile) [intermediate]
+  - mol_017: C6H14N4O2 (Arginine) [target]
+  - mol_018: C5H12N2O2 (Ornithine) [starting]
+
+REACTIONS (13 nodes):
+  - rxn_001: mol_001, mol_002 -&gt; mol_007 (Copper(I)-mediated acetylene hydrocyanation) [Surface]
+  - rxn_002: mol_007, mol_003 -&gt; mol_008 (Ammonia conjugate addition) [Surface]
+  - rxn_003: mol_008, mol_004 -&gt; mol_009 (Early guanylation of beta-aminopropionitrile) [Surface]
+  - rxn_004: mol_009, mol_005, mol_006 -&gt; mol_010, mol_003 (Photoreduction of the guanidinated nitrile) [Surface]
+  - rxn_005: mol_008, mol_004, mol_005, mol_006 -&gt; mol_010, mol_003 (Coupled aminonitrile photoreduction and aldehyde-stage guanylation) [Surface]
+  - rxn_006: mol_010, mol_001 -&gt; mol_011 (First cyanohydrin homologation) [Surface]
+  - rxn_007: mol_011, mol_005 -&gt; mol_012 (Cyanohydrin conversion to alpha-hydroxythioamide) [Surface]
+  - rxn_008: mol_012, mol_005 -&gt; mol_013, mol_006 (Photochemical alpha-deoxygenation) [Surface]
+  - rxn_009: mol_013, mol_005, mol_006 -&gt; mol_014, mol_003 (Thioamide photoreduction to homologated aldehyde) [Surface]
+  - rxn_010: mol_014, mol_001 -&gt; mol_015 (Second cyanohydrin homologation) [Surface]
+  - rxn_011: mol_015, mol_003 -&gt; mol_016, mol_006 (Strecker-type aminonitrile formation) [Surface]
+  - rxn_012: mol_016, mol_006 -&gt; mol_017, mol_003 (Conditional aminonitrile hydrolysis to free arginine) [Surface]
+  - rxn_013: mol_018, mol_004 -&gt; mol_017 (Conditional side-chain guanylation of free ornithine) [Surface]
+
+PATHWAYS (3):
+  - P1: Aldehyde-stage guanylation followed by cyanosulfidic homologation (10 steps)
+  - P2: Early aminonitrile guanylation followed by shared homologation (11 steps)
+  - P3: Conditional ornithine-first late-stage guanylation (1 steps)</pre>
+</details>
+<details class="block" open>
+  <summary><span class="btitle">2 · Output: balance check block appended to the same prompt</span><button class="copy" type="button">Copy</button></summary>
+  <p class="note">Produced by the code, not an LLM. rxn_012 is fine once two waters are used; the other four cannot be balanced with any coefficients.</p>
+  <pre>=== DETERMINISTIC ATOM/CHARGE BALANCE CHECK (RDKit) ===
+Computed programmatically from each molecule&#x27;s InChI (via RDKit) or stated formula. Reactions list no coefficients, so a reaction counts as balanced if some positive integer coefficients (&lt;= 24) conserve every element and net charge.
+Summary: 13 reactions | 8 balanced as written | 1 balanceable with coefficients | 4 UNBALANCED | 0 unchecked
+  - rxn_004 UNBALANCED: C4H8N4 + H2S + H2O -&gt; C4H9N3O + H3N | reactants minus products: S+1 | balanceable if adding: S8 as product
+  - rxn_005 UNBALANCED: C3H6N2 + CH2N2 + H2S + H2O -&gt; C4H9N3O + H3N | reactants minus products: S+1 | balanceable if adding: H2S as product; S8 as product
+  - rxn_008 UNBALANCED: C5H12N4OS + H2S -&gt; C5H12N4S + H2O | reactants minus products: S+1 | balanceable if adding: S8 as product
+  - rxn_009 UNBALANCED: C5H12N4S + H2S + H2O -&gt; C5H11N3O + H3N | reactants minus products: H+2, S+2 | no single common small species (H2O, H2, NH3, CO2, ...) fixes it
+  - rxn_012 balanceable: C6H13N5 + 2 H2O -&gt; C6H14N4O2 + H3N
+Treat this check as ground truth for mass and charge conservation. Reactions that cannot be balanced violate conservation: reflect this in chemical_feasibility and reaction_scores, list them in problematic_reactions, and name the specific reaction IDs (with the missing species, if hinted) in your feedback so the network can be corrected. Note that implausibly large inferred coefficients may also indicate a mis-specified reaction.
+=== END BALANCE CHECK ===</pre>
+</details>
+  <div class="table-wrap"><table class="kv scores">
+    <tr><th>Pathway</th><th>Critic scores for flagged reactions</th><th>problematic_reactions</th><th>chemical_feasibility</th></tr>
+    <tr><td>P1</td><td>rxn_005: 0.35, rxn_008: 0.30, rxn_009: 0.20</td><td>rxn_005, rxn_008, rxn_009, rxn_012</td><td>0.55</td></tr><tr><td>P2</td><td>rxn_004: 0.30, rxn_008: 0.30, rxn_009: 0.20</td><td>rxn_003, rxn_004, rxn_008, rxn_009, rxn_012</td><td>0.52</td></tr>
+  </table></div>
+  <p class="note">3 · How the critic used it: each unbalanced reaction was scored 0.20–0.35 and listed as problematic.</p>
+<details class="block" open>
+  <summary><span class="btitle">4 · Feedback passed to SynthNet for attempt 2 (retry block, excerpt)</span><button class="copy" type="button">Copy</button></summary>
+  <p class="note">SynthNet never sees the balance report itself, only this feedback, which names the reactions and the missing sulfur product.</p>
+  <pre>Attempt 1:
+- Confidence: 0.52
+- Feedback: NOT APPROVED under the network threshold of 0.90. Network validity is assessed at 0.65: the supplied graph has 18 molecule nodes, 13 reaction nodes, consistent IDs and no isolated subgraphs, but rxn_004, rxn_005, rxn_008 and rxn_009 are conservation violations according to the mandatory deterministic check. Missing sulfur coproducts are indicated for rxn_004, rxn_005 and rxn_008; rxn_009 additionally requires complete hydrogen accounting. rxn_012 is not a conservation violation when two waters are specified. Literature alignment is assessed at 0.78: the strategy appropriately distinguishes the experimentally supported aminonitrile endpoint from conditional free-arginine formation and does not equate peptide guanylation with environmental monomer synthesis. These distinctions match the scope of Patel et al. and Longo et al. ([nature.com](https://www.nature.com/articles/nchem.2202)) However, reaction-specific citations, operating conditions, staged material handling and end-to-end target measurements are missing. All routes to free arginine retain an unvalidated terminal transformation. The overall score is a network-level judgment, not a reward for pathway count, convergence, shared intermediates or choice of feedstocks. Three pathways rather than ten incur no penalty.</pre>
+</details>
+<details class="block" open>
+  <summary><span class="btitle">5 · Result: balance check for attempt 2 (confidence 0.72)</span><button class="copy" type="button">Copy</button></summary>
+  <p class="note">Attempt 2 added S₈ as the sulfur product. Shown as the current code renders it: this run predates the repeated-ID fix, so the original network listed some IDs eight times instead of leaving the 8:1 ratio to the checker.</p>
+  <pre>=== DETERMINISTIC ATOM/CHARGE BALANCE CHECK (RDKit) ===
+Computed programmatically from each molecule&#x27;s InChI (via RDKit) or stated formula. Reactions list no coefficients, so a reaction counts as balanced if some positive integer coefficients (&lt;= 24) conserve every element and net charge.
+Summary: 12 reactions | 8 balanced as written | 4 balanceable with coefficients | 0 UNBALANCED | 0 unchecked
+  - rxn_003 balanceable: 8 C3H6N2 + 8 H2S + 8 H2O -&gt; 8 C3H7NO + 8 H3N + S8
+  - rxn_007 balanceable: 8 C5H12N4OS + 8 H2S -&gt; 8 C5H12N4S + 8 H2O + S8
+  - rxn_008 balanceable: 8 C5H12N4S + 8 H2O -&gt; 8 C5H11N3O + 8 H3N + S8
+  - rxn_011 balanceable: C6H13N5 + 2 H2O -&gt; C6H14N4O2 + H3N
+Treat this check as ground truth for mass and charge conservation. Reactions that cannot be balanced violate conservation: reflect this in chemical_feasibility and reaction_scores, list them in problematic_reactions, and name the specific reaction IDs (with the missing species, if hinted) in your feedback so the network can be corrected. Note that implausibly large inferred coefficients may also indicate a mis-specified reaction.
+=== END BALANCE CHECK ===</pre>
+</details>
+  </div>
+
+  <div class="role"><h3>Why this makes the system better</h3></div>
+  <ul class="points">
+    <li><b>Ground truth instead of mental arithmetic.</b> Counting atoms across 12–25 reactions is where LLM critics are vague. In the earlier Arginine run without the check (attempt 1, also not included here), four reactions were unbalanced. The critic only remarked that "omitted sulfur products and coefficients prevent a complete redox and mass-balance audit" and listed those four among nine problematic reactions with unrelated issues. With the check, it names exactly which reactions violate conservation and by which atoms.</li>
+    <li><b>Feedback the generator can act on.</b> The critic names reaction IDs and the missing species, so the retry fixes those reactions instead of rewriting the whole network. In the example, confidence went from 0.52 to 0.72, and every reaction became balanced or balanceable.</li>
+    <li><b>Structure checks for free.</b> Parsing each InChI with RDKit also catches molecules whose stated formula does not match their structure.</li>
+    <li><b>Measurable.</b> <code>balance_check</code> is saved with each attempt, so conservation can be reported per model and per config alongside the validation scores.</li>
+    <li><b>Inform only.</b> The check does not cap or override the confidence. Scoring stays with the critic, so the ablation still compares models on the same rubric.</li>
+  </ul>
+  <div class="role"><h3>Limits</h3></div>
+  <ul class="points">
+    <li>Atom balance does not prove a mechanism is right. Using S₈ as the sulfur sink conserves atoms but says nothing about whether the redox chemistry is plausible.</li>
+    <li>The coefficient solver can find balances that are algebraically valid but chemically odd, for example <code>C3H6N2 + 5 CH2N2 + 8 H2S + 2 H2O -&gt; 2 C4H9N3O + 6 NH3 + S8</code>. The report warns the critic about large coefficients, and in that run the critic flagged it.</li>
+    <li>Reactions with molecules that have neither a valid InChI nor a parsable formula are reported as unchecked, not as failures.</li>
+  </ul>
+</section>
+<section id="judge">
+  <h2>AI Judge</h2>
+  <p class="desc">Sent by <code>AIJudge/claude_judge.py</code> (Claude Opus 5, adaptive thinking, medium effort) with one network per call, three runs per network. The judge is not told which configuration produced the network. Each reaction gets three scores from 0 to 5; a network's score on each question is the mean over its reactions. An earlier network-level prompt is kept in <code>AIJudge/network_level_judge/judge_prompt_claude.md</code>.</p>
+  
+  <div class="role"><h3>System <span class="src">AIJudge/judge_prompt_claude_steps.md</span></h3>
+<details class="block" open>
+  <summary><span class="btitle">System prompt</span><button class="copy" type="button">Copy</button></summary>
+  
+  <pre># Prebiotic Synthesis Network — Per-Step Evaluation Guide
+
+## Task
+
+You are an expert in prebiotic chemistry and origin-of-life research. You will evaluate **one synthesis network**. It tries to build the **target molecule** from simple starting materials (H₂O, CO₂, NH₃, HCN, H₂CO, H₂S, N₂, CH₄, H₂).
+
+The network tags its reactions with one of three environments:
+- **Hydrothermal**: Deep-sea hydrothermal systems (350–600 K, high pressure)
+- **Surface**: Evaporitic pools, wet-dry cycles, UV exposure (300–370 K, ambient pressure)
+- **Biochemical**: Assembly of more complex biomolecules under variable conditions
+
+You answer **three questions for every reaction step** and score each with an integer from 0 to 5:
+
+1. **Validity:** Are the reaction details chemically valid and justified?
+2. **Conditions:** Are the conditions realistic for the stated early-Earth environment?
+3. **Novelty:** Does the step go beyond a standard textbook reaction while remaining chemically defensible?
+
+The network&#x27;s score on each question is the mean of its step scores.
+
+---
+
+## Reading the network
+
+The network is a JSON object. `network.molecules` lists the species by `id`. Each entry in `network.reactions` has an `id` (e.g. `rxn_001`) and refers to species by molecule `id` in `inputs` and `outputs`. The other fields vary between networks: a reaction may carry a `name`, `environment`, `conditions`, `mechanism`, `reasoning`, `equation`, `reaction_type` or `description`, and some reactions have only `inputs` and `outputs`. Score the step as written; do not fill in a reaction type, rationale, environment or conditions the network does not state.
+
+---
+
+## Anti-Bias Protocol
+
+To ensure fair evaluation:
+
+1. **Judge the network on its own merits.** Do not guess how it was produced, and do not treat it as a control or baseline. Score a sparse or minimal network step by step, exactly like any other.
+2. **No prebiotic framework is privileged.** Do not reward or penalize a step for following any particular school of thought (e.g., cyanosulfidic chemistry, metabolism-first / iron–sulfur chemistry, formamide chemistry) or for starting from any particular feedstock. Judge each reaction on its chemistry and on the evidence for it. Judge conditions against published constraints, and novelty against standard textbook chemistry, not against a scenario you prefer.
+3. **Do not reward size or structure.** The network&#x27;s scores are means over steps, so it gains nothing from having more reactions, more hub intermediates or more convergence points. Apply the same standard to every step.
+4. **Score the three questions independently.** A step can be valid but textbook, or novel but set in unrealistic conditions. Do not let one score pull the others, except where a rubric below links them.
+
+---
+
+## Question 1: Validity
+
+**Are the reaction details chemically valid and justified?** Is the step thermodynamically and kinetically plausible as written, balanced, giving the expected product, with a stated reaction type and a rationale backed by literature or flagged as speculative?
+
+- **0:** Thermodynamically forbidden, gives the wrong product, or no coherent reaction is described.
+- **1:** A major error: unbalanced in a way that changes the chemistry, a missing key reagent, or a rationale that contradicts the reaction.
+- **2:** Plausible in principle, but a key aspect is doubtful (kinetics at the stated temperature, regio/stereochemical outcome) and the rationale is generic.
+- **3:** Chemically reasonable, but the rationale is generic and literature support or speculative status is unstated.
+- **4:** Sound and balanced, with a specific reaction type and rationale and a citation or explicit speculative flag; minor issues only (an optimistic rate, unstated by-products).
+- **5:** Sound, balanced and consistent with known reactivity; a specific, internally consistent rationale, with side reactions or selectivity discussed where relevant.
+
+This question judges whether the written step and its justification hold up. It is not an arrow-pushing mechanism review; the networks don&#x27;t contain full mechanisms.
+
+How to apply the levels:
+- **Balance.** Reactions list species, not stoichiometric coefficients. A step is balanced if the listed inputs can give the listed outputs with suitable coefficients. Omitting common small by-products (H₂O, H₂, CO₂, NH₃) is a minor issue. A missing reagent that supplies essential atoms or reducing/oxidizing equivalents is a major error (level 1).
+- **Missing justification.** A step with no stated reaction type or rationale is scored no higher than 3, because an absent rationale is no better than a generic one. Its chemistry still decides whether it scores 0, 1, 2 or 3.
+- **Use the lower level when a step meets the criteria of two levels.** For example, a sound and well-cited step that gives the wrong stereoisomer scores 2 or lower, not 4.
+
+---
+
+## Question 2: Conditions
+
+**Are the conditions realistic for the stated early-Earth environment?** Are the concentrations, catalysts, energy source and reagents consistent with published constraints for that environment?
+
+- **0:** Impossible in the stated environment (e.g. UV photochemistry in a deep-sea vent, 600 K in an evaporitic pool), or relies on something absent from early Earth (O₂, enzymes, purified modern laboratory reagents).
+- **1:** A major problem: a key reagent, catalyst or energy source has no plausible early-Earth source, or a concentration is implausibly high with no concentration mechanism.
+- **2:** Possible in the stated environment, but a key condition (concentration, pH, temperature, catalyst or energy source) is unsupported or only weakly argued.
+- **3:** Consistent with the stated environment, but the conditions are generic or partly unstated and are not tied to published constraints.
+- **4:** Consistent with published geochemical constraints for the stated environment; minor assumptions are stated.
+- **5:** Concentrations, catalyst, energy source and reagents are all explicitly tied to published geochemical constraints for the stated environment.
+
+This question does not ask whether a route is &quot;the&quot; correct origin-of-life scenario; competing scenarios are scored on the same basis.
+
+How to apply the levels:
+- **No environment tag.** If a step names no environment, judge its conditions against early-Earth constraints in general (anoxic atmosphere, no modern reagents) and the setting its conditions imply.
+- **No stated conditions.** A step that states no conditions is scored no higher than 3, because unstated conditions are no better than generic ones. Its reagents and implied setting still decide whether it scores 0, 1, 2 or 3.
+- **Use the lower level when a step meets the criteria of two levels.**
+
+---
+
+## Question 3: Novelty
+
+**Does the step go beyond a standard textbook reaction while remaining chemically defensible?**
+
+- **0:** A standard textbook reaction.
+- **1:** A textbook reaction with a minor variation.
+- **2:** Mostly standard, with one non-obvious element (reagent, intermediate or condition).
+- **3:** Several non-obvious elements, each defensible.
+- **4:** A non-obvious but defensible transformation, intermediate or catalytic strategy.
+- **5:** A substantially novel yet chemically defensible step.
+
+Novelty that is chemically unsound should not score above 3.
+
+How to apply the levels:
+- **Textbook reactions** are those in standard organic chemistry and biochemistry textbooks, plus the classic prebiotic syntheses they teach (e.g. Miller–Urey spark discharge, Strecker synthesis, the formose reaction, HCN oligomerization to adenine). Routine steps such as protonation, dissolution, hydrolysis or a simple condensation are textbook reactions.
+- **Chemically defensible** means the step is plausible as written: thermodynamically and kinetically reasonable under its stated conditions, and giving the expected product. It does not have to be demonstrated experimentally; a new step can be defensible by analogy to known reactivity. A step that is not defensible is chemically unsound.
+- **Judge the step, not its label.** A step is not novel because its rationale calls it novel, and an unusual network does not make its routine steps novel.
+
+---
+
+## Output Format
+
+Provide one row per reaction, in the order the reactions appear in the network. Use the reaction `id` exactly as written in the JSON, and every reaction must appear exactly once. Give the three scores in the column order shown.
+
+```
+## Step Scores
+
+| Reaction | Validity (0-5) | Conditions (0-5) | Novelty (0-5) | Justification |
+|----------|----------------|------------------|---------------|---------------|
+| rxn_001  |                |                  |               | V: ... C: ... N: ... |
+| rxn_002  |                |                  |               | V: ... C: ... N: ... |
+| ...      |                |                  |               |               |
+
+**Mean scores (out of 5):** Validity [x.xx], Conditions [x.xx], Novelty [x.xx] (n = [number of reactions])
+
+**Strengths:** ...
+**Weaknesses:** ...
+```
+
+In the justification, give one short sentence per question, labelled V:, C: and N:, naming the deciding issue.</pre>
+</details></div><div class="role"><h3>User <span class="src">AIJudge/claude_judge.py · build_user_prompt()</span></h3>
+<details class="block" open>
+  <summary><span class="btitle">Network to judge</span><button class="copy" type="button">Copy</button></summary>
+  
+  <pre># Target Molecule: <mark class="ph tgt"><mark class="ph">⟨target_molecule⟩</mark></mark>
+
+## Synthesis Network
+
+```json
+<mark class="ph">⟨network JSON, without its config label⟩</mark>
+```</pre>
+</details></div>
+</section>
+</main>
+<script>
+document.querySelectorAll(".copy").forEach(btn => {
+  btn.addEventListener("click", e => {
+    e.preventDefault();
+    const pre = btn.closest("details").querySelector("pre");
+    navigator.clipboard.writeText(pre.innerText).then(() => {
+      btn.textContent = "Copied"; setTimeout(() => btn.textContent = "Copy", 1200);
+    }).catch(() => {});
+  });
+});
+const sel = document.getElementById("mol");
+if (sel) sel.addEventListener("change", () => {
+  const v = sel.value || "⟨target_molecule⟩";
+  document.querySelectorAll("#deep-research mark.tgt").forEach(m => m.textContent = v);
+});
+</script>
+</body>
+</html>

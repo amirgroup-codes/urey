@@ -10,7 +10,11 @@ Uses DefaultAzureCredential (e.g. `az login`) for Entra authentication.
 The model and reasoning effort are fixed by the agent definition in Foundry;
 the endpoint rejects per-request `reasoning`. Passing `reasoning_effort` instead
 calls the agent's model deployment directly through the project's OpenAI
-endpoint, with the same web_search tool, at that effort (e.g. "xhigh").
+endpoint at that effort (e.g. "xhigh"), with the web_search tool unless
+`web_search=False`.
+
+The same wrapper also serves the GPT-5.4 and GPT-4.1 Foundry backends; see
+get_high_reasoning_client() in config/azure_config.py.
 
 Requirements:
     pip install openai azure-identity

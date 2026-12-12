@@ -2,7 +2,7 @@
 ValidationOrchestrator: Coordinates pathway validation and produces validation reports.
 
 Validates ALL synthesis reactions against ChemOrigins reference data using
-embedding similarity and InChI comparison.
+DRFP Tanimoto similarity.
 """
 import json
 from datetime import datetime
@@ -23,14 +23,14 @@ class ValidationOrchestrator:
     """
     Orchestrator that validates ALL synthesis reactions against ChemOrigins.
 
-    Uses embedding similarity to find matching reference reactions,
-    then InChI comparison for precise molecular similarity scoring.
+    Each reaction is scored by its highest DRFP Tanimoto similarity to any
+    reference reaction.
     """
 
     def __init__(
         self,
         reference_path: str,
-        output_dir: str = "validation_reports"
+        output_dir: str = "validation_report"
     ):
         """
         Initialize the ValidationOrchestrator.
@@ -54,7 +54,7 @@ class ValidationOrchestrator:
 
     def _init_validators(self):
         """Initialize validators."""
-        self.chemorigins_validator = ChemOriginsValidator(self.reference_loader, None)
+        self.chemorigins_validator = ChemOriginsValidator(self.reference_loader)
 
     def _parse_network_format(self, data: Dict[str, Any]) -> List[Dict[str, Any]]:
         """
@@ -107,8 +107,7 @@ class ValidationOrchestrator:
         Validate a complete synthesis pathway against ChemOrigins.
 
         All reactions (regardless of which agent proposed them) are validated
-        against the ChemOrigins reference using embedding similarity and
-        InChI comparison.
+        against the ChemOrigins reference using DRFP Tanimoto similarity.
 
         Args:
             synthesis_data: The synthesis output to validate
@@ -259,9 +258,7 @@ class ValidationOrchestrator:
 
         print("\n--- Per-Reaction Validation ---")
         for rv in report.reaction_validations:
-            status = "PASS" if rv.is_valid else "FAIL"
-
-            print(f"\nStep {rv.step}: {status} (score: {rv.weighted_score:.2f})")
+            print(f"\nStep {rv.step}: score {rv.weighted_score:.2f}")
             print(f"  Agent: {rv.selected_agent or 'Unknown'}")
             print(f"  Reaction: {rv.reaction_string[:80]}{'...' if len(rv.reaction_string) > 80 else ''}")
 

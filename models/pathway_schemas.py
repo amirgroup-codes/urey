@@ -98,27 +98,6 @@ class SynthesisNetwork(BaseModel):
         default_factory=list, description="Points where pathways converge"
     )
 
-    def get_molecule(self, mol_id: str) -> Optional[NetworkMolecule]:
-        """Get a molecule by ID."""
-        for mol in self.molecules:
-            if mol.id == mol_id:
-                return mol
-        return None
-
-    def get_reaction(self, rxn_id: str) -> Optional[NetworkReaction]:
-        """Get a reaction by ID."""
-        for rxn in self.reactions:
-            if rxn.id == rxn_id:
-                return rxn
-        return None
-
-    def get_pathway(self, pathway_id: str) -> Optional[SynthesisPathway]:
-        """Get a pathway by ID."""
-        for p in self.pathways:
-            if p.pathway_id == pathway_id:
-                return p
-        return None
-
     @property
     def molecule_count(self) -> int:
         """Total number of molecules in the network."""
@@ -220,7 +199,7 @@ class NetworkEvaluation(BaseModel):
 
 
 class NetworkSynthesisResult(BaseModel):
-    """Final result from NetworkSynthesisWorkflow."""
+    """Final result from run_network_workflow()."""
     target_molecule: str = Field(..., description="Target molecule")
     network: SynthesisNetwork = Field(..., description="Generated synthesis network")
     evaluation: NetworkEvaluation = Field(..., description="Critic evaluation")

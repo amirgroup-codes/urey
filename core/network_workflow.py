@@ -1,9 +1,9 @@
 """
-Network Synthesis Workflow: Simplified workflow using SynthesisNetworkAgent.
+Network Synthesis Workflow: SynthesisNetworkAgent + CriticAgent loop.
 
-Generates complete synthesis networks in a single call, then validates through:
-1. Deep Research (optional)
-2. Critic evaluation
+Each iteration generates a complete synthesis network in a single call, optionally
+guided by a research report, and scores it with the CriticAgent. Rejected networks
+are regenerated with the critic's feedback.
 """
 import asyncio
 import json
@@ -208,12 +208,12 @@ def _combine_research_findings(
 
 async def run_network_workflow(
     target_molecule: str,
-    confidence_threshold: float = 0.8,
+    confidence_threshold: float = 0.9,
     max_retries: int = 3,
     enable_deep_research: bool = False,
     enable_perfect_rag: bool = False,
     enable_io_logging: bool = True,
-    num_pathways: int = 3,
+    num_pathways: int = 10,
     deep_research_cache_file: Optional[str] = None,
     perfect_rag_cache_file: Optional[str] = None,
     config_label: Optional[str] = None,
@@ -229,15 +229,21 @@ async def run_network_workflow(
     3. Critic evaluation (with research context)
     4. If confidence < threshold, retry with feedback
 
+    Output files: every iteration is saved with an `_attempt{m}` suffix. The file
+    without that suffix is the highest-confidence attempt (the first one on ties),
+    which is not always the last one. The paper analyses use the last iteration
+    instead, i.e. the file with the highest-numbered `_attempt{m}` suffix.
+
     Args:
         target_molecule: Target molecule to synthesize
-        confidence_threshold: Minimum confidence to accept (default: 0.8)
-        max_retries: Maximum retry attempts (default: 3)
-        enable_deep_research: Enable deep research verification (default: False)
+        confidence_threshold: Minimum confidence to accept (default: 0.9)
+        max_retries: Maximum total number of iterations, including the first (default: 3)
+        enable_deep_research: Enable deep research report as context (default: False)
         enable_perfect_rag: Enable curated perfect RAG literature review (default: False)
         enable_io_logging: Enable I/O logging (default: True)
-        num_pathways: Number of pathways to generate (default: 3)
-        deep_research_cache_file: Path to cached deep research JSONL file (default: None)
+        num_pathways: Number of pathways to generate (default: 10)
+        deep_research_cache_file: Path to cached deep research file, plain text or JSONL;
+            if None, the report is requested from the API (default: None)
         perfect_rag_cache_file: Path to cached perfect RAG markdown file (default: None)
         config_label: Label for this config run, used in output filenames (default: None)
         run_number: Run number for multi-run experiments (default: None)

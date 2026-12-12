@@ -1,5 +1,5 @@
 """
-Claude Opus 4.6 configuration and client wrapper.
+Claude configuration and client wrapper.
 
 Provides a ClaudeClientWrapper that matches the high-reasoning client interface
 (async create() returning a GPT5Response), enabling drop-in replacement for
@@ -20,7 +20,7 @@ logger = logging.getLogger(__name__)
 
 class ClaudeClientWrapper:
     """
-    Wrapper for Claude Opus 4.6 that mimics the high-reasoning client interface.
+    Wrapper for Claude that mimics the high-reasoning client interface.
 
     Uses the Anthropic Python SDK with optional extended thinking.
     All agents using get_high_reasoning_client() will work transparently.
@@ -165,7 +165,7 @@ class ClaudeClientWrapper:
         extra_create_args: Optional[dict] = None
     ):
         """
-        Create a completion using Claude Opus 4.6 with optional extended thinking.
+        Create a completion using Claude with optional extended thinking.
 
         Interface matches the high-reasoning client create() exactly.
 

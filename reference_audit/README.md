@@ -1,28 +1,47 @@
 # Reproducible reference-existence audit
 
-This audit checks the bibliographic identities in all 40 archived reports in
-`reports/deep_research_GPT6` and `reports/deep_research_ClaudeOpus5.5`. It does not
-use an LLM or require an API key. It measures the fraction of extracted reference
-records that can be linked conservatively to a registered scholarly work. It
-does **not** measure whether a paper supports a report's chemical claims.
+This audit checks the bibliographic identities in every archived report in
+`data/reports/deep_research_GPT6` and `data/reports/deep_research_ClaudeOpus5.5`.
+It does not use an LLM or require an API key. It measures the fraction of
+extracted reference records that can be linked conservatively to a registered
+scholarly work. It does **not** measure whether a paper supports a report's
+chemical claims.
 
 ## Reproduce the frozen results
 
-From the `astra_rebuttal_code` repository root, using Python 3.10 or newer:
+From the repository root, using Python 3.10 or newer (no packages need to be
+installed):
 
 ```sh
 python3 -m unittest discover -s reference_audit -p 'test_*.py'
-python3 -m reference_audit.run --offline --output /tmp/astra-reference-replay
-cmp reference_audit/results/references.jsonl /tmp/astra-reference-replay/references.jsonl
-cmp reference_audit/results/summary.csv /tmp/astra-reference-replay/summary.csv
+python3 -m reference_audit.run --offline --output /tmp/urey-reference-replay
+cmp reference_audit/results/references.jsonl /tmp/urey-reference-replay/references.jsonl
+cmp reference_audit/results/summary.csv /tmp/urey-reference-replay/summary.csv
+```
+
+Both `cmp` commands should print nothing. Offline mode makes no network requests
+and fails on missing or corrupt cached evidence. The JSONL and CSV files are
+deterministic; the manifest additionally records the Python version, input hashes
+and code hashes.
+
+By default, `run.py` reads reports below `data/` (`--root`), reads and writes
+cached responses in `reference_audit/evidence/` (`--cache`), and writes
+`reference_audit/results/` (`--output`). Pass `--output` to keep the supplied
+results unchanged. Report paths in the outputs, such as
+`reports/deep_research_GPT6/Serine-Run1.txt`, are relative to `data/`. They are
+part of the hash that forms each `reference_id`, so a different `--root` level
+changes the IDs.
+
+To render the LaTeX table of reference identities from the results:
+
+```sh
 python3 -m reference_audit.render_table
 ```
 
-The last command regenerates the included supplementary table in the sibling
-manuscript project. Use `python3 -m reference_audit.render_table --help` to set
-other paths. Offline mode makes no network requests and fails on missing or
-corrupt cached evidence. The JSONL and summary CSV are deterministic; the
-manifest additionally records the Python version, input hashes and code hashes.
+This writes `reference_audit/results/reference_existence_audit.tex`; use
+`--results` and `--output` to set other paths. The fragment needs the `booktabs`
+and `threeparttable` packages. It corresponds to the paper's supplementary table
+on the bibliographic identity of Deep Research references.
 
 ## Refresh the audit
 
@@ -30,12 +49,13 @@ manifest additionally records the Python version, input hashes and code hashes.
 python3 -m reference_audit.run --workers 3 --retry-errors
 ```
 
+This contacts the public APIs listed below and overwrites `reference_audit/results/`.
 Existing successful lookups are reused. `--retry-errors` explicitly retries
 cached transport failures, rate limits and server errors. To obtain a completely
 new snapshot while retaining the supplied evidence, use new directories:
 
 ```sh
-python3 -m reference_audit.run --cache /tmp/astra-new-evidence --output /tmp/astra-new-audit
+python3 -m reference_audit.run --cache /tmp/urey-new-evidence --output /tmp/urey-new-audit
 ```
 
 `--refresh` deliberately replaces cached responses. `--email ADDRESS` optionally
@@ -79,7 +99,10 @@ The public [Crossref REST API](https://www.crossref.org/documentation/retrieve-m
 [Europe PMC REST API](https://europepmc.org/RestfulWebService), and
 [DataCite REST API](https://support.datacite.org/docs/api) provide independent
 records. Responses, request URLs, HTTP status, retrieval times and SHA-256 hashes
-are saved in `evidence/`. No search ranking is itself evidence of a match.
+are saved in `evidence/`, one JSON file per request. These records are verbatim
+third-party API responses, including any contact details that the registries
+publish; they are not edited, because their hashes are checked on replay. No search
+ranking is itself evidence of a match.
 
 1. Supplied DOIs, PubMed/PMC identifiers, Nature article identifiers and arXiv
    identifiers are looked up directly. A resolved identifier establishes that
@@ -152,9 +175,11 @@ citation mistakes and do not indicate an invented paper.
 * `results/summary.csv` and `results/by_report.csv`: model and report summaries.
   `matched_with_flags` is a subset of paper matches requiring review, not an
   additional mutually exclusive outcome.
+* `results/extraction_coverage.json`: per-report inventory of extracted source
+  entries and markers, with year-bearing prose that was not extracted.
 * `results/manifest.json`: input/code hashes, thresholds, API errors and result
   hash. `partial_run=true` outputs from `--limit` are rejected by the table renderer.
-* `render_table.py`: validates counts and generates the supplementary LaTeX table.
+* `render_table.py`: validates counts and generates the LaTeX table.
 
 The reported verification percentage is `100 × verified_paper / references`,
 where `references` is the sum of verified papers, other scholarly works,

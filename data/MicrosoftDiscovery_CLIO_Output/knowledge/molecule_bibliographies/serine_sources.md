@@ -1,6 +1,6 @@
 # Serine: literature retrieved by live database search
 
-- Retrieved: 2026-10-21 by [tools/build_bibliographies.ps1](tools/build_bibliographies.ps1); raw search results are cached in [tools/cache/serine.json](tools/cache/serine.json).
+- Retrieved: 2026-10-21 by [tools/build_bibliographies.ps1](tools/build_bibliographies.ps1). Raw search results are not redistributed; the script writes them to `tools/cache/` when run.
 - Databases: OpenAlex (12498 matches, 600 retrieved) and Europe PMC (52 matches, 52 retrieved).
 - Unique records after merging by DOI/title: 543.
 - Removed by title/abstract screening: 386 without the molecule name, 65 without an origin-of-life term, 5 nutrition/plant-stress papers, 2 non-article records.

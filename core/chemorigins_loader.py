@@ -1,7 +1,7 @@
 """
 ChemOrigins reference data loader and parser.
 
-Loads and indexes reference data from ChemOrigins JSON files (e.g., pbmdl-000001.json)
+Loads and indexes reference data from ChemOrigins JSON files (e.g., validator/pbmdl-000001-L-Alanine.json)
 for use by validation agents.
 """
 import json
@@ -111,7 +111,7 @@ class ChemOriginsLoader:
     Loader for ChemOrigins reference JSON files.
 
     Usage:
-        loader = ChemOriginsLoader("validator/pbmdl-000001.json")
+        loader = ChemOriginsLoader("validator/pbmdl-000001-L-Alanine.json")
         module = loader.load()
 
         # Access reactions

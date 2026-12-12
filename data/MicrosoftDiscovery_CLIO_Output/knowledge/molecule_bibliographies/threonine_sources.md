@@ -1,6 +1,6 @@
 # Threonine: literature retrieved by live database search
 
-- Retrieved: 2026-10-21 by [tools/build_bibliographies.ps1](tools/build_bibliographies.ps1); raw search results are cached in [tools/cache/threonine.json](tools/cache/threonine.json).
+- Retrieved: 2026-10-21 by [tools/build_bibliographies.ps1](tools/build_bibliographies.ps1). Raw search results are not redistributed; the script writes them to `tools/cache/` when run.
 - Databases: OpenAlex (9018 matches, 600 retrieved) and Europe PMC (12 matches, 12 retrieved).
 - Unique records after merging by DOI/title: 521.
 - Removed by title/abstract screening: 437 without the molecule name, 56 without an origin-of-life term, 1 nutrition/plant-stress papers, 3 non-article records.

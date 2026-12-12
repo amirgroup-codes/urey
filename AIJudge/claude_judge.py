@@ -21,11 +21,12 @@ Config letters (see prepare_networks.py):
     A = Naive, B = no_research, C = deep_research_claudeopus5.5, D = deep_research_gpt6
 --configs selects which of them to judge (e.g. C D for the deep-research-only molecules).
 
-Outputs go to llm_judge_claude_steps/{model}/{Molecule}-config{X}-Run{n}.md (the earlier
-7-criterion judgments stay in llm_judge_claude/). Every call's token usage and cost is
-appended to usage.jsonl there; the run stops once that log's cumulative cost reaches
---budget. After the run, step_scores.csv (one row per reaction) and network_scores.csv
-(one row per network, mean of each question) are rebuilt from all saved judgments.
+Outputs go to {output-dir}/{model}/{Molecule}-config{X}-Run{n}.md (default: AIJudge/judgments/;
+the released judgments are in data/AIJudge/). Existing judgments are skipped. Every call's
+token usage and cost is appended to usage.jsonl there; the run stops once that log's
+cumulative cost reaches --budget. After the run, step_scores.csv (one row per reaction) and
+network_scores.csv (one row per judgment, mean of each question) are rebuilt from all saved
+judgments in the output directory; --tables-only does just that step, without an API key.
 """
 import argparse
 import csv
@@ -39,15 +40,11 @@ from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime
 from pathlib import Path
 
-import anthropic
-from dotenv import load_dotenv
-
 # ── Paths ──────────────────────────────────────────────────────────────
 SCRIPT_DIR = Path(__file__).parent
-SYNTH_NETS_DIR = SCRIPT_DIR / "synth_nets"
+SYNTH_NETS_DIR = SCRIPT_DIR / "synth_nets"  # default for --input-dir
 JUDGE_PROMPT_PATH = SCRIPT_DIR / "judge_prompt_claude_steps.md"
-OUTPUT_BASE = SCRIPT_DIR / "llm_judge_claude_steps"
-USAGE_LOG = OUTPUT_BASE / "usage.jsonl"
+OUTPUT_BASE = SCRIPT_DIR / "judgments"
 CONFIG_ENV = SCRIPT_DIR.parent / "config.env"
 
 # ── Config ─────────────────────────────────────────────────────────────
@@ -104,8 +101,8 @@ def build_user_prompt(molecule: str, network: dict) -> str:
     return f"# Target Molecule: {molecule}\n\n## Synthesis Network\n\n```json\n{network_json}\n```\n"
 
 
-def output_path(model_name: str, molecule: str, letter: str, run_num: int) -> Path:
-    return OUTPUT_BASE / model_name / f"{molecule}-config{letter}-Run{run_num}.md"
+def output_path(out_base: Path, model_name: str, molecule: str, letter: str, run_num: int) -> Path:
+    return out_base / model_name / f"{molecule}-config{letter}-Run{run_num}.md"
 
 
 # "| rxn_004 | 4 | 3 | 1 | ... |" rows, one score per question, tolerating ` and ** around values
@@ -168,22 +165,23 @@ def usage_cost(usage) -> float:
     ) / 1e6
 
 
-def load_spent() -> float:
-    if not USAGE_LOG.exists():
+def load_spent(usage_log: Path) -> float:
+    if not usage_log.exists():
         return 0.0
-    return sum(json.loads(line)["cost_usd"] for line in USAGE_LOG.read_text().splitlines() if line.strip())
+    return sum(json.loads(line)["cost_usd"] for line in usage_log.read_text().splitlines() if line.strip())
 
 
-def call_claude(client: anthropic.Anthropic, request: dict):
+def call_claude(client, request: dict):
     """Stream the request and return the final message."""
     with client.messages.stream(**request) as stream:
         return stream.get_final_message()
 
 
-def judge_network(client, system_prompt, model_name, molecule, letter, runs, budget):
+def judge_network(client, system_prompt, in_base, out_base, model_name, molecule, letter, runs, budget):
     """Run all judge runs for one network sequentially so later runs hit the cache."""
+    import anthropic  # here, not at module level, so --tables-only works without the SDK
     global _spent
-    network = load_network(SYNTH_NETS_DIR / model_name, molecule, letter)
+    network = load_network(in_base / model_name, molecule, letter)
     label = f"[{model_name}] {molecule} config {letter}"
     if network is None:
         print(f"  {label}: no network file, skipping")
@@ -192,7 +190,7 @@ def judge_network(client, system_prompt, model_name, molecule, letter, runs, bud
     request = build_request(system_prompt, build_user_prompt(molecule, network))
 
     for run_num in range(1, runs + 1):
-        out_path = output_path(model_name, molecule, letter, run_num)
+        out_path = output_path(out_base, model_name, molecule, letter, run_num)
         if out_path.exists():
             print(f"  {label} Run{run_num}: already exists, skipping")
             continue
@@ -220,7 +218,7 @@ def judge_network(client, system_prompt, model_name, molecule, letter, runs, bud
             with _cost_lock:
                 _spent += cost
                 spent_now = _spent
-                with USAGE_LOG.open("a") as f:
+                with (out_base / "usage.jsonl").open("a") as f:
                     f.write(json.dumps({
                         "time": datetime.now().isoformat(timespec="seconds"),
                         "model_dir": model_name, "molecule": molecule, "config": letter, "run": run_num,
@@ -256,7 +254,7 @@ def judge_network(client, system_prompt, model_name, molecule, letter, runs, bud
             print(f"  {label} Run{run_num}: FAILED after {MAX_ATTEMPTS} attempts")
 
 
-def write_score_tables(out_base: Path = OUTPUT_BASE):
+def write_score_tables(out_base: Path):
     """Rebuild step_scores.csv and network_scores.csv from every saved judgment and
     print the mean network score per (model, config) for each question."""
     step_rows, network_rows = [], []
@@ -303,7 +301,23 @@ def main():
                         help="stop once this judge's cumulative cost (USD, from its usage.jsonl) reaches this")
     parser.add_argument("--workers", type=int, default=4, help="networks judged in parallel")
     parser.add_argument("--dry-run", action="store_true", help="count input tokens only (free), no generation")
+    parser.add_argument("--input-dir", type=Path, default=SYNTH_NETS_DIR,
+                        help="networks to judge, as written by prepare_networks.py (default: AIJudge/synth_nets)")
+    parser.add_argument("--output-dir", type=Path, default=OUTPUT_BASE,
+                        help="where judgments, usage.jsonl and the score tables go (default: AIJudge/judgments)")
+    parser.add_argument("--tables-only", action="store_true",
+                        help="only rebuild the score tables from the judgments in --output-dir (no API key needed)")
     args = parser.parse_args()
+    out_base = args.output_dir
+
+    if args.tables_only:
+        if not any(out_base.glob("*/*-config?-Run*.md")):
+            parser.error(f"no judgments found in {out_base}")
+        write_score_tables(out_base)
+        return
+
+    import anthropic
+    from dotenv import load_dotenv
 
     # An ANTHROPIC_API_KEY already in the environment takes precedence over config.env
     load_dotenv(CONFIG_ENV)
@@ -320,7 +334,7 @@ def main():
             messages=[{"role": "user", "content": "x"}]).input_tokens
         total = n_networks = 0
         for model_name, molecule, letter in jobs:
-            network = load_network(SYNTH_NETS_DIR / model_name, molecule, letter)
+            network = load_network(args.input_dir / model_name, molecule, letter)
             if network is None:
                 print(f"  [{model_name}] {molecule} config {letter}: no network file, would skip")
                 continue
@@ -341,20 +355,21 @@ def main():
               f"plus output tokens.")
         return
 
-    OUTPUT_BASE.mkdir(parents=True, exist_ok=True)
-    _spent = load_spent()
+    out_base.mkdir(parents=True, exist_ok=True)
+    _spent = load_spent(out_base / "usage.jsonl")
     print(f"Judge: {MODEL_NAME} effort={EFFORT}, configs {''.join(letters)}, {len(jobs)} networks x {args.runs} runs, "
           f"budget ${args.budget:.2f} (already spent ${_spent:.2f})")
 
     with ThreadPoolExecutor(max_workers=args.workers) as pool:
-        futures = [pool.submit(judge_network, client, system_prompt, m, mol, letter, args.runs, args.budget)
+        futures = [pool.submit(judge_network, client, system_prompt, args.input_dir, out_base, m, mol, letter,
+                               args.runs, args.budget)
                    for m, mol, letter in jobs]
         for fut in futures:
             fut.result()
 
-    n_done = len(list(OUTPUT_BASE.glob("*/*-config?-Run*.md")))
-    print(f"\nDone: {n_done} evaluations in {OUTPUT_BASE}, total spent ${_spent:.2f}")
-    write_score_tables()
+    n_done = len(list(out_base.glob("*/*-config?-Run*.md")))
+    print(f"\nDone: {n_done} evaluations in {out_base}, total spent ${_spent:.2f}")
+    write_score_tables(out_base)
 
 
 if __name__ == "__main__":

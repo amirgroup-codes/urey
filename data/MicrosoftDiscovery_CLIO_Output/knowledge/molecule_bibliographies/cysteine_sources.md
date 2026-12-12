@@ -1,6 +1,6 @@
 # Cysteine: literature retrieved by live database search
 
-- Retrieved: 2026-11-11 by [tools/build_bibliographies.ps1](tools/build_bibliographies.ps1); raw search results are cached in [tools/cache/cysteine.json](tools/cache/cysteine.json).
+- Retrieved: 2026-11-11 by [tools/build_bibliographies.ps1](tools/build_bibliographies.ps1). Raw search results are not redistributed; the script writes them to `tools/cache/` when run.
 - Databases: OpenAlex (16389 matches, 600 retrieved) and Europe PMC (60 matches, 60 retrieved).
 - Unique records after merging by DOI/title: 553.
 - Removed by title/abstract screening: 402 without the molecule name, 63 without an origin-of-life term, 2 nutrition/plant-stress papers, 5 non-article records.

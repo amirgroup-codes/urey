@@ -1,8 +1,7 @@
 """
 SynthesisNetworkAgent: Generates complete bipartite synthesis networks.
 
-This agent replaces the step-by-step synthesis approach with a single-call
-network generation that produces the entire synthesis pathway at once.
+The entire network of molecules, reactions and pathways is produced in a single call.
 """
 import json
 from typing import List, Optional, TYPE_CHECKING
@@ -20,8 +19,7 @@ class SynthesisNetworkAgent:
     """
     Agent that generates complete bipartite synthesis networks in a single call.
 
-    Unlike step-by-step synthesis agents, this agent produces the entire
-    network of molecules and reactions at once, including:
+    The network of molecules and reactions is produced at once, including:
     - All molecule nodes (starting, intermediate, hub, target)
     - All reaction nodes connecting molecules
     - Multiple pathways through the network
@@ -48,6 +46,7 @@ class SynthesisNetworkAgent:
             target_molecule: The target molecule to synthesize
             num_pathways: Number of alternative pathways to generate
             failed_attempts: Previous failed attempts with feedback for learning
+            deep_research_findings: Research report text given as context
 
         Returns:
             SynthesisNetwork: Complete bipartite synthesis network

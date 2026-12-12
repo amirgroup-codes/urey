@@ -49,7 +49,7 @@ class PathwayMatch(BaseModel):
 
 
 class PathwayMatchResult(BaseModel):
-    """Result from PathwayMatchValidator."""
+    """Result from ChemOriginsValidator."""
     step: int = Field(..., description="Step number being validated")
     reaction_string: str = Field(..., description="The reaction being validated")
     matches: List[PathwayMatch] = Field(
@@ -90,7 +90,7 @@ class ReactionValidation(BaseModel):
     )
     pathway_match: Optional[PathwayMatchResult] = Field(
         None,
-        description="Pathway match validation result (for ParentBody)"
+        description="ChemOrigins match validation result"
     )
     weighted_score: float = Field(
         ...,
@@ -126,7 +126,7 @@ class ValidationReport(BaseModel):
         ...,
         ge=0.0,
         le=1.0,
-        description="Overall alignment score (weighted average)"
+        description="Mean best-match DRFP similarity over all generated reactions"
     )
 
     # Individual validator scores

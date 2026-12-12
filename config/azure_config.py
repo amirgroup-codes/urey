@@ -1,5 +1,5 @@
 """
-Azure OpenAI configuration and client setup.
+Model backend selection (MODEL_PROVIDER) and Azure OpenAI client setup.
 """
 import os
 import asyncio
@@ -22,20 +22,20 @@ def get_high_reasoning_client():
     """
     Get client for high-reasoning agents.
 
-    Uses MODEL_PROVIDER env var to select one of the three supported models:
-    - "claude": Claude Opus 4.6 via Anthropic API
+    Uses MODEL_PROVIDER env var to select one of the nine supported backends:
+    - "claude": Claude (CLAUDE_MODEL) via Anthropic API
     - "gpt41": GPT-4.1 via Azure OpenAI
     - "gpt5.4_openai": GPT-5.4 via direct OpenAI Responses API
     - "gpt5.4_agent_azure": GPT-5.4 via Azure AI Projects agent
     - "gpt6_agent_azure": GPT-6-Astra via Azure AI Foundry agent endpoint
     - "gpt6_xhigh_azure": GPT-6-Astra deployment called directly at xhigh reasoning
     - "gpt5.4_xhigh_azure": GPT-5.4 deployment called directly at xhigh reasoning
-    - "gpt41_agent_azure": GPT-4.1 via the astra-gpt41 Foundry agent endpoint
+    - "gpt41_agent_azure": GPT-4.1 via Azure AI Foundry agent endpoint
     - "gpt41_direct_azure": GPT-4.1 deployment called directly (no tools)
 
     Returns:
         ClaudeClientWrapper, OpenAIDirectClientWrapper, GPT54AgentAzureClientWrapper,
-        or RateLimitedClientWrapper (GPT-4.1)
+        GPT6AgentAzureClientWrapper, or RateLimitedClientWrapper ("gpt41")
 
     Raises:
         ValueError: If MODEL_PROVIDER is unset or not one of the supported values.
@@ -118,41 +118,6 @@ def get_gpt41_client():
     client = AzureOpenAIChatCompletionClient(
         azure_deployment=deployment,
         model=deployment,
-        api_version=api_version,
-        azure_endpoint=endpoint,
-        api_key=api_key,
-    )
-
-    return RateLimitedClientWrapper(client)
-
-
-def get_azure_client() -> AzureOpenAIChatCompletionClient:
-    """
-    Create and return an Azure OpenAI client configured for structured output.
-
-    Returns:
-        AzureOpenAIChatCompletionClient: Configured client instance
-    """
-    # Get configuration from environment
-    endpoint = os.getenv("AZURE_OPENAI_ENDPOINT")
-    api_key = os.getenv("AZURE_OPENAI_API_KEY")
-    api_version = os.getenv("AZURE_OPENAI_API_VERSION")
-    deployment = os.getenv("AZURE_OPENAI_DEPLOYMENT_NAME")
-
-    # Validate required environment variables
-    if not all([endpoint, api_key, api_version, deployment]):
-        raise ValueError(
-            "Missing required environment variables. Please check config.env contains:\n"
-            "- AZURE_OPENAI_ENDPOINT\n"
-            "- AZURE_OPENAI_API_KEY\n"
-            "- AZURE_OPENAI_API_VERSION\n"
-            "- AZURE_OPENAI_DEPLOYMENT_NAME"
-        )
-
-    # Create and return the client (wrapped with rate limiting)
-    client = AzureOpenAIChatCompletionClient(
-        azure_deployment=deployment,
-        model=deployment,  # Model name same as deployment for Azure
         api_version=api_version,
         azure_endpoint=endpoint,
         api_key=api_key,

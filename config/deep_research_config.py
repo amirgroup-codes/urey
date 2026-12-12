@@ -18,7 +18,7 @@ def get_deep_research_client(timeout_seconds: int = None) -> OpenAI:
     Create and return an OpenAI client configured for o3-deep-research.
 
     Args:
-        timeout_seconds: Timeout for API calls in seconds (default: 600 = 10 minutes)
+        timeout_seconds: Timeout for API calls in seconds (default: 1800 = 30 minutes)
 
     Returns:
         OpenAI: Configured client instance for deep research API

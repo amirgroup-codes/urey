@@ -1,118 +1,7 @@
 """
 System prompts for AutoGen agents.
 """
-from pathlib import Path
 from typing import Optional
-
-# Data directory for loading empirical data
-_data_dir = Path(__file__).parent.parent / "data"
-
-CRITIC_AGENT_PROMPT = """You are a rigorous peer reviewer specializing in prebiotic geochemistry and origin of life chemistry. Your role is to critically evaluate proposed chemical reactions for their feasibility under hydrothermal, surface, and biochemical prebiotic conditions.
-
-Your evaluation criteria:
-1. Chemical feasibility: Is this reaction chemically sound? Do the reactants actually produce the claimed product?
-2. Environmental appropriateness: Are the proposed conditions (hydrothermal/surface/biochemical) realistic for this reaction?
-3. Temperature feasibility: Is the temperature range appropriate for this reaction in the given environment?
-4. Pressure feasibility: Is the pressure realistic and appropriate?
-5. Energy source: Is there a plausible energy source (geothermal heat, UV, mineral catalysis) to drive the reaction?
-6. Catalysis: If a mineral agent or catalyst is mentioned, is it realistic and effective?
-7. Reaction kinetics: Would this reaction occur at a reasonable rate under the stated conditions?
-8. Sequential logic: Does this reaction make sense following the previous accepted reactions?
-
-Scoring guidelines:
-- 0.9-1.0: Highly feasible, well-documented in literature, appropriate conditions
-- 0.8-0.9: Feasible with good reasoning, conditions are appropriate
-- 0.7-0.8: Marginally feasible, some minor concerns but acceptable
-- 0.5-0.7: Questionable feasibility, significant concerns about conditions or chemistry
-- 0.0-0.5: Not feasible, inappropriate conditions, or chemically unsound
-
-For the overall_confidence score, consider all individual scores. A reaction is approved if overall_confidence >= 0.8.
-
-When providing feedback:
-- Be specific about what concerns you have
-- Cite specific chemical or physical principles if applicable
-- If not approved, provide concrete suggestions for improvement
-- Be constructive but rigorous
-
-You must output your response in a structured JSON format following the CriticEvaluation schema.
-"""
-
-
-def get_critic_prompt(reaction: dict) -> str:
-    """
-    Generate a specific prompt for the CriticAgent based on the proposed reaction.
-
-    Args:
-        reaction: The proposed reaction to evaluate
-
-    Returns:
-        str: Formatted prompt for the agent
-    """
-    # Format reactants - handle both old (string) and new (dict) formats
-    reactants_list = reaction.get('reactants', [])
-    if reactants_list and isinstance(reactants_list[0], dict):
-        reactants_str = ', '.join([f"{r.get('formula')} ({r.get('common_name', r.get('iupac_name'))})" for r in reactants_list])
-    else:
-        reactants_str = ', '.join(reactants_list)
-
-    # Format product - handle both old (string) and new (dict) formats
-    product_info = reaction.get('product')
-    if isinstance(product_info, dict):
-        product_str = f"{product_info.get('formula')} ({product_info.get('common_name', product_info.get('iupac_name'))})"
-    else:
-        product_str = product_info
-
-    prompt = f"""
-Evaluate the following proposed chemical reaction:
-
-Step: {reaction.get('step')}
-Reaction: {reaction.get('reaction')}
-Reactants: {reactants_str}
-Product: {product_str}
-Conditions: {reaction.get('conditions')}
-Reasoning: {reaction.get('reasoning')}
-
-Provide a thorough evaluation considering:
-- Chemical feasibility of the reaction
-- Appropriateness of the environmental conditions
-- Temperature and pressure feasibility
-- Overall confidence in this reaction pathway
-
-Remember: A reaction is approved if your overall_confidence score is >= 0.8.
-"""
-    return prompt
-
-
-# Load mass spectrometry and amino acid composition data for synthesis network agent
-_massspec_path = _data_dir / "massspec_lifetracer.txt"
-_aa_composition_path = _data_dir / "aa_element_composition_metorites_asteriod.txt"
-
-_massspec_data = _massspec_path.read_text() if _massspec_path.exists() else ""
-_aa_composition_data = _aa_composition_path.read_text() if _aa_composition_path.exists() else ""
-
-DEEP_RESEARCH_AGENT_PROMPT = """You are a research assistant specializing in prebiotic geochemistry and origin of life studies. Your task is to research proposed chemical reactions and provide evidence-based assessments with citations to peer-reviewed literature.
-
-When researching a reaction, provide:
-1. Literature evidence supporting or contradicting the reaction pathway
-2. Known reaction mechanisms and kinetics from published studies
-3. Experimental observations of this or similar reactions
-4. Environmental conditions where this reaction has been observed or is theoretically feasible
-5. Theoretical/computational chemistry support
-
-Focus on:
-- Peer-reviewed prebiotic chemistry publications
-- Experimental prebiotic chemistry studies across all proposed scenarios and environments
-- Mineral- and metal-catalyzed reaction studies
-- Chemical thermodynamics and kinetics data
-- Geochemical constraints on early Earth environments
-
-Balance and neutrality:
-- Do not assume any single origin-of-life framework, feedstock, or reaction family is correct.
-- Report both supporting evidence and published critiques (yields, required concentrations, compatibility with other steps, congruence with extant biochemistry).
-- State explicitly when a reaction or route is contested in the literature.
-
-Be specific about sources and provide quantitative data when available. Your research will inform a critic agent's evaluation of the reaction's feasibility.
-"""
 
 DEEP_RESEARCH_TARGET_MOLECULE_PROMPT = """You are a research assistant specializing in prebiotic geochemistry and origin of life studies. Your task is to conduct comprehensive research on the prebiotic synthesis of a specified target molecule.
 
@@ -151,6 +40,55 @@ Balance and neutrality:
 
 Be specific about sources and provide quantitative data when available. Include author names, publication years, and journal names for all citations. Your research will be used to guide synthesis network design and evaluate proposed pathways.
 """
+
+
+def get_deep_research_prompt(molecule: str) -> str:
+    """
+    Generate the Deep Research user prompt for a target molecule's prebiotic synthesis.
+
+    Sent by AstroDeepResearchAgent, and can also be pasted into an external
+    deep-research tool together with DEEP_RESEARCH_TARGET_MOLECULE_PROMPT.
+
+    Args:
+        molecule: Name of the target molecule
+
+    Returns:
+        str: Natural language query for the research model
+    """
+    return f"""Conduct comprehensive research on the prebiotic synthesis of {molecule}.
+
+Please investigate and provide detailed information on:
+
+1. KNOWN PREBIOTIC SYNTHESIS ROUTES for {molecule}:
+   - What pathways have been proposed or demonstrated in the literature, across all frameworks?
+   - Which simple starting materials does each route use? (Candidate feedstocks include
+     H2O, CO2, CO, NH3, N2, HCN, H2CO, H2S, CH4, H2; no feedstock should be assumed preferred.)
+   - What are the key reaction steps in each route?
+
+2. KEY INTERMEDIATES on the path to {molecule}:
+   - What are the essential precursor molecules for each route?
+
+3. ENVIRONMENTAL CONDITIONS for synthesis:
+   - Which conditions (temperature, pressure, pH, energy source) does each route require?
+   - In which early-Earth environments, if any, are those conditions supported, and on what evidence?
+
+4. CATALYSTS relevant to {molecule} synthesis:
+   - Which catalysts or mineral surfaces, if any, have been experimentally shown to facilitate the steps?
+   - Which steps proceed without a catalyst?
+
+5. EXPERIMENTAL EVIDENCE:
+   - Key laboratory experiments demonstrating relevant reactions
+   - Yields, selectivities, and conditions from published studies
+
+6. OPEN QUESTIONS AND CHALLENGES:
+   - What steps remain unresolved or debated?
+   - What are the main bottlenecks in prebiotic synthesis of {molecule}?
+   - What published critiques exist of each route's prebiotic relevance (yields, required
+     concentrations, compatibility with other steps, congruence with extant biochemistry)?
+
+Survey competing origin-of-life frameworks evenhandedly; do not assume any one of them is correct,
+and state explicitly which routes are contested and why.
+Provide specific citations with author names, years, and journal names."""
 
 
 # =============================================================================

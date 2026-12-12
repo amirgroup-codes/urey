@@ -1,6 +1,6 @@
 # Tyrosine: literature retrieved by live database search
 
-- Retrieved: 2026-11-11 by [tools/build_bibliographies.ps1](tools/build_bibliographies.ps1); raw search results are cached in [tools/cache/tyrosine.json](tools/cache/tyrosine.json).
+- Retrieved: 2026-11-11 by [tools/build_bibliographies.ps1](tools/build_bibliographies.ps1). Raw search results are not redistributed; the script writes them to `tools/cache/` when run.
 - Databases: OpenAlex (15133 matches, 600 retrieved) and Europe PMC (17 matches, 17 retrieved).
 - Unique records after merging by DOI/title: 527.
 - Removed by title/abstract screening: 440 without the molecule name, 50 without an origin-of-life term, 1 nutrition/plant-stress papers, 5 non-article records.

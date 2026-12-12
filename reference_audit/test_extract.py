@@ -101,7 +101,7 @@ class ExtractionTests(unittest.TestCase):
         self.assertTrue(rows[0]['authors_hint'].startswith('Nuevo'))
 
     def test_every_final_bibliography_title_is_represented(self):
-        root = Path(__file__).resolve().parents[1]
+        root = Path(__file__).resolve().parents[1] / 'data'
         rows = extract_corpus(root)
         for path in sorted((root / 'reports/deep_research_GPT6').glob('*.txt')):
             titles = {normalize(r['title']) for r in rows if r['model']=='GPT6' and r['report'].endswith('/'+path.name)}
@@ -123,7 +123,7 @@ class ExtractionTests(unittest.TestCase):
                 extract_report(p, 'GPT6', Path(d))
 
     def test_corpus_complete_sources_and_unique_ids(self):
-        root = Path(__file__).resolve().parents[1]
+        root = Path(__file__).resolve().parents[1] / 'data'
         rows = extract_corpus(root)
         self.assertEqual(len({r['report'] for r in rows}),40)
         self.assertEqual(sum(r['model']=='GPT6' and r['extraction_kind']!='opaque_source' for r in rows),366)

@@ -9,7 +9,7 @@ Uses DefaultAzureCredential for authentication (no API key needed)
 and the AIProjectClient to get an OpenAI client with agent_reference support.
 
 Requirements:
-    pip install azure-ai-projects>=2.0.0 azure-identity
+    pip install "azure-ai-projects>=2.0.0,<2.5" azure-identity
 """
 import os
 import asyncio

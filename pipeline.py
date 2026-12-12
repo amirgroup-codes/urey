@@ -1,21 +1,25 @@
 #!/usr/bin/env python3
 """
-Astra ablation pipeline — a single CLI for the three workflow stages.
+Urey pipeline — a single CLI for the three workflow stages.
 
 Stages (run individually or end-to-end with `all`):
 
   1. generate  — SynthesisNetworkAgent + CriticAgent produce networks.
                  Writes outputs/{provider}/network_*.json
-  2. inchi     — backfill InChI from PubChem (replaces inchi_corrected.sh).
+  2. inchi     — backfill InChI from PubChem.
                  outputs/{provider}/ -> outputs_inchi_corrected/{provider}/
   3. validate  — score networks against ChemOrigins reference data.
                  outputs_inchi_corrected/{provider}/ -> validation_report/{provider}/
+                 (change with --input-dir / --output-dir)
 
 Examples:
-    python pipeline.py generate --molecules L-Alanine --runs 1 --provider claude
-    python pipeline.py inchi --provider claude
-    python pipeline.py validate --provider claude
-    python pipeline.py all --molecules L-Alanine,Glycine --provider claude
+    python pipeline.py generate --molecules L-Alanine --runs 1 --provider gpt6_xhigh_azure
+    python pipeline.py inchi --provider gpt6_xhigh_azure
+    python pipeline.py validate --provider gpt6_xhigh_azure
+    python pipeline.py all --molecules L-Alanine,Glycine --provider gpt6_xhigh_azure
+
+    # Re-score the networks shipped in data/ (no API key needed):
+    python pipeline.py validate --input-dir data/reaction_networks --output-dir validation_report/shipped
 
 The model backend is the MODEL_PROVIDER env var (config.env); --provider overrides it
 and also names the per-provider output subfolder so the three stages chain automatically.
@@ -35,9 +39,14 @@ from datetime import datetime
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
+from dotenv import load_dotenv
+
 # Add the project root to Python path
-project_root = Path(__file__).parent
+project_root = Path(__file__).resolve().parent
 sys.path.insert(0, str(project_root))
+
+# Load credentials and MODEL_PROVIDER before any stage resolves the provider.
+load_dotenv(project_root / "config.env")
 
 # ---------------------------------------------------------------------------
 # Configuration
@@ -46,39 +55,18 @@ sys.path.insert(0, str(project_root))
 # Generation ablation configs, keyed by label. Each toggles one research-context
 # source. `deep_research_dir` points at the cached deep-research text directory.
 ABLATION_CONFIGS: Dict[str, Dict[str, Any]] = {
-    # "deep_research_claude": {
-    #     "description": "Deep Research from Claude",
-    #     "enable_deep_research": True,
-    #     "enable_perfect_rag": False,
-    #     "deep_research_dir": "reports/deep_research_claude",
-
-    # },
-    # "deep_research_gemini": {
-    #     "description": "Deep Research from Gemini",
-    #     "enable_deep_research": True,
-    #     "enable_perfect_rag": False,
-    #     "deep_research_dir": "reports/deep_research_gemini",
-    # },
-    "deep_research_gpt5.4": {
-        "description": "Deep Research from ChatGPT",
-        "enable_deep_research": True,
-        "enable_perfect_rag": False,
-        "deep_research_dir": "reports/deep_research_gpt5.4",
-    },
     "deep_research_gpt6": {
         "description": "Deep Research from GPT-6",
         "enable_deep_research": True,
         "enable_perfect_rag": False,
-        "deep_research_dir": "reports/deep_research_GPT6",
+        "deep_research_dir": "data/reports/deep_research_GPT6",
     },
     "deep_research_claudeopus5.5": {
         "description": "Deep Research from Claude Opus 5.5",
         "enable_deep_research": True,
         "enable_perfect_rag": False,
-        "deep_research_dir": "reports/deep_research_ClaudeOpus5.5",
+        "deep_research_dir": "data/reports/deep_research_ClaudeOpus5.5",
     },
-
-
     "perfect_rag": {
         "description": "Perfect RAG only",
         "enable_deep_research": False,
@@ -91,40 +79,37 @@ ABLATION_CONFIGS: Dict[str, Dict[str, Any]] = {
     },
 }
 
-# Configs the validator scans for in filenames. Includes "Naive" (the no-agent
-# baseline produced under naive_approach/), which generation does not emit.
+# Configs the validator scans for in filenames. Includes "Naive" (the single-prompt
+# baseline, run by hand in a chat interface), which generation does not emit.
 VALIDATION_CONFIGS = [
-    "no_research", "deep_research_claude", "deep_research_gemini",
-    "deep_research_gpt5.4", "deep_research_gpt6", "deep_research_claudeopus5.5",
+    "no_research", "deep_research_gpt6", "deep_research_claudeopus5.5",
     "perfect_rag", "Naive"
 ]
 CONFIG_DESCRIPTIONS = {
     "no_research": "Baseline: No research",
-    "deep_research_claude": "Deep Research from Claude",
-    "deep_research_gemini": "Deep Research from Gemini",
-    "deep_research_gpt5.4": "Deep Research from ChatGPT",
     "deep_research_gpt6": "Deep Research from GPT-6",
     "deep_research_claudeopus5.5": "Deep Research from Claude Opus 5.5",
     "perfect_rag": "Perfect RAG",
     "Naive": "Naive",
 }
 
-DEFAULT_MOLECULES = ["L-Alanine","Glycine","Serine","Arginine","Threonine","Valine"]
-DEFAULT_GENERATE_CONFIGS = ["deep_research_gpt5.4"]
+# The paper's eight benchmark targets (each has a ChemOrigins reference in validator/).
+DEFAULT_MOLECULES = [
+    "L-Alanine", "Arginine", "Glutamate", "Glycine", "L-Proline", "Serine",
+    "Threonine", "Valine",
+]
+DEFAULT_GENERATE_CONFIGS = ["no_research", "deep_research_gpt6", "deep_research_claudeopus5.5"]
 
-
-# Known molecule names (handy reference for --molecules; not all have cached research).
-KNOWN_MOLECULES = [
-    "L-Alanine", "Serine", "Arginine", "Threonine", "Valine", "L-Proline",
-    "Glycine", "Glutamate", "Histidine", "ATP", "Acetyl-CoA", "Adenine",
-    "Asparagine", "Aspartic-Acid", "Cysteine", "Cytosine", "Decanoic-Acid",
-    "Glucose", "Glutamine", "Guanine", "Isoleucine", "Leucine", "Lysine",
-    "Methionine", "Nicotinamide", "Oxaloacetate", "Phenylalanine", "Pyruvate",
-    "Ribose", "Thymine", "Tryptophan", "Tyrosine", "Uracil",
+# MODEL_PROVIDER values accepted by config/azure_config.py. The first three are
+# the backends used in the paper.
+PROVIDERS = [
+    "gpt6_xhigh_azure", "gpt5.4_xhigh_azure", "gpt41_direct_azure",
+    "claude", "gpt41", "gpt5.4_openai", "gpt5.4_agent_azure",
+    "gpt6_agent_azure", "gpt41_agent_azure",
 ]
 
-# Cache directories for run-specific research context.
-PERFECT_RAG_DIR = "reports/perfect_rag"
+# Curated literature reviews, one file per molecule.
+PERFECT_RAG_DIR = "data/reports/perfect_rag"
 
 # Pacing between LLM runs to avoid rate limiting (seconds).
 PAUSE_BETWEEN_RUNS = 120
@@ -152,7 +137,7 @@ def resolve_provider(args, required: bool) -> Optional[str]:
         return provider
     if required:
         print("ERROR: no provider given. Pass --provider <name> or set MODEL_PROVIDER "
-              "in config.env (claude, gpt41, gpt5.4_openai, gpt5.4_agent_azure, gpt6_agent_azure, gpt6_xhigh_azure, gpt5.4_xhigh_azure, gpt41_agent_azure, gpt41_direct_azure).")
+              f"in config.env ({', '.join(PROVIDERS)}).")
     return None
 
 
@@ -196,7 +181,7 @@ def print_provider_info(provider: str) -> None:
         print(f"  Model: gpt-4.1  |  Tools: none")
     else:
         print(f"  Model Provider: UNKNOWN/UNSUPPORTED ({provider!r})")
-        print(f"  Set --provider/MODEL_PROVIDER to: claude, gpt41, gpt5.4_openai, gpt5.4_agent_azure, gpt6_agent_azure, gpt6_xhigh_azure, gpt5.4_xhigh_azure, gpt41_agent_azure, gpt41_direct_azure")
+        print(f"  Set --provider/MODEL_PROVIDER to: {', '.join(PROVIDERS)}")
 
 
 def resolve_cache_files(molecule: str, run_number: int = 1, deep_research_dir: str = None):
@@ -327,6 +312,10 @@ async def cmd_generate(args) -> int:
     provider = resolve_provider(args, required=True)
     if not provider:
         return 1
+    if provider.lower() not in PROVIDERS:
+        print(f"ERROR: unknown provider: {provider}")
+        print(f"  Available: {', '.join(PROVIDERS)}")
+        return 1
 
     from core.network_workflow import run_network_workflow  # noqa: F401 (env set first)
 
@@ -343,7 +332,7 @@ async def cmd_generate(args) -> int:
     output_dir = f"outputs/{provider}"
 
     print("\n" + "=" * 70)
-    print("AutoGen Molecular Synthesis - Ablation Study (generate)")
+    print("Urey - network generation")
     print("=" * 70)
     print_provider_info(provider)
 
@@ -354,7 +343,7 @@ async def cmd_generate(args) -> int:
     print(f"  Runs per Config: {num_runs}")
     print(f"  Total Runs: {len(molecules) * len(configs) * num_runs}")
     print(f"  Confidence Threshold: {args.confidence_threshold}")
-    print(f"  Max Retries: {args.max_retries}")
+    print(f"  Max Iterations: {args.max_retries}")
     print(f"  Number of Pathways: {args.num_pathways}")
     print(f"  I/O Logging: {'Enabled' if args.io_logging else 'Disabled'}")
     print(f"  Output Dir: {output_dir}")
@@ -390,8 +379,10 @@ async def cmd_generate(args) -> int:
                 dr_cache, rag_cache = resolve_cache_files(
                     target_molecule, run_num, deep_research_dir=config.get("deep_research_dir"),
                 )
-                print(f"    Deep Research cache: {dr_cache or 'NOT FOUND'}")
-                print(f"    Perfect RAG cache:   {rag_cache or 'NOT FOUND'}")
+                if config["enable_deep_research"]:
+                    print(f"    Deep Research report: {dr_cache or 'NOT FOUND'}")
+                if config.get("enable_perfect_rag"):
+                    print(f"    Perfect RAG review:   {rag_cache or 'NOT FOUND'}")
 
                 dr_file = dr_cache if config["enable_deep_research"] else None
                 rag_file = rag_cache if config.get("enable_perfect_rag") else None
@@ -468,11 +459,20 @@ async def cmd_generate(args) -> int:
 
     print_ablation_summary(results_summary)
     _save_ablation_summary(results_summary, output_dir)
+
+    skipped = sum(1 for r in results_summary if r["status"] == "skipped")
+    if skipped and skipped == len(molecules) * len(configs) * num_runs:
+        print("\nERROR: every requested run was skipped because its research report is missing.")
+        return 1
+    failed = sum(1 for r in results_summary if r["status"] == "error")
+    if failed:
+        print(f"\nERROR: {failed} run(s) failed. Run the same command again to retry them.")
+        return 1
     return 0
 
 
 # ===========================================================================
-# Stage 2: inchi (replaces inchi_corrected.sh)
+# Stage 2: inchi
 # ===========================================================================
 
 def cmd_inchi(args) -> int:
@@ -1084,7 +1084,7 @@ async def validate_single_file(
     """Validate a single network file, producing a combined precision + recall JSON."""
     from agents.validators.validation_orchestrator import ValidationOrchestrator
 
-    effective_output_dir = output_dir or "validation_reports"
+    effective_output_dir = output_dir or "validation_report"
     network_stem = Path(network_file).stem
     output_path = str(Path(effective_output_dir) / f"{network_stem}_validation.json")
 
@@ -1108,7 +1108,6 @@ async def validate_single_file(
             "count_75": c75,
             "count_100": c100,
             "count_total": ctotal,
-            "passed": precision_score >= 0.5,
         }
 
     print(f"\nValidating: {network_file}")
@@ -1163,7 +1162,6 @@ async def validate_single_file(
         "count_75": c75,
         "count_100": c100,
         "count_total": ctotal,
-        "passed": precision_score >= 0.5,
     }
 
 
@@ -1187,9 +1185,9 @@ def discover_molecules(model_dir: str) -> List[str]:
     return sorted(molecules)
 
 
-def _clear_validation_cache(output_base: str) -> int:
-    """Delete every cached *_validation.json under output_base. Returns count removed."""
-    base = Path(output_base)
+def _clear_validation_cache(output_dir: str) -> int:
+    """Delete every cached *_validation.json under output_dir. Returns count removed."""
+    base = Path(output_dir)
     if not base.exists():
         return 0
     removed = 0
@@ -1204,16 +1202,18 @@ def _clear_validation_cache(output_base: str) -> int:
 
 async def cmd_validate(args) -> int:
     """Validate generated networks against ChemOrigins reference data."""
-    input_base = "outputs_inchi_corrected"
-    output_base = "validation_report"
+    input_base = getattr(args, "input_dir", None) or "outputs_inchi_corrected"
+    output_base = getattr(args, "output_dir", None) or "validation_report"
 
     if not Path(input_base).exists():
-        print(f"ERROR: {input_base}/ does not exist — run `inchi` first.")
+        print(f"ERROR: {input_base}/ does not exist — run `inchi` first, or pass "
+              "--input-dir data/reaction_networks to score the shipped networks.")
         return 1
 
-    if args.rebuild_cache:
-        n = _clear_validation_cache(output_base)
-        print(f"\n[--rebuild-cache] Removed {n} cached validation files under {output_base}")
+    if Path(output_base).resolve().is_relative_to((project_root / "data").resolve()):
+        print(f"ERROR: will not write to {output_base}: data/ holds the published results. "
+              "Choose another --output-dir.")
+        return 1
 
     provider = getattr(args, "provider", None)
     if provider:
@@ -1223,6 +1223,15 @@ async def cmd_validate(args) -> int:
             return 1
     else:
         model_dirs = sorted(d.name for d in Path(input_base).iterdir() if d.is_dir())
+
+    if not any(discover_molecules(f"{input_base}/{model}") for model in model_dirs):
+        print(f"ERROR: no networks found. {input_base}/ must contain <provider>/network_*.json files.")
+        return 1
+
+    if args.rebuild_cache:
+        for model in model_dirs:
+            n = _clear_validation_cache(f"{output_base}/{model}")
+            print(f"\n[--rebuild-cache] Removed {n} cached validation files under {output_base}/{model}")
 
     print("\n" + "=" * 70)
     print("Network Validator (ChemOrigins) — Multi-Model Ablation Study")
@@ -1296,6 +1305,7 @@ async def cmd_validate(args) -> int:
                             results.append(val_result)
                         except Exception as e:
                             print(f"    Warning: validation failed for {attempt_path}: {e}")
+                            results.append({"network_file": attempt_path, "error": str(e)})
 
                     enriched_scores.append((label, recall, conf, precision, mol_match))
 
@@ -1343,7 +1353,7 @@ async def cmd_validate(args) -> int:
                         print(f"\n  Error validating {final_file}: {e}")
                         import traceback
                         traceback.print_exc()
-                        results.append({"network_file": final_file, "error": str(e), "passed": False})
+                        results.append({"network_file": final_file, "error": str(e)})
 
         if all_attempt_scores:
             plot_attempt_scores(all_attempt_scores, f"{output_dir}/attempt_scores.png")
@@ -1353,8 +1363,8 @@ async def cmd_validate(args) -> int:
             global_table_rows.extend(table_rows)
 
         print(f"\n  --- {model} summary ---")
-        passed = sum(1 for r in results if r.get("passed", False))
-        print(f"  Total Validated: {len(results)}, Passed: {passed}, Failed: {len(results) - passed}")
+        errors = sum(1 for r in results if "error" in r)
+        print(f"  Networks scored: {len(results) - errors}, errors: {errors}")
         global_results.extend(results)
 
     if global_table_rows:
@@ -1363,16 +1373,17 @@ async def cmd_validate(args) -> int:
     print("\n" + "=" * 70)
     print("GLOBAL VALIDATION SUMMARY")
     print("=" * 70)
-    passed = sum(1 for r in global_results if r.get("passed", False))
-    print(f"\nTotal Validated: {len(global_results)}")
-    print(f"  Passed: {passed}")
-    print(f"  Failed: {len(global_results) - passed}")
+    errors = sum(1 for r in global_results if "error" in r)
+    print(f"\nNetworks scored: {len(global_results) - errors}")
+    print(f"Errors: {errors}")
     for r in global_results:
-        status = "PASS" if r.get("passed") else "FAIL"
-        print(f"  [{status}] {r['network_file']} (precision: {r.get('overall_score', 0):.2f}, "
-              f"recall: {r.get('recall_score', 0):.4f})")
+        if "error" in r:
+            print(f"  {r['network_file']} (error: {r['error']})")
+        else:
+            print(f"  {r['network_file']} (precision: {r['overall_score']:.2f}, "
+                  f"recall: {r['recall_score']:.4f})")
 
-    return 0 if all(r.get("passed", False) for r in global_results) else 1
+    return 1 if errors else 0
 
 
 # ===========================================================================
@@ -1384,6 +1395,8 @@ async def cmd_all(args) -> int:
     rc = await cmd_generate(args)
     if rc:
         return rc
+    # The later stages read only args.provider; pass on one taken from config.env.
+    args.provider = resolve_provider(args, required=True)
     rc = cmd_inchi(args)
     if rc:
         return rc
@@ -1396,11 +1409,13 @@ async def cmd_all(args) -> int:
 
 def _add_generate_args(p: argparse.ArgumentParser) -> None:
     p.add_argument("--molecules", help=f"comma-separated molecules (default: {','.join(DEFAULT_MOLECULES)})")
-    p.add_argument("--configs", help=f"comma-separated ablation configs (default: {','.join(DEFAULT_GENERATE_CONFIGS)}). "
+    p.add_argument("--configs", help=f"comma-separated research configs (default: {','.join(DEFAULT_GENERATE_CONFIGS)}). "
                                       f"Available: {', '.join(ABLATION_CONFIGS)}")
     p.add_argument("--runs", type=int, default=1, help="runs per config (default: 1)")
     p.add_argument("--confidence-threshold", type=float, default=0.9, help="min confidence to accept (default: 0.9)")
-    p.add_argument("--max-retries", type=int, default=3, help="critic retries per run (default: 3)")
+    p.add_argument("--max-retries", type=int, default=3,
+                   help="maximum total number of generate-and-critique iterations per run, "
+                        "including the first (default: 3)")
     p.add_argument("--num-pathways", type=int, default=10, help="pathways to generate (default: 10)")
     p.add_argument("--no-io-logging", dest="io_logging", action="store_false", help="disable JSONL I/O logging")
     p.set_defaults(io_logging=True)
@@ -1409,13 +1424,15 @@ def _add_generate_args(p: argparse.ArgumentParser) -> None:
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="pipeline.py",
-        description="Astra ablation pipeline: generate -> inchi -> validate.",
+        description="Urey pipeline: generate -> inchi -> validate.",
         formatter_class=argparse.RawDescriptionHelpFormatter,
     )
+    provider_help = (f"model provider / output subfolder (overrides MODEL_PROVIDER). "
+                     f"One of: {', '.join(PROVIDERS)}")
     sub = parser.add_subparsers(dest="command", metavar="{generate,inchi,validate,all}")
 
     g = sub.add_parser("generate", help="generate synthesis networks (outputs/{provider}/)")
-    g.add_argument("--provider", help="model provider / output subfolder (overrides MODEL_PROVIDER)")
+    g.add_argument("--provider", help=provider_help)
     _add_generate_args(g)
 
     i = sub.add_parser("inchi", help="backfill InChI from PubChem (outputs_inchi_corrected/{provider}/)")
@@ -1423,10 +1440,17 @@ def build_parser() -> argparse.ArgumentParser:
 
     v = sub.add_parser("validate", help="validate networks vs ChemOrigins (validation_report/{provider}/)")
     v.add_argument("--provider", help="restrict to one provider subfolder (default: all)")
-    v.add_argument("--rebuild-cache", action="store_true", help="delete cached *_validation.json before validating")
+    v.add_argument("--input-dir", default="outputs_inchi_corrected",
+                   help="directory with {provider}/network_*.json (default: outputs_inchi_corrected); "
+                        "use data/reaction_networks for the shipped networks")
+    v.add_argument("--output-dir", default="validation_report",
+                   help="directory for reports and scores.csv (default: validation_report). Results are "
+                        "cached by network filename, so give each input directory its own output directory")
+    v.add_argument("--rebuild-cache", action="store_true",
+                   help="delete cached *_validation.json of the selected provider(s) before validating")
 
     a = sub.add_parser("all", help="run generate -> inchi -> validate for one provider")
-    a.add_argument("--provider", help="model provider / output subfolder (overrides MODEL_PROVIDER)")
+    a.add_argument("--provider", help=provider_help)
     a.add_argument("--rebuild-cache", action="store_true", help="delete cached *_validation.json before validating")
     _add_generate_args(a)
 

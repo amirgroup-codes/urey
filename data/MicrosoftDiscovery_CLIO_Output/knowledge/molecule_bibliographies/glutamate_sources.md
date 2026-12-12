@@ -1,6 +1,6 @@
 # Glutamate: literature retrieved by live database search
 
-- Retrieved: 2026-10-21 by [tools/build_bibliographies.ps1](tools/build_bibliographies.ps1); raw search results are cached in [tools/cache/glutamate.json](tools/cache/glutamate.json).
+- Retrieved: 2026-10-21 by [tools/build_bibliographies.ps1](tools/build_bibliographies.ps1). Raw search results are not redistributed; the script writes them to `tools/cache/` when run.
 - Databases: OpenAlex (16985 matches, 600 retrieved) and Europe PMC (43 matches, 43 retrieved).
 - Unique records after merging by DOI/title: 514.
 - Removed by title/abstract screening: 257 without the molecule name, 183 without an origin-of-life term, 4 nutrition/plant-stress papers, 3 non-article records.

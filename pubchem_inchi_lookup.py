@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """
 Look up InChI values from PubChem for molecules in a network JSON file.
-Uses the IUPAC name to query PubChem's PUG REST API.
+Queries PubChem's PUG REST API by IUPAC name, then by common name. Molecules that
+are not found keep their original InChI.
 """
 
 import json
@@ -13,12 +14,20 @@ from pathlib import Path
 
 PUBCHEM_BASE_URL = "https://pubchem.ncbi.nlm.nih.gov/rest/pug"
 
+# PubChem answers 429/503 when it is busy or throttling; wait and retry those.
+MAX_RETRIES = 4
+
 
 def get_inchi_by_name(name: str) -> str | None:
     """Query PubChem for InChI using compound name."""
     url = f"{PUBCHEM_BASE_URL}/compound/name/{requests.utils.quote(name)}/property/InChI/JSON"
     try:
         response = requests.get(url, timeout=10)
+        for retry in range(MAX_RETRIES):
+            if response.status_code not in (429, 503):
+                break
+            time.sleep(2 ** retry)
+            response = requests.get(url, timeout=10)
         if response.status_code == 200:
             data = response.json()
             return data["PropertyTable"]["Properties"][0]["InChI"]

@@ -181,7 +181,7 @@ class EvidenceClient:
         self.evidence_keys: set[str] = set()
         self._local = threading.local()
         self._cache_lock = threading.Lock()
-        self.user_agent = "ASTRA-reference-audit/1.0 (public bibliographic verification)"
+        self.user_agent = "Urey-reference-audit/1.0 (public bibliographic verification)"
         if email:
             self.user_agent += f" (mailto:{email})"
         try:

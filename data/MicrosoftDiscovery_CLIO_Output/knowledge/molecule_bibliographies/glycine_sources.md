@@ -1,6 +1,6 @@
 # Glycine: literature retrieved by live database search
 
-- Retrieved: 2026-10-21 by [tools/build_bibliographies.ps1](tools/build_bibliographies.ps1); raw search results are cached in [tools/cache/glycine.json](tools/cache/glycine.json).
+- Retrieved: 2026-10-21 by [tools/build_bibliographies.ps1](tools/build_bibliographies.ps1). Raw search results are not redistributed; the script writes them to `tools/cache/` when run.
 - Databases: OpenAlex (18634 matches, 600 retrieved) and Europe PMC (297 matches, 297 retrieved).
 - Unique records after merging by DOI/title: 621.
 - Removed by title/abstract screening: 122 without the molecule name, 65 without an origin-of-life term, 8 nutrition/plant-stress papers, 4 non-article records.

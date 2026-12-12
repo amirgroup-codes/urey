@@ -1,19 +1,33 @@
-# AutoGen 0.4.x dependencies
-autogen-agentchat~=0.4.0
-autogen-ext[openai]~=0.4.0
+# Python 3.10 or newer.
 
-# Core dependencies
+# Scoring, balance checks and figures (enough for `pipeline.py validate`)
 python-dotenv>=1.0.0
-pydantic>=2.0.0
-
-# Existing dependencies
-openai>=1.0.0
-anthropic>=0.40.0
-
-# Molecular similarity
-rdkit>=2023.9.1
-scipy>=1.10.0
+pydantic>=2.10.0
+numpy>=2.2.2
+scipy>=1.13.0
+matplotlib>=3.8.4
+rdkit>=2024.9.4
 drfp>=0.3.7
 
-# Gemini judge
-google-generativeai>=0.8.0
+# InChI lookup (PubChem) and reference audit
+requests>=2.31.0
+certifi>=2023.7.22
+
+# Model clients
+# autogen-ext before 0.5.3 does not recognise the gpt-4.1 model name.
+autogen-core>=0.5.7,<0.8
+autogen-ext[openai]>=0.5.7,<0.8
+# azure-identity provides the Entra (az login) sign-in for the Azure backends.
+azure-identity>=1.17.0
+# anthropic 1.x and openai 3.x use httpx2 and reject the httpx timeouts set in config/.
+# The judge needs output_config (anthropic 0.77) and stop_details (0.88).
+openai>=1.93.0,<3
+anthropic>=0.88.0,<1
+httpx>=0.27.0
+
+# Tests
+pytest>=7.4.0
+
+# Optional, uncomment if needed
+# azure-ai-projects>=2.0.0,<2.5   # only for --provider gpt5.4_agent_azure
+# jupyterlab>=4.0.0              # only for QuickStart.ipynb

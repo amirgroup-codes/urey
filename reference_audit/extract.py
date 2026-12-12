@@ -283,7 +283,7 @@ def extract_report(path: Path, model: str | None = None, root: Path | None = Non
 
 
 def extract_corpus(root: Path | str) -> list[dict]:
-    """Extract repo-relative provenance from all .txt files in both report folders."""
+    """Extract root-relative provenance from all .txt files in both report folders."""
     root = Path(root)
     reports = root / "reports" if (root / "reports").is_dir() else root
     rows = []
@@ -353,7 +353,7 @@ if __name__ == "__main__":
     import argparse
     import json
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--root", type=Path, default=Path(__file__).resolve().parents[1])
+    parser.add_argument("--root", type=Path, default=Path(__file__).resolve().parents[1] / "data", help="Directory containing reports/ (default: data/); report paths in the outputs are relative to it")
     parser.add_argument("--output", type=Path)
     parser.add_argument("--coverage-output", type=Path)
     args = parser.parse_args()

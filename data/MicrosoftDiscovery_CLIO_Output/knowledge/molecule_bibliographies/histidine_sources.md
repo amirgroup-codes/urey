@@ -1,6 +1,6 @@
 # Histidine: literature retrieved by live database search
 
-- Retrieved: 2026-10-21 by [tools/build_bibliographies.ps1](tools/build_bibliographies.ps1); raw search results are cached in [tools/cache/histidine.json](tools/cache/histidine.json).
+- Retrieved: 2026-10-21 by [tools/build_bibliographies.ps1](tools/build_bibliographies.ps1). Raw search results are not redistributed; the script writes them to `tools/cache/` when run.
 - Databases: OpenAlex (8737 matches, 600 retrieved) and Europe PMC (46 matches, 46 retrieved).
 - Unique records after merging by DOI/title: 528.
 - Removed by title/abstract screening: 390 without the molecule name, 68 without an origin-of-life term, 3 nutrition/plant-stress papers, 4 non-article records.

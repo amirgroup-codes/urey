@@ -1,23 +1,24 @@
 #!/usr/bin/env python3
 """
-Prepare synthesis networks for GeminiJudge evaluation.
+Prepare synthesis networks for claude_judge.py.
 
-For each model folder in outputs_inchi_corrected/,
+For each model folder in --input-dir (default: data/reaction_networks/),
 selects the last attempt file per molecule+config combo,
 strips evaluation metadata, adds a config letter (A-D), and saves to
-GeminiJudge/synth_nets/{model}/ with clean filenames.
+{output-dir}/{model}/ (default: AIJudge/synth_nets/) with clean filenames.
 """
+import argparse
 import json
 import re
 from pathlib import Path
 from collections import defaultdict
 
-INPUT_DIR = Path(__file__).parent.parent / "outputs_inchi_corrected"
+INPUT_DIR = Path(__file__).parent.parent / "data" / "reaction_networks"
 OUTPUT_BASE = Path(__file__).parent / "synth_nets"
 
 REMOVE_KEYS = {"evaluation", "success", "attempts", "notes"}
 
-# Label -> config letter (A-D) for the rebuttal ablation
+# Label -> config letter (A-D). Other labels (e.g. perfect_rag) are not judged and are skipped.
 LABEL_TO_LETTER = {
     "Naive": "A",
     "no_research": "B",
@@ -84,18 +85,25 @@ def process_model_folder(model_dir: Path, output_dir: Path):
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("--input-dir", type=Path, default=INPUT_DIR,
+                        help="folder with one subfolder of network_*.json files per model (default: data/reaction_networks)")
+    parser.add_argument("--output-dir", type=Path, default=OUTPUT_BASE,
+                        help="where to write {model}/{Molecule}_config_{X}.json (default: AIJudge/synth_nets)")
+    args = parser.parse_args()
+
     total = 0
-    for model_dir in sorted(INPUT_DIR.iterdir()):
+    for model_dir in sorted(args.input_dir.iterdir()):
         if not model_dir.is_dir():
             continue
         model_name = model_dir.name
         print(f"\n=== Processing model: {model_name} ===")
-        output_dir = OUTPUT_BASE / model_name
+        output_dir = args.output_dir / model_name
         count = process_model_folder(model_dir, output_dir)
         print(f"  -> {count} files written to {output_dir}")
         total += count
 
-    print(f"\nDone: {total} total files written to {OUTPUT_BASE}")
+    print(f"\nDone: {total} total files written to {args.output_dir}")
 
 
 if __name__ == "__main__":

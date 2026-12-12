@@ -1,6 +1,6 @@
 # Asparagine: literature retrieved by live database search
 
-- Retrieved: 2026-11-11 by [tools/build_bibliographies.ps1](tools/build_bibliographies.ps1); raw search results are cached in [tools/cache/asparagine.json](tools/cache/asparagine.json).
+- Retrieved: 2026-11-11 by [tools/build_bibliographies.ps1](tools/build_bibliographies.ps1). Raw search results are not redistributed; the script writes them to `tools/cache/` when run.
 - Databases: OpenAlex (3217 matches, 600 retrieved) and Europe PMC (6 matches, 6 retrieved).
 - Unique records after merging by DOI/title: 484.
 - Removed by title/abstract screening: 414 without the molecule name, 51 without an origin-of-life term, 0 nutrition/plant-stress papers, 7 non-article records.

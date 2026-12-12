@@ -325,18 +325,18 @@ def output_results(rows, out, manifest):
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("--root", type=Path, default=Path(__file__).resolve().parents[1])
-    p.add_argument("--output", type=Path, default=None)
-    p.add_argument("--cache", type=Path, default=None)
+    p.add_argument("--root", type=Path, default=Path(__file__).resolve().parents[1] / "data", help="Directory containing reports/ (default: data/); report paths in the outputs are relative to it")
+    p.add_argument("--output", type=Path, default=Path(__file__).resolve().parent / "results")
+    p.add_argument("--cache", type=Path, default=Path(__file__).resolve().parent / "evidence")
     p.add_argument("--offline", action="store_true", help="Use frozen cached evidence only; missing requests fail")
     p.add_argument("--refresh", action="store_true", help="Explicitly refresh cached API responses")
     p.add_argument("--retry-errors", action="store_true", help="Retry cached transient transport/rate-limit errors")
     p.add_argument("--workers", type=int, default=3)
     p.add_argument("--email", default=None, help="Optional contact for Crossref polite pool")
-    p.add_argument("--limit", type=int, help="Debug subset; never used for manuscript results")
+    p.add_argument("--limit", type=int, help="Debug subset; the manifest records partial_run=true")
     args = p.parse_args()
-    out = args.output or args.root / "reference_audit" / "results"
-    cache = args.cache or args.root / "reference_audit" / "evidence"
+    out = args.output
+    cache = args.cache
     rows = extract_corpus(args.root)
     if isinstance(rows, tuple):
         rows = rows[0]
