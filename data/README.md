@@ -26,7 +26,6 @@ logs and protocols on the [project website](https://ureyagents.github.io/).
 | --- | --- | ---: |
 | [`reports/`](reports) | Literature reports given to the agents | 2 MB |
 | [`reaction_networks/`](reaction_networks) | Generated networks, one JSON file per refinement iteration, with Critic evaluations | 26 MB |
-| [`reaction_networks_inchi_recovered/`](reaction_networks_inchi_recovered) | Copies of 54 GPT-6 networks in which missing structure identifiers were filled in | 5 MB |
 | [`validation_report/`](validation_report) | Reaction-level comparison of each network with ChemOrigins | 33 MB |
 | [`AIJudge/`](AIJudge) | AI judge assessments and score tables | 3 MB |
 | [`expert_evaluation/`](expert_evaluation) | Pseudonymized expert ratings and their pairing with AI judge scores | 0.2 MB |
@@ -68,8 +67,9 @@ files = sorted(path for _, path in selected.values())
 ```
 
 **The networks are already InChI-corrected.** The files in `reaction_networks/` are the output of the
-pipeline's `inchi` stage, which replaces model-written InChI strings with PubChem records. Do not run
-that stage on them again. The unmodified responses of the agent workflow are in `logs/io/`; Single-prompt
+pipeline's `inchi` stage, which searches PubChem for each molecule's IUPAC name (then its common name)
+and replaces the model-written InChI with the PubChem record. Molecules that PubChem does not find
+keep the model's InChI. Do not run that stage on them again. The unmodified responses of the agent workflow are in `logs/io/`; Single-prompt
 runs have no logs.
 
 ## Naming conventions
@@ -181,19 +181,6 @@ values. Identifiers are local to one file. Use `success`, not `evaluation.approv
 networks; `approved` is `false` in every file. For the balance results in Figure 2, use
 `Figure2_3/figure2_reaction_balance.csv`. Single-prompt files contain only `target_molecule` and
 `network`, with fewer fields and sometimes extra ones chosen by the model.
-
-### `reaction_networks_inchi_recovered/`
-
-Copies of all three attempts of the GPT-6 networks guided by Deep Research reports, for the benchmark
-targets and histidine. Missing `inchi` fields were filled in afterwards with the help of an
-automated coding agent. Existing identifiers and all other fields were left unchanged.
-
-The `all_attempts_*` files document the procedure for the 48 benchmark networks: the source of each
-file (`manifest`), every molecule (`molecules`, `unique_molecules_by_target`), every filled-in
-structure with its basis (`structure_recovery_audit`), and structures that remain missing
-(`unresolved_molecules`). They do not cover the six histidine networks.
-
-These files are needed for part of Figure 2; see [Provenance notes](#provenance-notes).
 
 ### `validation_report/`
 
@@ -319,7 +306,7 @@ Supplementary material is listed by topic.
 | --- | --- |
 | Figure 1b, L-alanine network | `reaction_networks/gpt6_xhigh_azure/network_L_Alanine_20261019_035049_deep_research_gpt6_run1_attempt3.json` |
 | Figure 1c and protocol drafting | `MicrosoftDiscovery_CLIO_Output/` |
-| Figure 2 and model comparisons | `Figure2_3/figure2_*.csv`; computed from `reaction_networks/`, `reaction_networks_inchi_recovered/`, `validation_report/` and `AIJudge/` |
+| Figure 2 and model comparisons | `Figure2_3/figure2_*.csv`; computed from `reaction_networks/`, `validation_report/` and `AIJudge/` |
 | Figure 3 and shared reactants | `Figure2_3/figure3_*.csv`; computed from the two report-guided configurations in `reaction_networks/gpt6_xhigh_azure/` |
 | Figure 4 and glycine pathways | Last attempts for leucine, isoleucine, valine and glycine in `reaction_networks/gpt6_xhigh_azure/`, both report-guided configurations |
 | Figure 5 | Last attempts for histidine in the same directory, both report-guided configurations and `no_research` |
@@ -335,28 +322,19 @@ Supplementary material is listed by topic.
 
 ## Provenance notes
 
-**Two versions of some networks.** For the 16 report-guided GPT-6 networks in Figure 2, ChemOrigins
-recall and novelty were computed from `reaction_networks_inchi_recovered/`. The AI judge scores,
-`validation_report/` and Figure 3 are based on `reaction_networks/`. Atom and charge balance is the same
-for both versions. As a result, some values in
-`validation_report/scores.csv` differ from those in `Figure2_3/`.
-
 **Paths and hashes in `Figure2_3/`.** The tables are identical to the paper's supplementary data and
 record file locations from before this repository was organized. Translate them as follows:
 
 | Path in the tables | Location here |
 | --- | --- |
 | `outputs_inchi_corrected/...` | `data/reaction_networks/...` |
-| `.../output_inchi_corrected_codex/...` | `data/reaction_networks_inchi_recovered/...` |
 | `.../validation_report/...` | `data/validation_report/...` |
 | `.../synth_nets/...` | `AIJudge/synth_nets/...` |
 | `fig_source/.../step_scores.csv` | `data/AIJudge/step_scores.csv` |
-| `.../recomputed_validation/*_drfp.json` | Not included; regenerate by validating `data/reaction_networks_inchi_recovered/` |
 | Other `fig_source/...` files | Not included (intermediate figure files) |
 
 The SHA-256 values in the columns `network_sha256` and `original_network_sha256` refer to earlier file
-versions and do not match the files here. This also applies to `expert_evaluation/reaction_matches.csv`
-and `reaction_networks_inchi_recovered/all_attempts_manifest.csv`. Use the filenames to link records.
+versions and do not match the files here. This also applies to `expert_evaluation/reaction_matches.csv`. Use the filenames to link records.
 To verify networks and judge inputs, use `source_sha256` in `figure2_source_manifest.csv` and
 `judge_network_sha256` in `figure2_network_scores.csv`, which do match.
 

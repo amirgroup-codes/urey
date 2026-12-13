@@ -1,0 +1,84 @@
+{
+  "status": "passed",
+  "method": "Independent read-back validation using standard-library CSV parsing, direct archived source comparisons, and aggregation rebuilt without importing either exporter.",
+  "figure2": {
+    "status": "passed",
+    "selected_networks": 96,
+    "raw_judge_assessment_rows_preserved": 3825,
+    "raw_judge_scalar_scores_checked": 11475,
+    "reaction_balance_rows_preserved": 1275,
+    "unchecked_balance_rows_preserved_as_blank": 48,
+    "native_reference_recall_rows_verified": 756,
+    "native_generated_novelty_rows_verified": 1275,
+    "reference_validation_files_verified": 96,
+    "network_content_hashes_verified": 96,
+    "source_file_hashes_verified": 200,
+    "overall_means_reproduced": 54,
+    "all_network_metrics_recomputed": 576,
+    "numeric_tolerance": 1e-12,
+    "checks": [
+      "Every raw judge and balance source row in the 96-network cohort is preserved exactly",
+      "Every individual DRFP score matches its archived validation source",
+      "All six network metrics recomputed independently from individual exported scores",
+      "Archived recall source ordering is retained for exact native four-decimal rounding",
+      "Equal source weighting within target and equal target weighting reproduce all 54 packaged plotted means",
+      "Combined primary CSV preserves each individual score and each overall mean without pooled raw-observation averaging",
+      "Every source hash in every score row matches a verified manifest file"
+    ],
+    "reference_metric_provenance": "All 96 networks use the archived ChemOrigins scores after PubChem API correction only (fig_source/updated/final_metrics.csv). No additional AI-assisted InChI recovery was used for the 16 report-guided GPT-6 networks.",
+    "output_sha256": {
+      "figure2_network_scores.csv": "8dc1ef07215666538b5ea8f1df11ff36754648af382022df05fac65ef4e9ad47",
+      "figure2_overall_averages.csv": "9c8e03397fbd5d933de6724552a86cd9919a5b948692d8eb1cf56c60cd113317",
+      "figure2_raw_judge_scores.csv": "a3da645892276668ca3992aae09946bd085b6b3950ff739df1efbfdb516e3089",
+      "figure2_reaction_balance.csv": "c47b1dbad9b5a558447c2d8ddc383243b06d2e2ff4e1c512be0afe9c52248c2e",
+      "figure2_scores.csv": "e04da94daec8c079412f1d30bbc16751a997a1b0930d7777989577969636ef03",
+      "figure2_source_manifest.csv": "e81a88401a1ba5caf3df2de2ff7f9f251c52bc30c660346a5f8e4a077166bcc5"
+    }
+  },
+  "figure3": {
+    "status": "passed",
+    "source_nodes_preserved": 944,
+    "eligible_node_rows_preserved": 680,
+    "unresolved_node_rows_preserved": 76,
+    "deduplicated_structure_network_occurrences": 678,
+    "molecular_identities": 195,
+    "unplotted_identities_included": 159,
+    "all_target_cells_recomputed": 3900,
+    "all_overall_cells_recomputed": 195,
+    "plotted_target_cells_reproduced": 720,
+    "plotted_overall_cells_reproduced": 36,
+    "source_field_preservation": "Exact text equality for all original columns in five exported source tables",
+    "checks": [
+      "All output counts and fractions recomputed independently from exported raw occurrence rows",
+      "Current plotted cells, labels and orders match the packaged manuscript source CSVs",
+      "Eligibility, display flags and all exclusion reasons independently checked"
+    ],
+    "output_sha256": {
+      "figure3_all_molecule_nodes.csv": "6929db5a7aa50b1bc85fc4c2244cf4b4ebeab94f9f2c302698dcac64bd1f4b44",
+      "figure3_all_reactants.csv": "9e56e466ba2ecf0e1af9933a158b2e038a2bd8764de79b862b5e4f62df69a23f",
+      "figure3_heatmap_all_molecules.csv": "712b3fa323a8e1c9b86181aa46d5931997a97b84cdd1307d466e812395a5c5e9",
+      "figure3_individual_reactant_occurrences.csv": "8eaa022e561f224d478ab9e6d810fb499003b2db502a342aa6899dc2bd22788d",
+      "figure3_overall_all_molecules.csv": "76b68d167a0ca0b9bfae8921faea2b5ed516fa5f53d7c38764cb11dfc6a77343",
+      "figure3_source_manifest.csv": "c240ed16bbf3445df536a31e737a95a6b8361f9ea3497edd5f46ba908b4fb02e",
+      "figure3_unresolved_molecules.csv": "d35888b423becdb93aa3e10755afcf7c3e3b46a8f067c8789358214739de003c"
+    }
+  },
+  "supplementary": {
+    "status": "passed",
+    "table_3b_networks_shared_with_figure3": 16,
+    "table_3b_rows_verified": 3,
+    "table_4_comparisons_verified": 68,
+    "table_4_target_pairs_verified": 544,
+    "numeric_tolerance": 1e-12,
+    "checks": [
+      "Table 3b means agree with the manuscript rows and with the Figure 2 pooled scores.",
+      "All paired inputs match the archived target observations. All means, differences, t statistics and two-sided P values agree with the manuscript analysis before display rounding.",
+      "The three supplementary CSVs can be regenerated from figure2_network_scores.csv with SciPy."
+    ],
+    "output_sha256": {
+      "supplementary/table_3b.csv": "3c9630ce569887bc5f3bb210855a7c07cd7a77a535587a8ddc27fdd4e8cd361c",
+      "supplementary/table_4.csv": "a950e22c5806070de494340c2809ea888f72c7f637f2b215791caf3fd6946aed",
+      "supplementary/table_4_pairs.csv": "246522cfd3e11b3ec920b6b9594bc6d3cb8f10fbe361bee9e304e2a0fce85164"
+    }
+  }
+}

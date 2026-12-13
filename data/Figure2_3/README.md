@@ -1,8 +1,8 @@
-# Full source data for Figures 2 and 3
+# Source data for Figures 2 and 3 and Supplementary Tables 3b and 4
 
-These CSV exports correspond to the current manuscript's `Figures/Fig2.pdf`
-and `Figures/Fig3.pdf`. Original measurements, artwork and manuscript files are
-unchanged. CSV files use UTF-8, one header row and one observation per row.
+The 13 figure CSVs correspond to `Figure2.pdf` and `Figure3.pdf`. The
+[`supplementary/`](supplementary/) folder contains the associated table data.
+All CSVs use UTF-8 and a single header row.
 
 ## Figure 2
 
@@ -27,6 +27,21 @@ report source receives equal weight within a target, then each target receives
 equal weight. Single-prompt and No Report each use eight networks per model;
 Report supplied uses sixteen.
 
+All 96 networks use the same PubChem PUG REST API correction. The pipeline
+queried the reported IUPAC name and then the common name if needed. It kept the
+original InChI field when neither lookup succeeded. The ChemOrigins metrics
+use the matching archived files in `data/reaction_networks/` and
+`data/validation_report/`. No AI-assisted recovery was applied.
+
+The archived file paths preserve the names used during analysis. In the
+Urey checkout, `outputs_inchi_corrected/` maps to `data/reaction_networks/`,
+`validation_report/` maps to `data/validation_report/`, and
+`GeminiJudge/synth_nets/` maps to `AIJudge/synth_nets/`. Paths beginning with
+`../astra_rebuttal_code/` are relative to the manuscript root and refer to
+the sibling experiment checkout. The network hashes in the two figure tables
+cover the sorted JSON `network` object. Source-file hashes cover the original
+file bytes.
+
 | Criterion | Individual observation and aggregation |
 | --- | --- |
 | Reaction validity | One 0–5 rating for each reaction and each judge assessment. Average reactions within each assessment, then the three assessments within each network. |
@@ -50,9 +65,7 @@ network values retain the original results.
 The individual records include 3,825 ratings for each of the three judge
 criteria, 756 reference-reaction recall scores, 1,275 generated-reaction
 novelty scores and 1,275 balance classifications. Of the balance records,
-48 are unchecked and have blank scores. Missing best-match IDs in the
-corrected reference records mean the archived analysis retained the score
-but did not record the matching reaction's ID.
+48 are unchecked and have blank scores.
 
 In `figure2_scores.csv`, `score` is the native value and `plotted_value` is
 `score * plot_multiplier`. `judge_repeat` identifies assessments 1–3;
@@ -62,6 +75,26 @@ Single-prompt, B for No Report, C for Claude Opus 5.5 reports and D for
 GPT-6 reports. The combined table expands these configuration identifiers.
 `figure2_network_scores.csv` explicitly contains network aggregates; use
 the combined or raw judge table for observations without averaging.
+
+## Supplementary Tables 3b and 4
+
+| File | Rows | Contents |
+| --- | ---: | --- |
+| [Table 3b](supplementary/table_3b.csv) | 3 | GPT-6 DRFP means for each report source and both sources combined. |
+| [Table 4](supplementary/table_4.csv) | 68 | All paired comparisons in manuscript order, with group means, differences, t statistics, degrees of freedom and two-sided P values. |
+| [Table 4 pairs](supplementary/table_4_pairs.csv) | 544 | Eight target-level pairs per comparison. Join on `comparison_id`. |
+
+Table 3b uses the 16 report-guided GPT-6 networks from Figure 2. The
+source-specific rows use the 0–1 scale. `recall_075` is the mean fraction of
+reference reactions with best-match similarity of at least 0.75. The pooled
+`recall_x5` and `novelty_x5` values are **2.32** and **3.46** after rounding.
+
+Table 4 uses the 0–5 scale except for atom and charge balance, expressed as
+a percentage. Differences are B minus A, in percentage points for balance.
+Each test pairs the same eight amino acids (7 degrees of freedom). P values
+are unadjusted. The `recall_gain` rows compare the change from No Report to
+Report supplied between backbones. GPT-6's own recall gain is **+0.95**
+(*P* = 0.00872). Comparing that gain with GPT-4.1's gives *P* = 0.0640.
 
 ## Figure 3
 
@@ -104,3 +137,25 @@ counted as zero or merged by name.
 identities. In node tables, `shown_in_figure3` refers to the identity;
 `contributes_to_figure3` additionally requires that the particular node is
 eligible. Join node rows to the manifest using `network_key`.
+
+## Reproduction
+
+To rebuild the three supplementary CSVs using only the files in this folder,
+run the following command from this directory with Python and SciPy installed.
+
+```sh
+python3 export_supplementary.py
+```
+
+The two figure exporters require the manuscript checkout and its packaged
+`fig_source/` directory. Figure 2 also requires the experiment checkout.
+From the manuscript root, run the following commands with Python 3.11.
+
+```sh
+python3 final_fig_source/export_figure2.py --experiment-root /path/to/urey
+python3 final_fig_source/export_figure3.py
+python3 final_fig_source/export_supplementary.py
+```
+
+[`independent_validation.json`](independent_validation.json) records the
+checks and SHA-256 digests for this release.
