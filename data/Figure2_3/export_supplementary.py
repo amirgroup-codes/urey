@@ -4,7 +4,7 @@ from itertools import combinations, product
 from pathlib import Path
 from statistics import mean
 
-from scipy.stats import ttest_rel
+from scipy.stats import false_discovery_control, ttest_rel
 
 HERE = Path(__file__).resolve().parent
 MODELS = {'gpt41_direct_azure': 'GPT-4.1', 'gpt5.4_xhigh_azure': 'GPT-5.4', 'gpt6_xhigh_azure': 'GPT-6'}
@@ -97,6 +97,13 @@ def main():
                 compare('backbone', metric, config, a, b)
     for model in ('gpt41_direct_azure', 'gpt5.4_xhigh_azure'):
         compare('recall_gain', 'recall', '', model, 'gpt6_xhigh_azure')
+
+    # Adjust all three sections together, before rounding any raw P values.
+    if len(comparisons) != 68 or len({row['comparison_id'] for row in comparisons}) != 68:
+        raise ValueError('Expected 68 distinct comparisons in Supplementary Table 4')
+    adjusted = false_discovery_control([row['paired_t_p'] for row in comparisons], method='bh')
+    for row, p_bh in zip(comparisons, adjusted):
+        row['paired_t_p_bh'] = p_bh
 
     write('table_3b.csv', summaries)
     write('table_4.csv', comparisons)

@@ -68,8 +68,9 @@ To add a provider: write a wrapper with an async `create()`, register it in
 - **Do not edit prompt text** without a deliberate decision: the archived results depend on it.
 - **Do not edit files in `data/reports/`**; `reference_audit` checks their hashes. Its report labels must
   stay `reports/...`, because they are hashed into the reference identifiers.
-- **Two network sets.** `data/reaction_networks_inchi_recovered/` shares filenames with
-  `data/reaction_networks/`. `validate` caches by filename, so use a separate `--output-dir` for each.
+- **Validation cache.** `validate` reuses a finished report whose filename matches
+  (`<network_stem>_validation.json` in the output directory), so give each set of networks its own
+  `--output-dir`.
 - **Names.** Hyphens and underscores are equivalent when files are looked up (`L-Alanine`, `L_Alanine`).
   `gpt-6-astra` is a model name, not the former project name.
 - **SDK limits.** `openai` and `anthropic` have upper version bounds in `requirements.txt`, because newer

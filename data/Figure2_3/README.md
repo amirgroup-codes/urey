@@ -81,7 +81,7 @@ the combined or raw judge table for observations without averaging.
 | File | Rows | Contents |
 | --- | ---: | --- |
 | [Table 3b](supplementary/table_3b.csv) | 3 | GPT-6 DRFP means for each report source and both sources combined. |
-| [Table 4](supplementary/table_4.csv) | 68 | All paired comparisons in manuscript order, with group means, differences, t statistics, degrees of freedom and two-sided P values. |
+| [Table 4](supplementary/table_4.csv) | 68 | All paired comparisons in manuscript order, with group means, differences, t statistics, degrees of freedom, raw P values and BH-adjusted P values. |
 | [Table 4 pairs](supplementary/table_4_pairs.csv) | 544 | Eight target-level pairs per comparison. Join on `comparison_id`. |
 
 Table 3b uses the 16 report-guided GPT-6 networks from Figure 2. The
@@ -91,10 +91,16 @@ reference reactions with best-match similarity of at least 0.75. The pooled
 
 Table 4 uses the 0–5 scale except for atom and charge balance, expressed as
 a percentage. Differences are B minus A, in percentage points for balance.
-Each test pairs the same eight amino acids (7 degrees of freedom). P values
-are unadjusted. The `recall_gain` rows compare the change from No Report to
-Report supplied between backbones. GPT-6's own recall gain is **+0.95**
-(*P* = 0.00872). Comparing that gain with GPT-4.1's gives *P* = 0.0640.
+Each test pairs the same eight amino acids (7 degrees of freedom). The
+`paired_t_p` column gives the raw two-sided *P* value. The `paired_t_p_bh`
+column gives the Benjamini–Hochberg (BH) adjustment across all 68 tests as
+one family. Using unrounded values, 32 comparisons met the BH-adjusted
+*P* < 0.05 threshold.
+
+The `recall_gain` rows compare the change from No Report to Report supplied
+between backbones. GPT-6's own recall gain was **+0.95** (raw *P* = 0.00872,
+BH-adjusted *P* = 0.0247). The difference between this gain and GPT-4.1's
+was not significant (raw *P* = 0.0640, BH-adjusted *P* = 0.121).
 
 ## Figure 3
 

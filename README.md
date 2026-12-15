@@ -166,19 +166,12 @@ On Python 3.12 or later, a few recall values differ by 0.0001 because of roundin
 To score a single model, add `--provider gpt6_xhigh_azure` and compare the `scores.csv` files in that
 model's subdirectories instead.
 
-For the report-guided GPT-6 networks, ChemOrigins recall and novelty in Figure 2 were computed from a
-second version of the files, in which missing structure identifiers had been filled in. Score those
-separately:
+A finished report is reused by filename, so give each set of networks its own `--output-dir`.
 
-```bash
-python pipeline.py validate \
-    --input-dir data/reaction_networks_inchi_recovered \
-    --output-dir results/validation_report_recovered
-```
-
-Use a different output directory for each set of networks. Finished reports are reused by filename, and
-the two sets share filenames. [Provenance notes](data/README.md#provenance-notes) explains how the two
-sets relate.
+The ChemOrigins recall and novelty values in the paper come from these reports.
+`python data/scripts/figure2_metrics.py` recomputes them from `data/validation_report/` and checks
+them against the published figures; see
+[Reproducibility of results and figures](data/README.md#reproducibility-of-results-and-figures).
 
 ### 2. Rebuild the AI judge score tables
 
