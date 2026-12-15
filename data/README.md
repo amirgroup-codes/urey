@@ -399,41 +399,6 @@ The run needs no credentials and no network access, and takes about a minute. Ta
 to `results/paper_numbers`, which is gitignored; pass `--output-dir` to put them elsewhere.
 `--skip-figures` rebuilds only the numbers, which avoids matplotlib and RDKit drawing.
 
-### What is checked
-
-| Script | Paper items it rebuilds and verifies |
-| --- | --- |
-| `figure2_metrics.py` | The six metrics for the 96 Figure 2 networks, the 54 plotted means, the Extended Data Fig. 3 bar labels and the balance percentages in Results |
-| `figure2_statistics.py` | Supplementary Tables 3b, 4 and the pairs table, regenerated with the archived exporter and compared byte for byte, plus the means, gains and corrected P values quoted in Results |
-| `reference_overlap.py` | Supplementary Tables 1, 2, 3a and 3b: the reaction and pathway inventories, the ChemOrigins reference records and the overlap between them |
-| `shared_reactants.py` | Figure 3 and Supplementary Table 5: the reactant occurrence matrix and the counts quoted in Results |
-| `target_profiles.py` | Extended Data Figs. 6 and 7: the twenty target profiles, their polygon areas and the panel order |
-| `expert_comparison.py` | Extended Data Fig. 4: expert and AI judge scores per reaction and target, compared with `expert_evaluation/unique_reaction_scores.csv` |
-| `critic_scores.py` | Supplementary Tables 7 and 18: Critic confidence by model, configuration and iteration, and the target ranking |
-| `judge_repeatability.py` | Supplementary Table 19: agreement between the three judge assessments of each network |
-| `report_tokens.py` | Supplementary Table 17: the token length of each Deep Research report |
-| `figures.py` | Figures 2 and 3 and Extended Data Figs. 3, 4, 6 and 7, drawn only from values the scripts above have verified |
-
-A full run reports 460 checks. The conventions behind them — which attempt file counts as a result,
-the two cohorts, the aggregation order for judge and reference scores, and how reaction identity is
-decided — are described in the [scripts README](scripts/README.md) and implemented once in
-`scripts/common.py`.
-
-### What cannot be rebuilt from this archive
-
-- **Figures 1, 4 and 5** are drawn by hand in ChemDraw and Illustrator from the networks named in
-  their captions. The underlying networks and the rankings that select the molecules shown are in the
-  archive, but the artwork is not generated from code.
-- **Supplementary Table 6** records a manual audit of the role that sulfide species play in the
-  report-guided GPT-6 networks, read from the reaction entries by hand.
-- **The API cost figures** quoted in Methods were totalled from billing records, which are not part of
-  this release. `AIJudge/usage.jsonl` covers the judge calls only.
-- **The networks themselves.** Regenerating them calls the model backends and needs credentials; see
-  the [main README](../README.md). Model responses are not deterministic, so a new run produces
-  different networks. The archived networks are the inputs to everything above.
-- **Two row labels in Figure 3.** The manuscript gives two reactants their systematic names; the
-  scripts apply this as a display label and keep the names the networks used in the data.
-
 ### Versions
 
 The archived results were produced with Python 3.12, RDKit 2025.09.3, SciPy 1.13, pandas 2.2, NumPy
